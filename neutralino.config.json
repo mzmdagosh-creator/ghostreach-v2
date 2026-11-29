@@ -5,7 +5,9 @@
   "documentRoot": "/www/",
   "url": "/index.html",
   "enableServer": true,
+  "port": 54321,
   "enableNativeAPI": true,
+
   "nativeAllowList": [
     "app.*",
     "window.*"
