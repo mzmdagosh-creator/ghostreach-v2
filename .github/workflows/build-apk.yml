@@ -1,0 +1,51 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Apache Cordova
+        run: npm install -g cordova
+
+      - name: Prepare Cordova Project
+        run: |
+          cordova create cordova_build com.littleghostreach.game "Little Ghostreach"
+          rm -rf cordova_build/www/*
+          cp -r www/* cordova_build/www/
+          if [ -f cordova_build/www/assets.zip ]; then
+            unzip -o cordova_build/www/assets.zip -d cordova_build/www
+            rm cordova_build/www/assets.zip
+          fi
+          sed -i 's|</widget>|    <preference name="Orientation" value="landscape" />\n    <preference name="Fullscreen" value="true" />\n</widget>|' cordova_build/config.xml
+
+      - name: Add Android Platform & Build APK
+        run: |
+          cd cordova_build
+          cordova platform add android
+          cordova build android
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Little-Ghostreach-Android-APK
+          path: cordova_build/platforms/android/app/build/outputs/apk/debug/app-debug.apk
