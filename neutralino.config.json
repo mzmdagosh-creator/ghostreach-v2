@@ -16,7 +16,7 @@
       "title": "Little Ghostreach",
       "width": 1280,
       "height": 720,
-      "resizable": true,
+      "resizable": true
     }
   },
   "cli": {
