@@ -7,7 +7,6 @@
   "enableServer": true,
   "port": 54321,
   "enableNativeAPI": true,
-
   "nativeAllowList": [
     "app.*",
     "window.*"
@@ -20,7 +19,6 @@
       "resizable": true,
       "webviewArgs": "--ignore-gpu-blocklist --enable-gpu-rasterization"
     }
-  }
   },
   "cli": {
     "binaryName": "LittleGhostreach",
