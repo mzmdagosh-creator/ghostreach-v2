@@ -1510,6 +1510,110 @@ html, body {
   color: #e2c7ff;
 }
 
+
+/* Black-Screen Final Destiny Monologue */
+#destiny-black-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  z-index: 78;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  opacity: 0;
+  transition: opacity 0.85s ease;
+  pointer-events: auto;
+  overflow-y: auto;
+}
+
+#destiny-black-overlay.visible {
+  opacity: 1;
+}
+
+.destiny-lines-wrap {
+  max-width: min(680px, 92vw);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.destiny-line {
+  font-family: 'CinzelBold', 'Georgia', serif;
+  font-size: clamp(0.88rem, 2.0vw, 1.18rem);
+  line-height: 1.45;
+  color: #f4e8d4;
+  text-shadow: 0 0 12px rgba(189, 236, 247, 0.35);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.destiny-line.shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.destiny-line.sep {
+  color: #a577f2;
+  margin: 4px 0;
+}
+
+.destiny-line.warm {
+  color: #ffd170;
+  text-shadow: 0 0 14px rgba(255, 190, 90, 0.55);
+}
+
+.destiny-line.final-prompt {
+  color: #BDECF7;
+  font-size: clamp(1.0rem, 2.3vw, 1.32rem);
+  margin-top: 8px;
+}
+
+.destiny-choices-row {
+  margin-top: 22px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.destiny-choices-row.ready {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.destiny-choice-card {
+  width: min(300px, 86vw);
+  background: rgba(14, 20, 38, 0.92);
+  border: 2px solid #8155C9;
+  border-radius: 10px;
+  padding: 14px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 0 24px rgba(129, 85, 201, 0.25);
+}
+
+.destiny-choice-card.warm-card {
+  border-color: #D6AA62;
+  box-shadow: 0 0 24px rgba(214, 170, 98, 0.25);
+}
+
+.destiny-skip-hint {
+  margin-top: 16px;
+  font-size: 0.74rem;
+  color: #64748b;
+  letter-spacing: 0.08em;
+}
   </style>
 </head>
 <body>
@@ -1551,7 +1655,7 @@ html, body {
   		tier: 2,
   		name: "Ghost Dash II",
   		nameAr: "الاندفاع الشبحي II",
-  		costShards: 25,
+  		costShards: 120,
   		desc: "Phase cleanly through enemy projectiles while dashing.",
   		descAr: "اختراق مقذوفات الأعداء أثناء الاندفاع دون ضرر.",
   		phaseProjectiles: true,
@@ -1573,7 +1677,7 @@ html, body {
   		tier: 4,
   		name: "Ghost Dash IV",
   		nameAr: "الاندفاع الشبحي IV",
-  		costShards: 90,
+  		costShards: 210,
   		desc: "Restores 30 Dash Energy when dodging through an attack or orb.",
   		descAr: "يستعيد 30 من طاقة الاندفاع عند المراوغة الناجحة.",
   		phaseProjectiles: true,
@@ -1835,7 +1939,15 @@ html, body {
     relic_lantern_core: makeSvgDataUri(`<polygon points="64,18 92,50 80,104 48,104 36,50" fill="#D6AA62" stroke="#09152F" stroke-width="5"/><circle cx="64" cy="62" r="14" fill="#BDECF7"/>`),
     relic_crypt_fang: makeSvgDataUri(`<path d="M40 26 L92 42 L68 106 L52 68 Z" fill="#d8e3f0" stroke="#09152F" stroke-width="5"/><path d="M58 46 L72 52 L64 84 Z" fill="#328FF5"/>`),
     relic_echo_locket: makeSvgDataUri(`<circle cx="64" cy="68" r="32" fill="#4a3a22" stroke="#D6AA62" stroke-width="6"/><circle cx="64" cy="68" r="16" fill="#BDECF7"/><path d="M52 24 H76 L64 38 Z" fill="#D6AA62"/>`),
-    relic_cursed_crown: makeSvgDataUri(`<path d="M22 90 L28 40 L48 64 L64 28 L80 64 L100 40 L106 90 Z" fill="#8155C9" stroke="#D6AA62" stroke-width="5"/><circle cx="64" cy="70" r="8" fill="#C94A59"/>`)
+    relic_cursed_crown: makeSvgDataUri(`<path d="M22 90 L28 40 L48 64 L64 28 L80 64 L100 40 L106 90 Z" fill="#8155C9" stroke="#D6AA62" stroke-width="5"/><circle cx="64" cy="70" r="8" fill="#C94A59"/>`),
+    custom_ember_greatsword: makeSvgDataUri(`<path d="M26 102 L48 80" stroke="#4a2614" stroke-width="12" stroke-linecap="round"/><path d="M36 68 L60 92" stroke="#D6AA62" stroke-width="10" stroke-linecap="round"/><polygon points="48,80 104,22 98,46 60,92" fill="#ff6b35" stroke="#09152F" stroke-width="4"/><polygon points="56,74 96,30 88,46 64,78" fill="#ffd170"/>`),
+    custom_astral_chakram: makeSvgDataUri(`<circle cx="64" cy="64" r="42" fill="none" stroke="#BDECF7" stroke-width="12"/><circle cx="64" cy="64" r="32" fill="none" stroke="#8155C9" stroke-width="6"/><polygon points="64,14 70,32 58,32" fill="#D6AA62"/><polygon points="64,114 70,96 58,96" fill="#D6AA62"/><polygon points="14,64 32,70 32,58" fill="#D6AA62"/><polygon points="114,64 96,70 96,58" fill="#D6AA62"/>`),
+    relic_ember_heart: makeSvgDataUri(`<path d="M64 106 C24 76 18 42 38 28 C52 18 64 34 64 34 C64 34 76 18 90 28 C110 42 104 76 64 106Z" fill="#ff5a26" stroke="#ffd170" stroke-width="5"/><polygon points="64,38 74,62 64,84 54,62" fill="#fff2b2"/>`),
+    relic_astral_compass: makeSvgDataUri(`<circle cx="64" cy="64" r="38" fill="#141a38" stroke="#D6AA62" stroke-width="6"/><polygon points="64,22 74,64 64,106 54,64" fill="#BDECF7"/><polygon points="22,64 64,54 106,64 64,74" fill="#8155C9"/>`),
+    relic_vampiric_chalice: makeSvgDataUri(`<path d="M34 26 H94 L82 68 Q64 82 46 68 Z" fill="#6e101c" stroke="#D6AA62" stroke-width="5"/><rect x="58" y="76" width="12" height="24" fill="#D6AA62"/><rect x="42" y="98" width="44" height="10" rx="4" fill="#D6AA62"/><circle cx="64" cy="48" r="9" fill="#ff6b7d"/>`),
+    relic_smuggled_ring: makeSvgDataUri(`<circle cx="64" cy="68" r="30" fill="none" stroke="#D6AA62" stroke-width="10"/><polygon points="64,22 78,40 64,54 50,40" fill="#8155C9" stroke="#BDECF7" stroke-width="3"/>`),
+    relic_wardens_greaves: makeSvgDataUri(`<path d="M38 26 H64 V78 L88 94 V106 H38 Z" fill="#45526E" stroke="#D6AA62" stroke-width="5"/><path d="M44 46 H60 M44 64 H60" stroke="#BDECF7" stroke-width="4"/>`),
+    relic_starlight_prism: makeSvgDataUri(`<polygon points="64,16 102,64 64,112 26,64" fill="#183D84" stroke="#BDECF7" stroke-width="6"/><polygon points="64,34 84,64 64,94 44,64" fill="#61E8F2"/>`)
   };
 
   class AssetRegistry2D {
@@ -1997,7 +2109,8 @@ html, body {
         lastShrinePos: { x: 0, z: 6 },
         playerPos: { x: 0, z: 6 },
         hearts: 5,
-        shards: 15,
+        shards: 5,
+        elixirs: 1,
         forgeCores: 0,
         dashTier: 1,
         activeWeapon: 'spirit_sword',
@@ -2007,11 +2120,17 @@ html, body {
           iron_halberd: 1,
           curse_lantern: 1,
           warden_hammer: 1,
-          cursed_scythe: 1
+          cursed_scythe: 1,
+          ember_greatsword: 1,
+          astral_chakram: 1
         },
         relics: [],
         seals: [],
         defeatedBosses: [],
+        defeatedSubBosses: [],
+        freedPrisoners: [],
+        clearedArenas: [],
+        boughtHeartVessels: [],
         memories: [],
         unlockedWaypoints: ['sanctuary'],
         visitedRealms: [],
@@ -2521,7 +2640,7 @@ html, body {
     }
 
     wasDigitPressed() {
-      for (let i = 1; i <= 5; i++) {
+      for (let i = 1; i <= 7; i++) {
         if (this.justPressed.has('Digit' + i)) return i;
       }
       return 0;
@@ -2590,8 +2709,8 @@ html, body {
   		color: "#61E8F2",
   		upgradeCosts: [
   			0,
-  			30,
-  			65
+  			65,
+  			145
   		],
   		pros: "Fastest combo & charges Ghost Dash",
   		cons: "Short reach & weak against heavy shields"
@@ -2632,8 +2751,8 @@ html, body {
   		color: "#90D8FF",
   		upgradeCosts: [
   			0,
-  			35,
-  			75
+  			80,
+  			175
   		],
   		pros: "Long range & strong guard break",
   		cons: "Moderate swing cadence"
@@ -2674,8 +2793,8 @@ html, body {
   		color: "#D9AD63",
   		upgradeCosts: [
   			0,
-  			35,
-  			75
+  			80,
+  			175
   		],
   		pros: "Safe ranged pressure & weak-point hits",
   		cons: "Low close-quarters knockback"
@@ -2715,8 +2834,8 @@ html, body {
   		color: "#D9AD63",
   		upgradeCosts: [
   			0,
-  			45,
-  			90
+  			95,
+  			205
   		],
   		pros: "Highest stagger, shield shatter & breaks cracked walls",
   		cons: "Slow windup & recovery"
@@ -2756,11 +2875,86 @@ html, body {
   		color: "#8155C9",
   		upgradeCosts: [
   			0,
-  			50,
-  			100
+  			110,
+  			235
   		],
   		pros: "Wide multi-target arc & life-steal sustain",
   		cons: "Unlocked late; lower single-hit guard break than Hammer"
+  	},
+  	{
+  		id: "ember_greatsword",
+  		slot: 6,
+  		name: "Ember Greatsword",
+  		nameAr: "سيف الجمر العظيم",
+  		type: "melee_heavy",
+  		unlockedByDefault: false,
+  		unlockSource: "Hidden Forge Chamber in Ashen Foundry",
+  		description: "Molten greatsword that cleaves wide arcs, shatters cracked walls, and ignites foes.",
+  		descriptionAr: "سيف عظيم ملتهب يقطع بضربات واسعة ويحطم الجدران المتشققة.",
+  		specialName: "Inferno Cleave",
+  		specialNameAr: "شق الجحيم",
+  		specialDesc: "Unleashes a blazing 360° fire shockwave that crushes shields and burns everything nearby.",
+  		specialDescAr: "يطلق موجة نار دائرية تحطم الدروع وتحرق جميع الأعداء القريبين.",
+  		damage: 44,
+  		heavyMultiplier: 2.3,
+  		range: 3.7,
+  		arcDeg: 175,
+  		cooldown: 0.62,
+  		heavyCooldown: 1.05,
+  		comboMax: 2,
+  		knockback: 9.5,
+  		stagger: 50,
+  		guardBreak: 68,
+  		dashRefundOnHit: 3,
+  		lifesteal: 0,
+  		breaksWalls: true,
+  		isRanged: false,
+  		vfx: "fx_slash_fire",
+  		heavyVfx: "fx_burst_gold",
+  		sfx: "sfx_fire_slash",
+  		icon: "custom_ember_greatsword",
+  		color: "#ff6b35",
+  		upgradeCosts: [0, 120, 260],
+  		pros: "Massive fire cleave & breaks cracked walls",
+  		cons: "Slower swing recovery"
+  	},
+  	{
+  		id: "astral_chakram",
+  		slot: 7,
+  		name: "Astral Chakram",
+  		nameAr: "قرص النجوم",
+  		type: "ranged",
+  		unlockedByDefault: false,
+  		unlockSource: "Dash-Only Nebula Sanctum in Astral Observatory",
+  		description: "Razor-sharp starlight disc that slices through enemies at high speed and refunds Ghost Dash.",
+  		descriptionAr: "قرص نجمي سريع يخترق الأعداء من بعيد ويشحن طاقة الاندفاع.",
+  		specialName: "Starlight Nova",
+  		specialNameAr: "انفجار النجوم",
+  		specialDesc: "Launches a piercing high-velocity astral disc that cuts through entire lines of foes.",
+  		specialDescAr: "يطلق قرصًا نجميًا خارقًا يخترق صفوف الأعداء.",
+  		damage: 26,
+  		heavyMultiplier: 2.15,
+  		range: 16,
+  		arcDeg: 40,
+  		cooldown: 0.3,
+  		heavyCooldown: 0.7,
+  		comboMax: 3,
+  		knockback: 3.6,
+  		stagger: 20,
+  		guardBreak: 24,
+  		dashRefundOnHit: 7,
+  		lifesteal: 0,
+  		breaksWalls: false,
+  		isRanged: true,
+  		projectileSpeed: 22,
+  		vfx: "fx_orb_cyan",
+  		heavyVfx: "fx_orb_gold",
+  		sfx: "sfx_reflect_ping",
+  		icon: "custom_astral_chakram",
+  		color: "#BDECF7",
+  		upgradeCosts: [0, 130, 280],
+  		pros: "Fastest ranged weapon & high Dash refund",
+  		cons: "Requires defeating Wing 4 to reach Wing 5"
   	}
   ];
 
@@ -2937,6 +3131,101 @@ html, body {
   			defensePenalty: 0.25
   		},
   		color: "#8155C9"
+  	},
+  	{
+  		id: "ember_heart",
+  		name: "Ember Heart",
+  		nameAr: "قلب الجمر",
+  		realm: "wing4",
+  		locationDesc: "Ashen Foundry — Behind a cracked forge wall",
+  		locationDescAr: "الحدادة الرمادية — خلف جدار متشقق في المسبك",
+  		description: "Grants +1 Max Heart and +20% all attack damage.",
+  		descriptionAr: "يمنح +1 قلب أقصى ويزيد ضرر جميع الهجمات +20%.",
+  		effectSummary: "+1 Max Heart, +20% Attack",
+  		stats: {
+  			bonusMaxHearts: 1,
+  			allAttackMult: 0.2
+  		},
+  		color: "#ff6b35"
+  	},
+  	{
+  		id: "vampiric_chalice",
+  		name: "Vampiric Chalice",
+  		nameAr: "كأس الدماء",
+  		realm: "wing4",
+  		locationDesc: "Ashen Foundry — Dash-only hidden dark crucible",
+  		locationDescAr: "الحدادة الرمادية — جزيرة الظلام المخفية بالاندفاع",
+  		description: "Defeating enemies restores +15 Curse Energy and has a 25% chance to heal 1 Heart.",
+  		descriptionAr: "هزيمة الأعداء تستعيد +15 طاقة خاصة وفرصة 25% لعلاج قلب.",
+  		effectSummary: "Kill Sustain (+SP & Heal chance)",
+  		stats: {
+  			vampiricKill: true
+  		},
+  		color: "#C94A59"
+  	},
+  	{
+  		id: "astral_compass",
+  		name: "Astral Compass",
+  		nameAr: "بوصلة النجوم",
+  		realm: "wing5",
+  		locationDesc: "Astral Observatory — Dash-only Nebula Sanctum",
+  		locationDescAr: "المرصد النجمي — ملاذ السديم المخفي بالاندفاع",
+  		description: "Boosts movement speed by +20% and Ghost Dash regeneration by +30%.",
+  		descriptionAr: "يزيد سرعة الحركة +20% وشحن الاندفاع الشبحي +30%.",
+  		effectSummary: "+20% Move Speed, +30% Dash Regen",
+  		stats: {
+  			moveSpeedMult: 0.2,
+  			dashRegenMult: 0.3
+  		},
+  		color: "#BDECF7"
+  	},
+  	{
+  		id: "smuggled_ring",
+  		name: "Smuggled Sigil Ring",
+  		nameAr: "خاتم الختم المهرب",
+  		realm: "wing2",
+  		locationDesc: "Sold by Vaelen the Captive Peddler after freeing him",
+  		locationDescAr: "يباع لدى التاجر الأسير فايلن بعد تحريره",
+  		description: "Black-market signet that boosts all attack damage by +15% and Dash regeneration by +20%.",
+  		descriptionAr: "خاتم مهرب يزيد ضرر الهجمات +15% وشحن الاندفاع +20%.",
+  		effectSummary: "+15% Attack, +20% Dash Regen",
+  		stats: {
+  			allAttackMult: 0.15,
+  			dashRegenMult: 0.2
+  		},
+  		color: "#D6AA62"
+  	},
+  	{
+  		id: "wardens_greaves",
+  		name: "Warden's Greaves",
+  		nameAr: "دروع ساق الحارس",
+  		realm: "wing3",
+  		locationDesc: "Sunken Crypts — Guarded by Crypt Bone-Lord",
+  		locationDescAr: "السراديب الغارقة — يحرسها سيد عظام السرداب",
+  		description: "Heavy spectral greaves boosting movement speed +15% and guard-break power +35%.",
+  		descriptionAr: "دروع تزيد سرعة الحركة +15% وكسر الدروع +35%.",
+  		effectSummary: "+15% Speed, +35% Guard Break",
+  		stats: {
+  			moveSpeedMult: 0.15,
+  			guardBreakMult: 0.35
+  		},
+  		color: "#90D8FF"
+  	},
+  	{
+  		id: "starlight_prism",
+  		name: "Starlight Prism",
+  		nameAr: "منشور ضوء النجوم",
+  		realm: "wing5",
+  		locationDesc: "Astral Observatory — Guarded by Astral Archon",
+  		locationDescAr: "المرصد النجمي — يحرسه أركون النجوم",
+  		description: "Refracts spectral energy, boosting ranged damage +25% and Special charge +20%.",
+  		descriptionAr: "يزيد ضرر المقذوفات +25% وشحن القدرة الخاصة +20%.",
+  		effectSummary: "+25% Ranged Damage, +20% SP Charge",
+  		stats: {
+  			rangedMult: 0.25,
+  			specialChargeMult: 0.2
+  		},
+  		color: "#61E8F2"
   	}
   ];
 
@@ -2967,7 +3256,8 @@ html, body {
         revealEchoes: false,
         specialChargeMult: 1.0,
         allAttackMult: 1.0,
-        defensePenalty: 0
+        defensePenalty: 0,
+        vampiricKill: false
       };
       for (const id of collectedIds || []) {
         const r = this.byId.get(id);
@@ -2985,6 +3275,7 @@ html, body {
         if (s.specialChargeMult) mods.specialChargeMult += s.specialChargeMult;
         if (s.allAttackMult) mods.allAttackMult += s.allAttackMult;
         if (s.defensePenalty) mods.defensePenalty += s.defensePenalty;
+        if (s.vampiricKill) mods.vampiricKill = true;
       }
       return mods;
     }
@@ -3313,6 +3604,26 @@ html, body {
   			z: 4,
   			role: "guide",
   			color: "#61E8F2"
+  		},
+  		{
+  			id: "hub_vaelen",
+  			name: "Vaelen the Freed Peddler",
+  			nameAr: "فايلن التاجر المحرر",
+  			x: -13.5,
+  			z: 4,
+  			role: "prisoner_merchant",
+  			onlyIfFreed: "prisoner_vaelen",
+  			color: "#D6AA62"
+  		},
+  		{
+  			id: "hub_orin",
+  			name: "Orin the Master Smith",
+  			nameAr: "أورين الحداد الأسير",
+  			x: 13.5,
+  			z: -2.5,
+  			role: "prisoner_smith",
+  			onlyIfFreed: "prisoner_orin",
+  			color: "#ff6b35"
   		}
   	],
   	interactables: [
@@ -3462,12 +3773,31 @@ html, body {
   			floor: "stone"
   		},
   		{
+  			id: "w1_cracked_hollow",
+  			x: -31,
+  			z: -26,
+  			w: 11,
+  			d: 10,
+  			floor: "stone"
+  		},
+  		{
   			id: "w1_boss",
   			x: 0,
   			z: -62,
   			w: 28,
   			d: 28,
   			floor: "dirt"
+  		}
+  	],
+  	crackedWalls: [
+  		{
+  			id: "w1_cracked_west",
+  			x: -24.5,
+  			z: -26,
+  			w: 1.8,
+  			d: 4.2,
+  			label: "Cracked Bramble Wall (Needs Hammer/Greatsword)",
+  			labelAr: "جدار متشقق (يحتاج مطرقة أو سيف الجمر)"
   		}
   	],
   	walls: [
@@ -3625,6 +3955,7 @@ html, body {
   			id: "w1_halberd_pickup",
   			type: "weapon_pickup",
   			weaponId: "iron_halberd",
+  			requiresSubBoss: "sub_thornback_ravager",
   			x: 20,
   			z: -26,
   			label: "Iron Halberd",
@@ -3641,17 +3972,26 @@ html, body {
   		{
   			id: "sec_cache_w1",
   			type: "secret_cache",
-  			shards: 45,
+  			shards: 26,
   			healFull: true,
   			x: 18,
   			z: -40,
-  			label: "Hidden Briar Cache (+45 Shards)",
-  			labelAr: "كنز الأشواك المخفي (+45 شظية)"
+  			label: "Hidden Briar Cache (+26 Shards)",
+  			labelAr: "كنز الأشواك المخفي (+26 شظية)"
+  		},
+  		{
+  			id: "w1_elixir_chest",
+  			type: "elixir_pickup",
+  			x: -32,
+  			z: -26,
+  			label: "Soul Elixir",
+  			labelAr: "إكسير الروح"
   		}
   	],
   	relics: [
   		{
   			id: "wisp_battery",
+  			requiresSubBoss: "sub_thornback_ravager",
   			x: 22,
   			z: -29
   		},
@@ -3709,6 +4049,44 @@ html, body {
   			x: 0,
   			z: -64,
   			bossTriggerZ: -49
+  		}
+  	],
+  	subBosses: [
+  		{
+  			id: "sub_thornback_ravager",
+  			enemy: "sub_thornback_ravager",
+  			x: 17,
+  			z: -26,
+  			guardsLabel: "Iron Halberd & Wisp Battery"
+  		}
+  	],
+  	arenas: [
+  		{
+  			id: "arena_w1_glade",
+  			name: "Bramble Ambush Arena",
+  			nameAr: "ساحة كمين الأشواك",
+  			trigger: { x: 0, z: -26, w: 12, d: 10 },
+  			bounds: { x: 0, z: -26, w: 21.6, d: 17.6 },
+  			gates: [
+  				{ x: 0, z: -17.2, w: 8.2, d: 1.5 },
+  				{ x: 0, z: -34.8, w: 8.2, d: 1.5 },
+  				{ x: 10.8, z: -26, w: 1.5, d: 8.0 },
+  				{ x: -10.8, z: -26, w: 1.5, d: 8.0 }
+  			],
+  			waves: [
+  				[
+  					{ enemy: "thorn_crawler", x: -6, z: -22 },
+  					{ enemy: "thorn_crawler", x: 6, z: -22 },
+  					{ enemy: "cursed_wolf", x: 0, z: -31 }
+  				],
+  				[
+  					{ enemy: "cursed_wolf", x: -7, z: -29 },
+  					{ enemy: "cursed_wolf", x: 7, z: -29 },
+  					{ enemy: "boar_minion", x: 0, z: -21 }
+  				]
+  			],
+  			rewardShards: 30,
+  			rewardElixir: 1
   		}
   	]
   };
@@ -4057,6 +4435,54 @@ html, body {
   			z: -60,
   			bossTriggerZ: -46
   		}
+  	],
+  	npcs: [
+  		{
+  			id: "prisoner_vaelen",
+  			name: "Vaelen the Captive Peddler",
+  			nameAr: "فايلن التاجر الأسير",
+  			x: -23,
+  			z: 1,
+  			role: "prisoner_merchant",
+  			requiresSubBoss: "sub_hex_jailer",
+  			color: "#D6AA62"
+  		}
+  	],
+  	subBosses: [
+  		{
+  			id: "sub_hex_jailer",
+  			enemy: "sub_hex_jailer",
+  			x: -18,
+  			z: -3,
+  			freesPrisoner: "prisoner_vaelen",
+  			guardsLabel: "Captive Merchant Vaelen"
+  		}
+  	],
+  	arenas: [
+  		{
+  			id: "arena_w2_hall",
+  			name: "Hex Ritual Arena",
+  			nameAr: "ساحة طقوس اللعنة",
+  			trigger: { x: 0, z: -23, w: 11, d: 9 },
+  			bounds: { x: 0, z: -23, w: 17.6, d: 15.6 },
+  			gates: [
+  				{ x: 0, z: -15.2, w: 10, d: 1.5 },
+  				{ x: 0, z: -30.8, w: 10, d: 1.5 }
+  			],
+  			waves: [
+  				[
+  					{ enemy: "swamp_crawler", x: -5, z: -20 },
+  					{ enemy: "swamp_crawler", x: 5, z: -20 },
+  					{ enemy: "bog_wisp", x: 0, z: -28 }
+  				],
+  				[
+  					{ enemy: "hex_cultist", x: -6, z: -26 },
+  					{ enemy: "hex_cultist", x: 6, z: -26 },
+  					{ enemy: "cursed_frog", x: 0, z: -19 }
+  				]
+  			],
+  			rewardShards: 40
+  		}
   	]
   };
   var wing3 = {
@@ -4330,6 +4756,12 @@ html, body {
   			z: -2
   		},
   		{
+  			id: "wardens_greaves",
+  			requiresSubBoss: "sub_crypt_bonelord",
+  			x: -21,
+  			z: -2
+  		},
+  		{
   			id: "echo_locket",
   			x: -19,
   			z: -20
@@ -4373,6 +4805,40 @@ html, body {
   			x: 0,
   			z: -56,
   			bossTriggerZ: -43
+  		}
+  	],
+  	subBosses: [
+  		{
+  			id: "sub_crypt_bonelord",
+  			enemy: "sub_crypt_bonelord",
+  			x: -17,
+  			z: 2,
+  			guardsLabel: "Warden's Greaves Relic"
+  		}
+  	],
+  	arenas: [
+  		{
+  			id: "arena_w3_hall",
+  			name: "Crypt Gauntlet Arena",
+  			nameAr: "ساحة حصار السرداب",
+  			trigger: { x: 0, z: -17, w: 10, d: 10 },
+  			bounds: { x: 0, z: -17, w: 15.6, d: 17.6 },
+  			gates: [
+  				{ x: 0, z: -8.2, w: 10, d: 1.5 },
+  				{ x: 0, z: -25.8, w: 10, d: 1.5 }
+  			],
+  			waves: [
+  				[
+  					{ enemy: "armored_skeleton", x: -5, z: -13 },
+  					{ enemy: "armored_skeleton", x: 5, z: -13 },
+  					{ enemy: "drowned_spirit", x: 0, z: -22 }
+  				],
+  				[
+  					{ enemy: "hollow_knight", x: -5, z: -21 },
+  					{ enemy: "crypt_sentinel", x: 5, z: -21 }
+  				]
+  			],
+  			rewardShards: 50
   		}
   	]
   };
@@ -4572,12 +5038,270 @@ html, body {
   		}
   	]
   };
+  var wing4 = {
+  	id: "wing4",
+  	name: "Ashen Foundry",
+  	nameAr: "الحدادة الرمادية",
+  	subtitle: "Fourth Wing",
+  	subtitleAr: "الجناح الرابع",
+  	ambience: "amb_foundry",
+  	fogColor: "#1f0e0a",
+  	groundColor: "#2e1a16",
+  	floorTexture: "env_tile_lava_grate",
+  	ambientColor: "#d96b38",
+  	spawn: { x: 0, z: 24 },
+  	walkZones: [
+  		{ id: "w4_entry", x: 0, z: 20, w: 22, d: 15, floor: "stone" },
+  		{ id: "w4_smeltery", x: 0, z: 0, w: 28, d: 24, floor: "grate" },
+  		{ id: "w4_west_anvil", x: -21, z: 0, w: 14, d: 14, floor: "stone" },
+  		{ id: "w4_cracked_forge", x: -34, z: 0, w: 12, d: 12, floor: "grate" },
+  		{ id: "w4_east_catwalk", x: 21, z: 0, w: 14, d: 14, floor: "grate" },
+  		{ id: "w4_secret_crucible", x: 35.5, z: 0, w: 11, d: 11, floor: "stone", secretDark: true },
+  		{ id: "w4_bridge_n", x: 0, z: -20, w: 14, d: 16, floor: "grate" },
+  		{ id: "w4_shrine", x: 0, z: -36, w: 14, d: 12, floor: "stone" },
+  		{ id: "w4_boss", x: 0, z: -60, w: 30, d: 30, floor: "grate" }
+  	],
+  	crackedWalls: [
+  		{ id: "w4_cracked_1", x: -27.5, z: 0, w: 2, d: 4.5, label: "Cracked Foundry Wall (Needs Hammer)", labelAr: "جدار المسبك المتشقق (يحتاج مطرقة)" }
+  	],
+  	crumblingTiles: [
+  		{ x: -3, z: -18, w: 3, d: 3 },
+  		{ x: 3, z: -22, w: 3, d: 3 }
+  	],
+  	walls: [
+  		{ x: -8, z: 6, w: 2.2, d: 2.2, prop: "env_column_broken" },
+  		{ x: 8, z: 6, w: 2.2, d: 2.2, prop: "env_column_broken" },
+  		{ x: -8, z: -54, w: 2.4, d: 2.4, prop: "env_column_broken" },
+  		{ x: 8, z: -54, w: 2.4, d: 2.4, prop: "env_column_broken" }
+  	],
+  	props: [
+  		{ x: -6, z: 22, tex: "env_torch_wall", light: "#ff6b35", scale: 2.6 },
+  		{ x: 6, z: 22, tex: "env_torch_wall", light: "#ff6b35", scale: 2.6 },
+  		{ x: -20, z: -4, tex: "env_candelabra", light: "#ff9e44", scale: 2.6 },
+  		{ x: 0, z: -72, tex: "env_crystal_pedestal", light: "#ff6b35", scale: 3 }
+  	],
+  	portals: [
+  		{ id: "w4_entry_portal", x: -6.5, z: 20.5, type: "return", targetRealm: "sanctuary", label: "Return to Sanctuary", labelAr: "العودة للملاذ" },
+  		{ id: "w4_boss_return", x: 0, z: -70, type: "return", targetRealm: "sanctuary", requiresBoss: "boss_cinder_colossus", label: "Return Portal", labelAr: "بوابة العودة" }
+  	],
+  	interactables: [
+  		{ id: "w4_save", type: "save_shrine", x: -4, z: -36, label: "Foundry Shrine", labelAr: "مذبح الحفظ" },
+  		{ id: "w4_shortcut", type: "sub_warp", x: 4, z: -36, label: "Foundry Waystone", labelAr: "حجر الانتقال" },
+  		{ id: "w4_greatsword_pickup", type: "weapon_pickup", weaponId: "ember_greatsword", x: -35, z: 0, label: "Ember Greatsword", labelAr: "سيف الجمر العظيم" },
+  		{ id: "w4_elixir", type: "elixir_pickup", x: 22, z: -4, label: "Soul Elixir", labelAr: "إكسير الروح" },
+  		{ id: "sec_cache_w4", type: "secret_cache", shards: 45, healFull: true, x: 36, z: 2, label: "Hidden Crucible Cache (+45 Shards)", labelAr: "كنز البوتقة المخفي (+45 شظية)" }
+  	],
+  	relics: [
+  		{ id: "ember_heart", x: -34, z: -4 },
+  		{ id: "vampiric_chalice", x: 35, z: -2 }
+  	],
+  	memories: [],
+  	spawns: [
+  		{ enemy: "cinder_imp", x: -5, z: 4 },
+  		{ enemy: "cinder_imp", x: 5, z: -2 },
+  		{ enemy: "ember_golem", x: -18, z: 0 },
+  		{ enemy: "cinder_imp", x: 18, z: 2 },
+  		{ enemy: "ember_golem", x: 0, z: -20 },
+  		{ enemy: "boss_cinder_colossus", x: 0, z: -60, bossTriggerZ: -45 }
+  	],
+  	npcs: [
+  		{
+  			id: "prisoner_orin",
+  			name: "Orin the Chained Smith",
+  			nameAr: "أورين الحداد الأسير",
+  			x: 24.5,
+  			z: 0,
+  			role: "prisoner_smith",
+  			requiresSubBoss: "sub_magma_forgemaster",
+  			color: "#ff6b35"
+  		}
+  	],
+  	subBosses: [
+  		{
+  			id: "sub_magma_forgemaster",
+  			enemy: "sub_magma_forgemaster",
+  			x: 19,
+  			z: 0,
+  			freesPrisoner: "prisoner_orin",
+  			guardsLabel: "Captive Smith Orin"
+  		}
+  	],
+  	arenas: [
+  		{
+  			id: "arena_w4_smeltery",
+  			name: "Foundry Crucible Arena",
+  			nameAr: "ساحة بوتقة الحدادة",
+  			trigger: { x: 0, z: 0, w: 13, d: 11 },
+  			bounds: { x: 0, z: 0, w: 27.6, d: 23.6 },
+  			gates: [
+  				{ x: 0, z: 11.8, w: 12, d: 1.5 },
+  				{ x: 0, z: -11.8, w: 12, d: 1.5 },
+  				{ x: -13.8, z: 0, w: 1.5, d: 10 },
+  				{ x: 13.8, z: 0, w: 1.5, d: 10 }
+  			],
+  			waves: [
+  				[
+  					{ enemy: "cinder_imp", x: -7, z: -5 },
+  					{ enemy: "cinder_imp", x: 7, z: -5 },
+  					{ enemy: "cinder_imp", x: 0, z: 6 }
+  				],
+  				[
+  					{ enemy: "ember_golem", x: -6, z: -6 },
+  					{ enemy: "cinder_imp", x: 6, z: -6 },
+  					{ enemy: "cinder_imp", x: 0, z: 7 }
+  				]
+  			],
+  			rewardShards: 60
+  		}
+  	]
+  };
+
+  var wing5 = {
+  	id: "wing5",
+  	name: "Astral Observatory",
+  	nameAr: "المرصد النجمي",
+  	subtitle: "Fifth Wing",
+  	subtitleAr: "الجناح الخامس",
+  	ambience: "amb_eclipse",
+  	fogColor: "#0a0d24",
+  	groundColor: "#141b3d",
+  	floorTexture: "env_tile_stone_wall",
+  	ambientColor: "#6388ff",
+  	spawn: { x: 0, z: 24 },
+  	walkZones: [
+  		{ id: "w5_entry", x: 0, z: 20, w: 22, d: 15, floor: "stone" },
+  		{ id: "w5_orrery", x: 0, z: 0, w: 28, d: 24, floor: "stone" },
+  		{ id: "w5_west_lens", x: -22, z: 0, w: 12, d: 14, floor: "grate" },
+  		{ id: "w5_east_lens", x: 22, z: 0, w: 12, d: 14, floor: "grate" },
+  		{ id: "w5_secret_nebula", x: 36, z: 0, w: 11, d: 11, floor: "stone", secretDark: true },
+  		{ id: "w5_cracked_archive", x: -34.5, z: 0, w: 11, d: 10, floor: "stone" },
+  		{ id: "w5_starbridge", x: 0, z: -22, w: 12, d: 18, floor: "grate" },
+  		{ id: "w5_shrine", x: 0, z: -38, w: 14, d: 12, floor: "stone" },
+  		{ id: "w5_boss", x: 0, z: -62, w: 30, d: 30, floor: "stone" }
+  	],
+  	movingPlatforms: [
+  		{ id: "w5_plat_w", x: -14, z: 0, w: 3.6, d: 3.6, axis: "x", min: -15.5, max: -12.5, speed: 1.2 },
+  		{ id: "w5_plat_e", x: 14, z: 0, w: 3.6, d: 3.6, axis: "x", min: 12.5, max: 15.5, speed: 1.2 }
+  	],
+  	crackedWalls: [
+  		{ id: "w5_cracked_1", x: -28.5, z: 0, w: 2, d: 4.4, label: "Cracked Starlight Wall (Needs Hammer/Greatsword)", labelAr: "جدار النجوم المتشقق" }
+  	],
+  	walls: [
+  		{ x: -7, z: 6, w: 2.2, d: 2.2, prop: "env_column_broken" },
+  		{ x: 7, z: 6, w: 2.2, d: 2.2, prop: "env_column_broken" },
+  		{ x: -9, z: -56, w: 2.4, d: 2.4, prop: "env_candelabra" },
+  		{ x: 9, z: -56, w: 2.4, d: 2.4, prop: "env_candelabra" }
+  	],
+  	props: [
+  		{ x: -6, z: 22, tex: "env_candelabra", light: "#BDECF7", scale: 2.6 },
+  		{ x: 6, z: 22, tex: "env_candelabra", light: "#BDECF7", scale: 2.6 },
+  		{ x: 0, z: -74, tex: "env_crystal_pedestal", light: "#BDECF7", scale: 3 }
+  	],
+  	portals: [
+  		{ id: "w5_entry_portal", x: -6.5, z: 20.5, type: "return", targetRealm: "sanctuary", label: "Return to Sanctuary", labelAr: "العودة للملاذ" },
+  		{ id: "w5_boss_return", x: 0, z: -72, type: "return", targetRealm: "sanctuary", requiresBoss: "boss_eclipse_seraph", label: "Return Portal", labelAr: "بوابة العودة" }
+  	],
+  	interactables: [
+  		{ id: "w5_save", type: "save_shrine", x: -4, z: -38, label: "Astral Shrine", labelAr: "مذبح الحفظ" },
+  		{ id: "w5_shortcut", type: "sub_warp", x: 4, z: -38, label: "Astral Waystone", labelAr: "حجر الانتقال" },
+  		{ id: "w5_chakram_pickup", type: "weapon_pickup", weaponId: "astral_chakram", x: 36, z: 2, label: "Astral Chakram", labelAr: "قرص النجوم" },
+  		{ id: "w5_elixir", type: "elixir_pickup", x: -35, z: 0, label: "Soul Elixir", labelAr: "إكسير الروح" },
+  		{ id: "sec_cache_w5", type: "secret_cache", shards: 55, healFull: true, x: -35, z: -3, label: "Hidden Starlight Vault (+55 Shards)", labelAr: "خزينة النجوم المخفية (+55 شظية)" }
+  	],
+  	relics: [
+  		{ id: "astral_compass", x: 36, z: -2 },
+  		{ id: "starlight_prism", requiresSubBoss: "sub_astral_archon", x: -24, z: 3 }
+  	],
+  	memories: [],
+  	spawns: [
+  		{ enemy: "star_wraith", x: -5, z: 4 },
+  		{ enemy: "void_acolyte", x: 5, z: -3 },
+  		{ enemy: "star_wraith", x: -22, z: 2 },
+  		{ enemy: "void_acolyte", x: 22, z: -2 },
+  		{ enemy: "star_wraith", x: 0, z: -22 },
+  		{ enemy: "boss_eclipse_seraph", x: 0, z: -62, bossTriggerZ: -47 }
+  	],
+  	subBosses: [
+  		{
+  			id: "sub_astral_archon",
+  			enemy: "sub_astral_archon",
+  			x: -21,
+  			z: 0,
+  			guardsLabel: "Starlight Prism Relic"
+  		}
+  	],
+  	arenas: [
+  		{
+  			id: "arena_w5_orrery",
+  			name: "Starlight Trial Arena",
+  			nameAr: "ساحة اختبار النجوم",
+  			trigger: { x: 0, z: 0, w: 13, d: 11 },
+  			bounds: { x: 0, z: 0, w: 27.6, d: 23.6 },
+  			gates: [
+  				{ x: 0, z: 11.8, w: 12, d: 1.5 },
+  				{ x: 0, z: -11.8, w: 12, d: 1.5 },
+  				{ x: -13.8, z: 0, w: 1.5, d: 8 },
+  				{ x: 13.8, z: 0, w: 1.5, d: 8 }
+  			],
+  			waves: [
+  				[
+  					{ enemy: "star_wraith", x: -7, z: -6 },
+  					{ enemy: "star_wraith", x: 7, z: -6 },
+  					{ enemy: "void_acolyte", x: 0, z: 6 }
+  				],
+  				[
+  					{ enemy: "void_acolyte", x: -7, z: 5 },
+  					{ enemy: "void_acolyte", x: 7, z: 5 },
+  					{ enemy: "star_wraith", x: 0, z: -7 }
+  				]
+  			],
+  			rewardShards: 75
+  		}
+  	]
+  };
+
+  var mortal_vessel_arena = {
+  	id: "mortal_vessel_arena",
+  	name: "The Stasis Sanctum",
+  	nameAr: "ملاذ الجسد الساكن",
+  	subtitle: "Threshold of Humanity",
+  	subtitleAr: "عتبة استعادة الجسد",
+  	ambience: "amb_eclipse",
+  	fogColor: "#090814",
+  	groundColor: "#161429",
+  	floorTexture: "env_tile_stone_wall",
+  	ambientColor: "#6372b5",
+  	spawn: { x: 0, z: 12 },
+  	walkZones: [
+  		{ id: "mva_floor", x: 0, z: 0, w: 34, d: 34, floor: "stone" }
+  	],
+  	walls: [
+  		{ x: -9.5, z: -9.5, w: 2.4, d: 2.4, prop: "env_column_broken", destructibleByBoss: true, isPowerPillar: true },
+  		{ x: 9.5, z: -9.5, w: 2.4, d: 2.4, prop: "env_column_broken", destructibleByBoss: true, isPowerPillar: true },
+  		{ x: -9.5, z: 6.5, w: 2.4, d: 2.4, prop: "env_column_broken", destructibleByBoss: true, isPowerPillar: true },
+  		{ x: 9.5, z: 6.5, w: 2.4, d: 2.4, prop: "env_column_broken", destructibleByBoss: true, isPowerPillar: true }
+  	],
+  	props: [
+  		{ x: 0, z: -14.5, tex: "env_throne_stone", light: "#D6AA62", scale: 3.4 }
+  	],
+  	portals: [],
+  	interactables: [
+  		{ id: "mva_mortal_body", type: "mortal_body", x: 0, z: -5.5, label: "Reclaim Your Mortal Body", labelAr: "استعادة جسدك البشري" }
+  	],
+  	relics: [],
+  	memories: [],
+  	spawns: []
+  };
+
   var levelsData = {
   	sanctuary: sanctuary,
   	wing1: wing1,
   	wing2: wing2,
   	wing3: wing3,
-  	spire: spire
+  	wing4: wing4,
+  	wing5: wing5,
+  	spire: spire,
+  	mortal_vessel_arena: mortal_vessel_arena
   };
 
   const CREDITS_AR_1 = 'إعداد وتصميم وبرمجة / مزمل صلاح دقوش';
@@ -4836,6 +5560,7 @@ html, body {
             <button class="mini-pill" id="btn-hud-quests">${this.input.isTouchDevice ? 'Quests' : 'Quests [Q]'}</button>
             <button class="mini-pill" id="btn-hud-inv">${this.input.isTouchDevice ? 'Relics' : 'Relics [I]'}</button>
             <button class="mini-pill" id="btn-hud-map">${this.input.isTouchDevice ? 'Map' : 'Map [M]'}</button>
+            <button class="mini-pill" id="btn-hud-elixir" style="color:#ff94a2">🧪 1 [H]</button>
             <button class="mini-pill" id="btn-hud-mem">Echoes</button>
             <button class="mini-pill" id="btn-hud-touch">Pad</button>
             <button class="mini-pill" id="btn-hud-pause">Pause</button>
@@ -4868,6 +5593,26 @@ html, body {
           <button class="touch-btn dash" id="tb-dash">DASH</button>
           <button class="touch-btn atk" style="grid-column:span 3;width:100%;height:42px" id="tb-atk">ATTACK</button>
         </div>
+      </div>
+
+      <!-- Black-Screen Final Destiny Overlay -->
+      <div id="destiny-black-overlay">
+        <div class="destiny-lines-wrap" id="destiny-lines-wrap"></div>
+        <div class="destiny-choices-row" id="destiny-choices-row">
+          <div class="destiny-choice-card">
+            <img id="destiny-img-guardian" style="height:86px;margin:auto;object-fit:contain;filter:drop-shadow(0 0 12px #8155C9)" alt="Guardian" />
+            <div class="font-display" style="color:#a577f2;font-size:0.95rem">Eternal Guardian of Ghostreach</div>
+            <div style="font-size:0.78rem;color:#cbd5e1">Abandon your body, destroy the curse forever, and save countless lives.</div>
+            <button class="gr-btn" style="border-color:#8155C9" id="btn-destiny-guardian">Abandon Body & Guard Ghostreach</button>
+          </div>
+          <div class="destiny-choice-card warm-card">
+            <img id="destiny-img-human" style="height:86px;margin:auto;object-fit:contain;filter:drop-shadow(0 0 12px #D6AA62)" alt="Humanity" />
+            <div class="font-display" style="color:#ffd170;font-size:0.95rem">Restore Your Humanity</div>
+            <div style="font-size:0.78rem;color:#cbd5e1">Approach your dormant body, feel the sunlight and warmth once more.</div>
+            <button class="gr-btn primary" id="btn-destiny-reclaim">Take Your Body & Restore Humanity</button>
+          </div>
+        </div>
+        <div class="destiny-skip-hint" id="destiny-skip-hint">Click or press Space to continue</div>
       </div>
 
       <!-- Souls-like Death Overlay -->
@@ -4914,6 +5659,7 @@ html, body {
       click('btn-hud-quests', () => this.openQuestsModal());
       click('btn-hud-inv', () => this.openInventoryModal());
       click('btn-hud-map', () => this.openMapModal(false));
+      click('btn-hud-elixir', () => this.handlers.onUseElixir?.());
       click('btn-hud-mem', () => this.openMemoriesModal());
       click('btn-hud-touch', () => {
         this.showMobilePad = !this.showMobilePad;
@@ -5166,6 +5912,8 @@ html, body {
       document.getElementById('hud-dash-tier').textContent = `D-${['I', 'II', 'III', 'IV'][Math.min(3, (player.dashTier || 1) - 1)]}`;
       document.getElementById('hud-curse-fill').style.width = `${Math.round(player.curseEnergy)}%`;
       document.getElementById('hud-shards').innerHTML = `◆ <span class="ltr-num">${save.shards || 0}</span>`;
+      const elxBtn = document.getElementById('btn-hud-elixir');
+      if (elxBtn) elxBtn.textContent = `🧪 ${save.elixirs || 0}${this.input.isTouchDevice ? '' : ' [H]'}`;
       document.getElementById('hud-cores').innerHTML = `⚙ <span class="ltr-num">${save.forgeCores || 0}/3</span>`;
 
       const sealsEl = document.getElementById('hud-seals');
@@ -5349,30 +6097,46 @@ html, body {
 
     openPauseModal() {
       const t = (k) => this.i18n.t(k);
+      const locked = Boolean(this.handlers.isArenaLocked?.());
       this.openModal('pause', `
-      ${this.modalHeader(t('pause'))}
+      ${this.modalHeader(locked ? '⚔ Arena Locked' : t('pause'))}
+      ${locked ? '<p style="text-align:center;color:#ff94a2;font-size:0.86rem;margin:0 0 8px">All exits are sealed! Defeat all waves, fall in battle, or abandon without saving.</p>' : ''}
       <div class="menu-btn-stack" style="margin:10px auto">
         <button class="gr-btn primary" id="pm-resume">${t('resume')}</button>
-        <button class="gr-btn" id="pm-save">${t('saveNow')}</button>
+        <button class="gr-btn" id="pm-save" ${locked ? 'disabled' : ''}>${locked ? '🔒 Save Locked in Arena' : t('saveNow')}</button>
         <button class="gr-btn" id="pm-settings">${t('settings')}</button>
         <button class="gr-btn" id="pm-controls">${t('controls')}</button>
         <button class="gr-btn" id="pm-about">${t('aboutGame')}</button>
-        <button class="gr-btn" id="pm-title">Return to Title</button>
+        ${locked
+          ? '<button class="gr-btn danger" id="pm-abandon">Abandon Arena (Exit Without Saving)</button>'
+          : '<button class="gr-btn" id="pm-title">Return to Title</button>'}
       </div>
     `);
       this.bindCloseBtn();
       document.getElementById('pm-resume').onclick = () => this.closeModal();
       document.getElementById('pm-save').onclick = () => {
-        this.handlers.onManualSave?.();
-        this.closeModal();
+        if (!locked) {
+          this.handlers.onManualSave?.();
+          this.closeModal();
+        }
       };
       document.getElementById('pm-settings').onclick = () => this.openSettingsModal();
       document.getElementById('pm-controls').onclick = () => this.openControlsModal();
       document.getElementById('pm-about').onclick = () => this.openAboutModal();
-      document.getElementById('pm-title').onclick = () => {
-        this.closeModal();
-        this.handlers.onExitToTitle?.();
-      };
+      const abandonBtn = document.getElementById('pm-abandon');
+      if (abandonBtn) {
+        abandonBtn.onclick = () => {
+          this.closeModal();
+          this.handlers.onAbandonWithoutSaving?.();
+        };
+      }
+      const titleBtn = document.getElementById('pm-title');
+      if (titleBtn) {
+        titleBtn.onclick = () => {
+          this.closeModal();
+          this.handlers.onExitToTitle?.();
+        };
+      }
     }
 
     openQuestsModal() {
@@ -5430,7 +6194,7 @@ html, body {
       ${this.modalHeader(`${this.i18n.t('weapons')} & ${this.i18n.t('relics')}`)}
       <h3 style="color:#BDECF7;margin:6px 0">${this.i18n.t('weapons')}</h3>
       <div class="modal-grid">${wCards}</div>
-      <h3 style="color:#D6AA62;margin:14px 0 6px">${this.i18n.t('relics')} (${(this.save.relics || []).length}/9)</h3>
+      <h3 style="color:#D6AA62;margin:14px 0 6px">${this.i18n.t('relics')} (${(this.save.relics || []).length}/15)</h3>
       <div class="modal-grid">${rCards}</div>
     `);
       this.bindCloseBtn();
@@ -5443,26 +6207,35 @@ html, body {
     }
 
     openMapModal(fromWarpGate = false) {
-      const realms = ['sanctuary', 'wing1', 'wing2', 'wing3', 'spire'];
+      if (this.handlers.isArenaLocked?.()) {
+        this.audio.playSfx('sfx_door_locked');
+        this.showToast('🔒 Arena Locked! Defeat all waves or abandon without saving.');
+        return;
+      }
+      const realms = ['sanctuary', 'wing1', 'wing2', 'wing3', 'wing4', 'wing5', 'spire'];
       const seals = this.save.seals || [];
       const defeated = this.save.defeatedBosses || [];
       const isRealmUnlocked = (id) => {
         if (id === 'sanctuary' || id === 'wing1') return true;
         if (id === 'wing2') return seals.includes('seal_1') || defeated.includes('boss_feral_boar');
         if (id === 'wing3') return seals.includes('seal_2') || defeated.includes('boss_wicked_witch');
+        if (id === 'wing4') return seals.includes('seal_3') || defeated.includes('boss_hollow_warden');
+        if (id === 'wing5') return defeated.includes('boss_cinder_colossus');
         if (id === 'spire') return seals.length >= 3;
         return false;
       };
       const lockReason = (id) => {
         if (id === 'wing2') return '🔒 Defeat The Feral Boar (Wing 1) first';
         if (id === 'wing3') return '🔒 Defeat The Wicked Witch (Wing 2) first';
+        if (id === 'wing4') return '🔒 Defeat The Hollow Warden (Wing 3) first';
+        if (id === 'wing5') return '🔒 Defeat The Cinder Colossus (Wing 4) first';
         if (id === 'spire') return '🔒 Collect all 3 Crystal Seals first';
         return '🔒 Locked';
       };
       const cards = realms.map((id) => {
         const def = levelsData[id];
         const unlocked = isRealmUnlocked(id);
-        const bossMap = { wing1: 'boss_feral_boar', wing2: 'boss_wicked_witch', wing3: 'boss_hollow_warden', spire: 'boss_curse_vessel' };
+        const bossMap = { wing1: 'boss_feral_boar', wing2: 'boss_wicked_witch', wing3: 'boss_hollow_warden', wing4: 'boss_cinder_colossus', wing5: 'boss_eclipse_seraph', spire: 'boss_curse_vessel' };
         const cleared = bossMap[id] && defeated.includes(bossMap[id]);
         const here = this.save.realm === id;
         const canWarp = unlocked && (fromWarpGate || (this.save.unlockedWaypoints || []).includes(id));
@@ -5538,6 +6311,11 @@ html, body {
           ${nextTier ? `<div style="margin-top:8px;color:#D6AA62">Next: ${nextTier.name} — ${this.i18n.pick(nextTier, 'desc')}</div>
             <button class="gr-btn primary" style="margin-top:6px" id="btn-upg-dash" ${(this.save.shards || 0) < nextTier.costShards ? 'disabled' : ''}>Unlock (◆ ${nextTier.costShards} Shards)</button>` : '<div style="color:#5BD196">Mastered!</div>'}
         </div>
+        <div class="card-item" style="margin-top:10px">
+          <div style="font-weight:700;color:#ff94a2">🧪 Soul Elixir (Owned: ${this.save.elixirs || 0})</div>
+          <div style="font-size:0.82rem;color:#cbd5e1">Restores +3 Hearts & refills Dash + Special Energy. Press [H] or tap HUD to drink.</div>
+          <button class="mini-pill" style="margin-top:6px" id="btn-buy-elixir" ${(this.save.shards || 0) < 60 ? 'disabled' : ''}>Buy Soul Elixir (◆ 60 Shards)</button>
+        </div>
       `);
         this.bindCloseBtn();
         const db = document.getElementById('btn-upg-dash');
@@ -5545,6 +6323,82 @@ html, body {
           this.handlers.onUpgradeDash?.();
           this.openNpcModal(npc);
         };
+        const eb = document.getElementById('btn-buy-elixir');
+        if (eb) eb.onclick = () => {
+          this.handlers.onBuyElixir?.();
+          this.openNpcModal(npc);
+        };
+      } else if (npc.role === 'prisoner_merchant') {
+        const hasRing = (this.save.relics || []).includes('smuggled_ring');
+        const hasHeart = (this.save.boughtHeartVessels || []).includes('vaelen_heart');
+        const coresCount = this.save.forgeCores || 0;
+        this.openModal('npc', `
+        ${this.modalHeader(this.i18n.pick(npc, 'name'))}
+        <p style="color:#F4E8D4;font-size:0.9rem">"Thank you for shattering that hexed cage! Take a look at what I kept hidden from the Jailer..."</p>
+        <div class="modal-grid">
+          <div class="card-item ${hasRing ? 'owned' : ''}">
+            <div style="font-weight:700;color:#D6AA62">Smuggled Sigil Ring (Relic)</div>
+            <div style="font-size:0.8rem;color:#BDECF7">+15% All Attack & +20% Dash Regen</div>
+            ${hasRing ? '<div style="color:#5BD196;font-size:0.8rem">Purchased</div>' : `<button class="mini-pill" id="pm-buy-ring" ${(this.save.shards || 0) < 135 ? 'disabled' : ''}>Buy (◆ 135 Shards)</button>`}
+          </div>
+          <div class="card-item">
+            <div style="font-weight:700;color:#D6AA62">⚙ Refined Ironbound Core (${coresCount}/3)</div>
+            <div style="font-size:0.8rem;color:#cbd5e1">Used by Bram the Blacksmith to forge the Warden Hammer.</div>
+            ${coresCount >= 3 ? '<div style="color:#5BD196;font-size:0.8rem">All 3 Cores Owned</div>' : `<button class="mini-pill" id="pm-buy-core" ${(this.save.shards || 0) < 95 ? 'disabled' : ''}>Buy (◆ 95 Shards)</button>`}
+          </div>
+          <div class="card-item">
+            <div style="font-weight:700;color:#ff94a2">🧪 Smuggled Soul Elixir (Owned: ${this.save.elixirs || 0})</div>
+            <div style="font-size:0.8rem;color:#cbd5e1">Restores +3 Hearts & refills Dash + SP.</div>
+            <button class="mini-pill" id="pm-buy-elx" ${(this.save.shards || 0) < 55 ? 'disabled' : ''}>Buy (◆ 55 Shards)</button>
+          </div>
+          <div class="card-item ${hasHeart ? 'owned' : ''}">
+            <div style="font-weight:700;color:#C94A59">♥ Greater Heart Vessel</div>
+            <div style="font-size:0.8rem;color:#cbd5e1">Permanently grants +1 Maximum Heart.</div>
+            ${hasHeart ? '<div style="color:#5BD196;font-size:0.8rem">Purchased</div>' : `<button class="mini-pill" id="pm-buy-heart" ${(this.save.shards || 0) < 160 ? 'disabled' : ''}>Buy (◆ 160 Shards)</button>`}
+          </div>
+        </div>
+      `);
+        this.bindCloseBtn();
+        const bRing = document.getElementById('pm-buy-ring');
+        if (bRing) bRing.onclick = () => { this.handlers.onPrisonerPurchase?.('ring'); this.openNpcModal(npc); };
+        const bCore = document.getElementById('pm-buy-core');
+        if (bCore) bCore.onclick = () => { this.handlers.onPrisonerPurchase?.('core'); this.openNpcModal(npc); };
+        const bElx = document.getElementById('pm-buy-elx');
+        if (bElx) bElx.onclick = () => { this.handlers.onPrisonerPurchase?.('elixir_55'); this.openNpcModal(npc); };
+        const bHeart = document.getElementById('pm-buy-heart');
+        if (bHeart) bHeart.onclick = () => { this.handlers.onPrisonerPurchase?.('vaelen_heart'); this.openNpcModal(npc); };
+      } else if (npc.role === 'prisoner_smith') {
+        const curW = this.weaponMgr.get(this.save.activeWeapon);
+        const curLvl = this.save.weaponLevels?.[this.save.activeWeapon] || 1;
+        const hasHeart = (this.save.boughtHeartVessels || []).includes('orin_heart');
+        this.openModal('npc', `
+        ${this.modalHeader(this.i18n.pick(npc, 'name'))}
+        <p style="color:#F4E8D4;font-size:0.9rem">"Free from the Magma Forgemaster's chains! I can temper your equipped weapon on the spot or share my last reserve supplies."</p>
+        <div class="modal-grid">
+          <div class="card-item">
+            <div style="font-weight:700;color:#ff6b35">⚒ Masterwork Whetstone</div>
+            <div style="font-size:0.8rem;color:#BDECF7">Upgrades ${this.i18n.pick(curW, 'name')} (Lv.${curLvl}/3) by +1 Level.</div>
+            ${curLvl >= 3 ? '<div style="color:#5BD196;font-size:0.8rem">Max Level!</div>' : `<button class="mini-pill" id="os-buy-whet" ${(this.save.shards || 0) < 145 ? 'disabled' : ''}>Temper (◆ 145 Shards)</button>`}
+          </div>
+          <div class="card-item ${hasHeart ? 'owned' : ''}">
+            <div style="font-weight:700;color:#C94A59">♥ Molten Heart Core</div>
+            <div style="font-size:0.8rem;color:#cbd5e1">Permanently grants +1 Maximum Heart.</div>
+            ${hasHeart ? '<div style="color:#5BD196;font-size:0.8rem">Purchased</div>' : `<button class="mini-pill" id="os-buy-heart" ${(this.save.shards || 0) < 180 ? 'disabled' : ''}>Buy (◆ 180 Shards)</button>`}
+          </div>
+          <div class="card-item">
+            <div style="font-weight:700;color:#ff94a2">🧪 Forged Soul Elixir (Owned: ${this.save.elixirs || 0})</div>
+            <div style="font-size:0.8rem;color:#cbd5e1">Restores +3 Hearts & refills Dash + SP.</div>
+            <button class="mini-pill" id="os-buy-elx" ${(this.save.shards || 0) < 50 ? 'disabled' : ''}>Buy (◆ 50 Shards)</button>
+          </div>
+        </div>
+      `);
+        this.bindCloseBtn();
+        const bWhet = document.getElementById('os-buy-whet');
+        if (bWhet) bWhet.onclick = () => { this.handlers.onPrisonerPurchase?.('whetstone'); this.openNpcModal(npc); };
+        const bHeart = document.getElementById('os-buy-heart');
+        if (bHeart) bHeart.onclick = () => { this.handlers.onPrisonerPurchase?.('orin_heart'); this.openNpcModal(npc); };
+        const bElx = document.getElementById('os-buy-elx');
+        if (bElx) bElx.onclick = () => { this.handlers.onPrisonerPurchase?.('elixir_50'); this.openNpcModal(npc); };
       } else {
         this.openModal('npc', `
         ${this.modalHeader(this.i18n.pick(npc, 'name'))}
@@ -5571,32 +6425,102 @@ html, body {
     }
 
     openDestinyChoiceModal() {
-      const t = (k) => this.i18n.t(k);
-      this.openModal('destiny', `
-      <div class="modal-header" style="padding:2px 12px"><h2 class="font-display">${t('destinyTitle')}</h2></div>
-      <p style="text-align:center;color:#cbd5e1">${t('victory')} — Memories Uncovered: ${(this.save.memories || []).length}/${memoriesData.length}</p>
-      <div class="modal-grid">
-        <div class="card-item owned" style="text-align:center">
-          <img src="${this.assets.getUrl('chars_hero_victory')}" style="height:120px;margin:auto;object-fit:contain" />
-          <h3 style="color:#BDECF7">${t('ending1Title')}</h3>
-          <p style="font-size:0.85rem">${t('ending1Desc')}</p>
-          <button class="gr-btn primary" id="choose-end-1">${t('ending1Btn')}</button>
-        </div>
-        <div class="card-item owned" style="text-align:center;border-color:#8155C9">
-          <img src="${this.assets.getUrl('chars_ghost_idle')}" style="height:120px;margin:auto;object-fit:contain;filter:drop-shadow(0 0 14px #8155C9)" />
-          <h3 style="color:#a577f2">${t('ending2Title')}</h3>
-          <p style="font-size:0.85rem">${t('ending2Desc')}</p>
-          <button class="gr-btn" style="border-color:#8155C9" id="choose-end-2">${t('ending2Btn')}</button>
-        </div>
-      </div>
-    `);
-      document.getElementById('choose-end-1').onclick = () => {
-        this.handlers.onChooseEnding?.('reclaim_body');
-        this.showEndingCinematic('reclaim_body');
+      this.currentModal = 'destiny';
+      this.handlers.onModalState?.(true);
+
+      const overlay = document.getElementById('destiny-black-overlay');
+      const wrap = document.getElementById('destiny-lines-wrap');
+      const choicesRow = document.getElementById('destiny-choices-row');
+      const hintEl = document.getElementById('destiny-skip-hint');
+
+      document.getElementById('destiny-img-guardian').src = this.assets.getUrl('chars_ghost_idle');
+      document.getElementById('destiny-img-human').src = this.assets.getUrl('chars_hero_victory');
+
+      const lines = [
+        { text: "Finally......", cls: "" },
+        { text: "You reached your destination....", cls: "" },
+        { text: "But..........", cls: "sep" },
+        { text: "You have to choose....", cls: "" },
+        { text: "Abandon your body and destroy the curse and become the eternal guardian of the Ghostreach", cls: "" },
+        { text: "Lifes will be saved by you", cls: "" },
+        { text: "Many lifes will live happily", cls: "" },
+        { text: "Or.........", cls: "sep" },
+        { text: "Take your body and restore your humanity", cls: "warm" },
+        { text: "You can feel again", cls: "warm" },
+        { text: "The sunlight.....", cls: "warm" },
+        { text: "Warmth......", cls: "warm" },
+        { text: "The choice is yours.", cls: "final-prompt" }
+      ];
+
+      wrap.innerHTML = lines.map((l, i) => `<div class="destiny-line ${l.cls}" id="dline-${i}">${l.text}</div>`).join('');
+      choicesRow.classList.remove('ready');
+      hintEl.style.display = 'block';
+      overlay.style.display = 'flex';
+      requestAnimationFrame(() => overlay.classList.add('visible'));
+
+      let step = 0;
+      let timer = null;
+      const cleanup = () => {
+        if (timer) clearTimeout(timer);
+        overlay.removeEventListener('click', onAdvance);
+        window.removeEventListener('keydown', onKey);
       };
-      document.getElementById('choose-end-2').onclick = () => {
+
+      const revealNext = () => {
+        if (step < lines.length) {
+          const el = document.getElementById(`dline-${step}`);
+          if (el) el.classList.add('shown');
+          this.audio.playSfx('sfx_ui_scroll', 0.45, 120);
+          step++;
+          if (step < lines.length) {
+            timer = setTimeout(revealNext, 1150);
+          } else {
+            timer = setTimeout(() => {
+              choicesRow.classList.add('ready');
+              hintEl.style.display = 'none';
+              cleanup();
+            }, 900);
+          }
+        }
+      };
+
+      const onAdvance = (e) => {
+        if (e.target && e.target.closest('button')) return;
+        if (timer) clearTimeout(timer);
+        if (step < lines.length) {
+          revealNext();
+        } else {
+          choicesRow.classList.add('ready');
+          hintEl.style.display = 'none';
+          cleanup();
+        }
+      };
+
+      const onKey = (e) => {
+        if (e.code === 'Space' || e.code === 'Enter') {
+          e.preventDefault();
+          onAdvance(e);
+        }
+      };
+
+      overlay.addEventListener('click', onAdvance);
+      window.addEventListener('keydown', onKey);
+      timer = setTimeout(revealNext, 850);
+
+      document.getElementById('btn-destiny-guardian').onclick = () => {
+        cleanup();
+        overlay.classList.remove('visible');
+        setTimeout(() => { overlay.style.display = 'none'; }, 550);
         this.handlers.onChooseEnding?.('embrace_curse');
         this.showEndingCinematic('embrace_curse');
+      };
+
+      document.getElementById('btn-destiny-reclaim').onclick = () => {
+        cleanup();
+        overlay.classList.remove('visible');
+        setTimeout(() => { overlay.style.display = 'none'; }, 550);
+        this.currentModal = null;
+        this.handlers.onBeginReclaimTrial?.();
       };
     }
 
@@ -5792,6 +6716,8 @@ html, body {
         { id: 'boss_feral_boar', realm: 'wing1', name: 'The Feral Boar', nameAr: 'الخنزير البري المتوحش' },
         { id: 'boss_wicked_witch', realm: 'wing2', name: 'The Wicked Witch', nameAr: 'الساحرة الشريرة' },
         { id: 'boss_hollow_warden', realm: 'wing3', name: 'The Hollow Warden', nameAr: 'الحارس الأجوف' },
+        { id: 'boss_cinder_colossus', realm: 'wing4', name: 'The Cinder Colossus', nameAr: 'عملاق الجمر' },
+        { id: 'boss_eclipse_seraph', realm: 'wing5', name: 'The Eclipse Seraph', nameAr: 'ساروف الكسوف' },
         { id: 'boss_curse_vessel', realm: 'spire', name: 'The Curse Vessel', nameAr: 'وعاء اللعنة' }
       ];
       const defeated = this.save.defeatedBosses || [];
@@ -6173,11 +7099,33 @@ html, body {
       }
 
       // Glowing anime eyes
-      ctx.fillStyle = npc.role === 'blacksmith' ? '#D6AA62' : npc.role === 'chronicler' ? '#8155C9' : '#328FF5';
+      ctx.fillStyle = npc.role === 'blacksmith' || npc.role === 'prisoner_merchant' ? '#D6AA62'
+        : npc.role === 'prisoner_smith' ? '#ff9429'
+        : npc.role === 'chronicler' ? '#8155C9' : '#328FF5';
       ctx.beginPath();
       ctx.arc(-z * 0.12, -z * 0.32, z * 0.06, 0, Math.PI * 2);
       ctx.arc(z * 0.12, -z * 0.32, z * 0.06, 0, Math.PI * 2);
       ctx.fill();
+
+      // Iron Cage overlay if this NPC is a Prisoner Merchant whose Sub-Boss is still alive
+      if (npc.isJailed) {
+        ctx.strokeStyle = '#9aa8bd';
+        ctx.lineWidth = Math.max(2.5, z * 0.07);
+        const cw = z * 1.15;
+        const ch = z * 1.45;
+        ctx.strokeRect(-cw * 0.5, -z * 0.85, cw, ch);
+        for (let b = -2; b <= 2; b++) {
+          const bx = (b / 2.4) * (cw * 0.5);
+          ctx.beginPath();
+          ctx.moveTo(bx, -z * 0.85);
+          ctx.lineTo(bx, -z * 0.85 + ch);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = '#D6AA62';
+        ctx.beginPath();
+        ctx.arc(0, -z * 0.12, z * 0.14, 0, Math.PI * 2);
+        ctx.stroke();
+      }
       ctx.restore();
     }
 
@@ -6212,6 +7160,18 @@ html, body {
 
       this.drawShadow(ctx, sx, sy + z * 0.36 * sc, z * 0.52 * sc, z * 0.22 * sc);
 
+      // Sub-Boss / Mini-Boss Champion Ring
+      if (e.isMiniBoss) {
+        ctx.save();
+        const pulse = 0.65 + 0.35 * Math.sin(e.bobTime * 6);
+        ctx.strokeStyle = `rgba(214, 170, 98, ${0.55 + 0.35 * pulse})`;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.ellipse(sx, sy + z * 0.36 * sc, z * 0.85 * sc, z * 0.38 * sc, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
       // Boss Phase Visual Aura Cue (cached radial gradient sprite)
       if (e.isBoss && e.bossActive && e.phase >= 2) {
         const pulse = 0.65 + 0.35 * Math.sin(e.bobTime * (e.phase === 3 ? 9 : 5));
@@ -6225,15 +7185,38 @@ html, body {
 
       const flipX = e.facing.x < -0.1;
 
+      // Boss Dying Transform: Fall down -> Shake violently -> Bright core flash before exploding
+      let dyingFlash = 0;
+      ctx.save();
+      if (e.isDying) {
+        const fallT = Math.min(1, e.dyingTimer / 0.55);
+        const easeFall = fallT * fallT * (3 - 2 * fallT);
+        const fallAngle = easeFall * (Math.PI * 0.46) * (e.dyingDir || 1);
+        const fallDrop = easeFall * z * 0.34 * sc;
+        let shakeX = 0;
+        let shakeY = 0;
+        if (e.dyingTimer >= 0.55) {
+          const shakeT = Math.min(1, (e.dyingTimer - 0.55) / (e.dyingDuration - 0.55));
+          const amp = (4 + shakeT * 18) * (z / 42);
+          shakeX = (Math.random() - 0.5) * 2 * amp;
+          shakeY = (Math.random() - 0.5) * 1.4 * amp;
+          dyingFlash = Math.min(0.95, 0.25 + shakeT * 0.7) * (0.55 + 0.45 * Math.sin(e.dyingTimer * (22 + shakeT * 45)));
+        }
+        const pivotY = sy + z * 0.3 * sc;
+        ctx.translate(sx + shakeX, pivotY + fallDrop + shakeY);
+        ctx.rotate(fallAngle);
+        ctx.translate(-sx, -pivotY);
+      }
+
       // Sprite-based Bosses / Minions from assets.zip
       if (e.def.visual === 'sprite_boar' || e.def.visual === 'sprite_witch') {
         let key = e.def.visual === 'sprite_boar' ? 'chars_boar_idle' : 'chars_witch_idle';
         if (e.def.visual === 'sprite_boar') {
-          if (e.state === 'stunned') key = 'chars_boar_stunned';
+          if (e.isDying || e.state === 'stunned') key = 'chars_boar_stunned';
           else if (e.state === 'attack' && e.subAction === 'charging') key = 'chars_boar_charge';
           else if (e.state === 'chase' || e.state === 'patrol') key = 'chars_boar_run';
         } else {
-          if (e.hitFlash > 0) key = 'chars_witch_hurt';
+          if (e.isDying || e.hitFlash > 0) key = 'chars_witch_hurt';
           else if (e.state === 'attack') key = 'chars_witch_cast';
         }
         const img = this.assets.getImage(key);
@@ -6241,22 +7224,33 @@ html, body {
           const aspect = img.naturalWidth / img.naturalHeight;
           const h = z * 1.9 * sc;
           const w = h * aspect;
-          const bob = Math.sin(e.bobTime * 5) * z * 0.05;
+          const bob = e.isDying ? 0 : Math.sin(e.bobTime * 5) * z * 0.05;
           ctx.save();
           ctx.translate(sx, sy - h * 0.35 + bob);
           if (flipX) ctx.scale(-1, 1);
           if (e.isIllusion) ctx.globalAlpha = 0.58;
           ctx.drawImage(img, -w * 0.5, -h * 0.5, w, h);
-          if (e.hitFlash > 0) {
+          if (e.hitFlash > 0 || dyingFlash > 0.05) {
             ctx.globalCompositeOperation = 'lighter';
-            ctx.globalAlpha = 0.55;
+            ctx.globalAlpha = Math.max(e.hitFlash > 0 ? 0.55 : 0, dyingFlash);
             ctx.drawImage(img, -w * 0.5, -h * 0.5, w, h);
           }
           ctx.restore();
         }
       } else {
         this.drawCelChibiEnemy(ctx, sx, sy, z, sc, e, flipX);
+        if (dyingFlash > 0.05) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = dyingFlash * 0.75;
+          ctx.fillStyle = '#ffe3a8';
+          ctx.beginPath();
+          ctx.arc(sx, sy - z * 0.2 * sc, z * 0.65 * sc, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
       }
+      ctx.restore();
 
       // Overhead HP Bar for non-bosses
       if (!e.isBoss && !e.def.isDummy && (e.hp < e.maxHp || e.trailHp > e.hp)) {
@@ -6318,6 +7312,44 @@ html, body {
         ctx.arc(0, -z * 0.42, z * 0.22, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
+      } else if (e.def.visual === 'crystal_ghost') {
+        // Shimmering Crystal Phantom (drops massive Crystal Shards)
+        ctx.save();
+        ctx.globalAlpha = 0.88;
+        ctx.fillStyle = e.hitFlash > 0 ? '#ffffff' : '#328FF5';
+        ctx.beginPath();
+        ctx.moveTo(0, -z * 0.56 * sc);
+        ctx.lineTo(z * 0.42 * sc, -z * 0.05 * sc);
+        ctx.lineTo(z * 0.28 * sc, z * 0.48 * sc);
+        ctx.lineTo(0, z * 0.34 * sc);
+        ctx.lineTo(-z * 0.28 * sc, z * 0.48 * sc);
+        ctx.lineTo(-z * 0.42 * sc, -z * 0.05 * sc);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Orbiting crystal shards
+        const orbAng = e.bobTime * 4.2;
+        ctx.fillStyle = '#BDECF7';
+        for (let k = 0; k < 3; k++) {
+          const a = orbAng + (Math.PI * 2 * k) / 3;
+          const ox = Math.cos(a) * z * 0.52 * sc;
+          const oy = Math.sin(a) * z * 0.22 * sc - z * 0.12 * sc;
+          ctx.beginPath();
+          ctx.moveTo(ox, oy - z * 0.12);
+          ctx.lineTo(ox + z * 0.08, oy);
+          ctx.lineTo(ox, oy + z * 0.12);
+          ctx.lineTo(ox - z * 0.08, oy);
+          ctx.closePath();
+          ctx.fill();
+        }
+        // Bright diamond eyes
+        ctx.fillStyle = '#fff8e6';
+        ctx.beginPath();
+        ctx.arc(-z * 0.12 * sc, -z * 0.14 * sc, z * 0.065 * sc, 0, Math.PI * 2);
+        ctx.arc(z * 0.12 * sc, -z * 0.14 * sc, z * 0.065 * sc, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
       } else if (e.def.visual === 'chibi_wisp') {
         ctx.fillStyle = primary;
         ctx.beginPath();
@@ -6329,6 +7361,97 @@ html, body {
         ctx.arc(z * 0.1 * sc, -z * 0.12 * sc, z * 0.08 * sc, 0, Math.PI * 2);
         ctx.arc(-z * 0.1 * sc, -z * 0.12 * sc, z * 0.08 * sc, 0, Math.PI * 2);
         ctx.fill();
+      } else if (e.def.visual === 'tentacle_horror') {
+        // Huge Eldritch Tentacle Monster ("????")
+        const pulse = 0.7 + 0.3 * Math.sin(e.bobTime * 7);
+        // 8 Writhing Segmented Tentacles
+        for (let t = 0; t < 8; t++) {
+          const baseAng = (Math.PI * 2 * t) / 8 + Math.sin(e.bobTime * 2.4 + t) * 0.18;
+          const reach = z * (1.28 + 0.22 * Math.sin(e.bobTime * 5.2 + t * 1.4)) * sc;
+          const wave = Math.sin(e.bobTime * 6.5 + t * 2.1) * z * 0.34 * sc;
+          const perpX = -Math.sin(baseAng);
+          const perpY = Math.cos(baseAng);
+          const cpX = Math.cos(baseAng) * reach * 0.55 + perpX * wave;
+          const cpY = Math.sin(baseAng) * reach * 0.55 + perpY * wave;
+          const tipX = Math.cos(baseAng) * reach - perpX * wave * 0.6;
+          const tipY = Math.sin(baseAng) * reach - perpY * wave * 0.6;
+
+          ctx.strokeStyle = '#090514';
+          ctx.lineWidth = Math.max(6, z * 0.24 * sc);
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(cpX, cpY, tipX, tipY);
+          ctx.stroke();
+
+          ctx.strokeStyle = e.hitFlash > 0 ? '#ff94a2' : (t % 2 === 0 ? '#3a145c' : '#240c3d');
+          ctx.lineWidth = Math.max(3, z * 0.15 * sc);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(cpX, cpY, tipX, tipY);
+          ctx.stroke();
+
+          // Crimson barb tip
+          ctx.fillStyle = '#ff3b5c';
+          ctx.beginPath();
+          ctx.arc(tipX, tipY, z * 0.08 * sc, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Massive Abyssal Body Core
+        ctx.fillStyle = e.hitFlash > 0 ? '#ff6b7d' : '#160926';
+        ctx.strokeStyle = '#07030f';
+        ctx.lineWidth = Math.max(3, z * 0.08);
+        ctx.beginPath();
+        ctx.ellipse(0, -z * 0.12 * sc, z * 0.62 * sc, z * 0.54 * sc, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Dark Jagged Crown Spikes
+        ctx.fillStyle = '#2d114d';
+        for (let s = -2; s <= 2; s++) {
+          const sxOff = s * z * 0.2 * sc;
+          const tipH = (0.72 + (2 - Math.abs(s)) * 0.12) * z * sc;
+          ctx.beginPath();
+          ctx.moveTo(sxOff - z * 0.1 * sc, -z * 0.45 * sc);
+          ctx.lineTo(sxOff, -tipH);
+          ctx.lineTo(sxOff + z * 0.1 * sc, -z * 0.45 * sc);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        // Cluster of Glowing Crimson/Violet Eldritch Eyes
+        const eyeOffsets = [
+          { x: 0, y: -0.22, r: 0.11 },
+          { x: -0.24, y: -0.14, r: 0.075 },
+          { x: 0.24, y: -0.14, r: 0.075 },
+          { x: -0.14, y: -0.34, r: 0.06 },
+          { x: 0.14, y: -0.34, r: 0.06 }
+        ];
+        for (const eo of eyeOffsets) {
+          ctx.fillStyle = `rgba(255, 59, 92, ${0.75 + 0.25 * pulse})`;
+          ctx.beginPath();
+          ctx.arc(eo.x * z * sc, eo.y * z * sc, eo.r * z * sc, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fff2b2';
+          ctx.beginPath();
+          ctx.arc(eo.x * z * sc, eo.y * z * sc, eo.r * 0.4 * z * sc, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Impenetrable Pillar Barrier Dome when powered by arena pillars
+        if ((e.poweredPillars || 0) > 0) {
+          ctx.save();
+          ctx.strokeStyle = `rgba(255, 77, 109, ${0.55 + 0.35 * pulse})`;
+          ctx.fillStyle = 'rgba(129, 85, 201, 0.18)';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(0, -z * 0.1 * sc, z * 0.96 * sc, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
       } else if (e.def.visual === 'chibi_curse_vessel') {
         // Final Boss: Dark Floating Cloak + Glowing Violet Crystal Core + Antique Gold Crown
         ctx.fillStyle = '#180f29';
@@ -6425,6 +7548,7 @@ html, body {
       this.activeWalls = [];
       this.activeDoors = [];
       this.activeCrackedWalls = [];
+      this.activeArenaGates = [];
       this.movingPlatforms = [];
       this.crumblingTiles = [];
       this.interactableEntities = [];
@@ -6507,6 +7631,7 @@ html, body {
       }
 
       this.activeWalls = (this.realm.walls || []).map((w) => ({ ...w, intact: true }));
+      this.activeArenaGates = [];
       this.activeDoors = (this.realm.doors || []).map((d) => ({
         ...d,
         open: (save.openedDoors || []).includes(d.id) || (d.requiresSwitch && (save.activatedSwitches || []).includes(d.requiresSwitch))
@@ -6593,13 +7718,16 @@ html, body {
         this.interactableEntities.push({ kind: 'portal', data: pt, x: pt.x, z: pt.z, radius: 2.2, visible: !hidden });
       }
       for (const npc of this.realm.npcs || []) {
-        this.interactableEntities.push({ kind: 'npc', data: npc, x: npc.x, z: npc.z, radius: 2.3, visible: true });
+        if (npc.onlyIfFreed && !(save.freedPrisoners || []).includes(npc.onlyIfFreed)) continue;
+        const npcCopy = { ...npc };
+        npcCopy.isJailed = Boolean(npc.requiresSubBoss && !(save.defeatedSubBosses || []).includes(npc.requiresSubBoss));
+        this.interactableEntities.push({ kind: 'npc', data: npcCopy, x: npc.x, z: npc.z, radius: 2.3, visible: true });
       }
       const storyDone = (save.defeatedBosses || []).includes('boss_curse_vessel');
       for (const it of this.realm.interactables || []) {
         if (it.type === 'rematch_shrine' && !storyDone) continue;
         if (it.type === 'weapon_pickup' && (save.unlockedWeapons || []).includes(it.weaponId)) continue;
-        if ((it.type === 'forge_core' || it.type === 'secret_cache') && (save.collectedPickups || []).includes(it.id)) continue;
+        if ((it.type === 'forge_core' || it.type === 'secret_cache' || it.type === 'elixir_pickup') && (save.collectedPickups || []).includes(it.id)) continue;
         if (it.type === 'stone_key' && (save.keys || []).includes(it.keyId)) continue;
         this.interactableEntities.push({ kind: it.type, data: it, x: it.x, z: it.z, radius: 2.1, visible: true });
       }
@@ -6640,6 +7768,9 @@ html, body {
       for (const d of this.activeDoors) {
         if (!d.open && Math.abs(x - d.x) < d.w * 0.5 + radius * 0.7 && Math.abs(z - d.z) < d.d * 0.5 + radius * 0.7) return false;
       }
+      for (const ag of this.activeArenaGates) {
+        if (Math.abs(x - ag.x) < ag.w * 0.5 + radius * 0.7 && Math.abs(z - ag.z) < ag.d * 0.5 + radius * 0.7) return false;
+      }
       for (const cw of this.activeCrackedWalls) {
         if (!cw.broken && Math.abs(x - cw.x) < cw.w * 0.5 + radius * 0.7 && Math.abs(z - cw.z) < cw.d * 0.5 + radius * 0.7) return false;
       }
@@ -6660,6 +7791,9 @@ html, body {
       }
       for (const d of this.activeDoors) {
         if (!d.open && Math.abs(x - d.x) < d.w * 0.5 + radius * 0.7 && Math.abs(z - d.z) < d.d * 0.5 + radius * 0.7) return false;
+      }
+      for (const ag of this.activeArenaGates) {
+        if (Math.abs(x - ag.x) < ag.w * 0.5 + radius * 0.7 && Math.abs(z - ag.z) < ag.d * 0.5 + radius * 0.7) return false;
       }
       for (const cw of this.activeCrackedWalls) {
         if (!cw.broken && Math.abs(x - cw.x) < cw.w * 0.5 + radius * 0.7 && Math.abs(z - cw.z) < cw.d * 0.5 + radius * 0.7) return false;
@@ -6687,15 +7821,21 @@ html, body {
     }
 
     tryBossSmashPillar(x, z, r, vfx, audio) {
+      let smashedAny = false;
       for (const w of this.activeWalls) {
-        if (w.intact && w.destructibleByBoss && Math.hypot(x - w.x, z - w.z) < r + 0.8) {
+        if (w.intact && w.destructibleByBoss && Math.hypot(x - w.x, z - w.z) < r + 1.15) {
           w.intact = false;
-          vfx.spawnBurst('fx_sparks_orange', { x: w.x, z: w.z }, 6, 1.8);
+          smashedAny = true;
+          vfx.spawnBurst('fx_sparks_orange', { x: w.x, z: w.z }, 8, 2.1);
+          vfx.spawnBurst('fx_burst_gold', { x: w.x, z: w.z }, 6, 1.9);
           audio.playSfx('sfx_crystal_shatter');
-          return true;
+          if (w.isPowerPillar && this.onPowerPillarDestroyed) {
+            const rem = this.activeWalls.filter((x) => x.intact && x.isPowerPillar).length;
+            this.onPowerPillarDestroyed(w, rem);
+          }
         }
       }
-      return false;
+      return smashedAny;
     }
 
     tryHitBreakables(x, z, reach, save, vfx, audio) {
@@ -6710,8 +7850,9 @@ html, body {
           if (Math.random() < 0.35) {
             this.groundDrops.push({ x: b.x, z: b.z, type: 'heal', collected: false });
           } else {
-            this.groundDrops.push({ x: b.x, z: b.z, type: 'shard', amount: 4 + Math.floor(Math.random() * 5), collected: false });
+            this.groundDrops.push({ x: b.x, z: b.z, type: 'shard', amount: 1 + Math.floor(Math.random() * 3), collected: false });
           }
+          if (this.onPotSmashed) this.onPotSmashed(b);
         }
       }
       return smashed;
@@ -7086,6 +8227,8 @@ html, body {
         wing1:     { mote: 'rgba(214, 170, 98, 0.36)',  mist: 'rgba(16, 36, 28, 0.18)' },
         wing2:     { mote: 'rgba(165, 119, 242, 0.44)', mist: 'rgba(42, 22, 68, 0.19)' },
         wing3:     { mote: 'rgba(144, 216, 255, 0.36)', mist: 'rgba(14, 26, 48, 0.18)' },
+        wing4:     { mote: 'rgba(255, 130, 60, 0.48)',  mist: 'rgba(64, 22, 12, 0.22)' },
+        wing5:     { mote: 'rgba(189, 236, 247, 0.52)', mist: 'rgba(18, 28, 72, 0.2)' },
         spire:     { mote: 'rgba(214, 170, 98, 0.48)',  mist: 'rgba(48, 18, 72, 0.2)' }
       }[this.currentRealmId] || { mote: 'rgba(189, 236, 247, 0.35)', mist: 'rgba(12, 20, 40, 0.16)' };
 
@@ -7167,10 +8310,23 @@ html, body {
       const items = [];
       const cull = (x, z, m) => !cam || this._isNearCam(cam, x, z, m);
       for (const w of this.activeWalls) {
-        if (w.intact && cull(w.x, w.z, 3.5)) items.push({ y: w.z, type: 'sprite', tex: w.prop || 'env_column_broken', x: w.x, z: w.z, scale: w.w * 1.45 });
+        if (w.intact && cull(w.x, w.z, 3.5)) {
+          items.push({
+            y: w.z,
+            type: 'sprite',
+            tex: w.prop || 'env_column_broken',
+            x: w.x,
+            z: w.z,
+            scale: w.w * 1.45,
+            light: w.isPowerPillar ? '#ff4d6d' : undefined
+          });
+        }
       }
       for (const d of this.activeDoors) {
         if (!d.open && cull(d.x, d.z, 3.5)) items.push({ y: d.z, type: 'sprite', tex: 'env_door_iron', x: d.x, z: d.z, scale: Math.max(d.w, d.d) * 0.9 });
+      }
+      for (const ag of this.activeArenaGates) {
+        items.push({ y: ag.z, type: 'arena_gate', x: ag.x, z: ag.z, w: ag.w, d: ag.d });
       }
       for (const cw of this.activeCrackedWalls) {
         if (!cw.broken && cull(cw.x, cw.z, 3.5)) items.push({ y: cw.z, type: 'cracked_wall', x: cw.x, z: cw.z, w: cw.w, d: cw.d });
@@ -7210,6 +8366,10 @@ html, body {
           const lit = (save.litLamps || []).includes(it.data.id);
           items.push({ y: it.z, type: 'rune_lamp', x: it.x, z: it.z, lit });
         } else {
+          if (it.kind === 'mortal_body') {
+            items.push({ y: it.z, type: 'mortal_body', x: it.x, z: it.z });
+            continue;
+          }
           const texKey = it.kind === 'quest_board' ? 'ui_scroll'
             : it.kind === 'save_shrine' ? 'env_crystal_pedestal'
             : it.kind === 'relic' ? 'env_pickup_heart_gold'
@@ -7249,6 +8409,35 @@ html, body {
         ctx.restore();
         return;
       }
+      if (item.type === 'arena_gate') {
+        const tl = cam.worldToScreen(item.x - item.w * 0.5, item.z - item.d * 0.5);
+        const pw = item.w * z;
+        const ph = item.d * z;
+        ctx.save();
+        ctx.fillStyle = 'rgba(201, 74, 89, 0.34)';
+        ctx.fillRect(tl.sx, tl.sy, pw, ph);
+        ctx.strokeStyle = '#ff6b7d';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(tl.sx, tl.sy, pw, ph);
+        // Vertical iron bars across the gate
+        const bars = Math.max(3, Math.round(Math.max(item.w, item.d) * 1.4));
+        ctx.strokeStyle = '#d8e3f0';
+        ctx.lineWidth = 2.5;
+        for (let i = 1; i < bars; i++) {
+          const t = i / bars;
+          ctx.beginPath();
+          if (pw >= ph) {
+            ctx.moveTo(tl.sx + pw * t, tl.sy);
+            ctx.lineTo(tl.sx + pw * t, tl.sy + ph);
+          } else {
+            ctx.moveTo(tl.sx, tl.sy + ph * t);
+            ctx.lineTo(tl.sx + pw, tl.sy + ph * t);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+        return;
+      }
       if (item.type === 'cracked_wall') {
         const tl = cam.worldToScreen(item.x - item.w * 0.5, item.z - item.d * 0.5);
         ctx.fillStyle = '#5c4b47';
@@ -7262,6 +8451,32 @@ html, body {
         ctx.lineTo(tl.sx + item.w * z * 0.5, tl.sy + item.d * z * 0.55);
         ctx.lineTo(tl.sx + item.w * z - 4, tl.sy + item.d * z - 4);
         ctx.stroke();
+        return;
+      }
+      if (item.type === 'mortal_body') {
+        const p = cam.worldToScreen(item.x, item.z);
+        const pulse = 0.7 + 0.3 * Math.sin(this.time * 3.5);
+        ctx.save();
+        // Warm golden/cyan stasis circle around the dormant mortal body
+        ctx.strokeStyle = `rgba(255, 209, 112, ${0.55 + 0.35 * pulse})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(p.sx, p.sy + z * 0.25, z * 1.25, z * 0.58, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(255, 209, 112, 0.16)';
+        ctx.beginPath();
+        ctx.ellipse(p.sx, p.sy + z * 0.25, z * 1.15, z * 0.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const heroImg = this.assets.getImage('chars_hero_down');
+        if (heroImg && heroImg.complete && heroImg.naturalWidth > 0) {
+          const aspect = heroImg.naturalWidth / heroImg.naturalHeight;
+          const h = z * 1.85;
+          const w = h * aspect;
+          ctx.drawImage(heroImg, p.sx - w * 0.5, p.sy - h * 0.52, w, h);
+        }
+        ctx.restore();
         return;
       }
       if (item.type === 'switch') {
@@ -7331,7 +8546,7 @@ html, body {
   	id: "training_dummy",
   	name: "Training Construct",
   	nameAr: "دمية التدريب",
-  	hp: 9999,
+  	hp: 99999,
   	speed: 0,
   	damage: 0,
   	range: 0,
@@ -7352,7 +8567,7 @@ html, body {
   	attackRange: 1.6,
   	detectRange: 9.5,
   	attackCooldown: 1.35,
-  	xpShards: 6,
+  	xpShards: 3,
   	visual: "chibi_crawler",
   	color: "#4E765C",
   	accent: "#C94A59",
@@ -7368,7 +8583,7 @@ html, body {
   	attackRange: 2,
   	detectRange: 11.5,
   	attackCooldown: 1.15,
-  	xpShards: 8,
+  	xpShards: 4,
   	visual: "chibi_wolf",
   	color: "#2E2744",
   	accent: "#8155C9",
@@ -7384,7 +8599,7 @@ html, body {
   	attackRange: 2.3,
   	detectRange: 10,
   	attackCooldown: 1.8,
-  	xpShards: 18,
+  	xpShards: 10,
   	shield: 40,
   	isElite: true,
   	visual: "chibi_golem",
@@ -7402,7 +8617,7 @@ html, body {
   	attackRange: 2.1,
   	detectRange: 10.5,
   	attackCooldown: 1.5,
-  	xpShards: 10,
+  	xpShards: 6,
   	visual: "sprite_boar",
   	scale: 0.95
   };
@@ -7418,7 +8633,7 @@ html, body {
   	attackCooldown: 1.9,
   	isRanged: true,
   	projectileColor: "#8155C9",
-  	xpShards: 8,
+  	xpShards: 4,
   	visual: "chibi_wisp",
   	color: "#61E8F2",
   	accent: "#8155C9",
@@ -7436,7 +8651,7 @@ html, body {
   	attackCooldown: 2,
   	isRanged: true,
   	projectileColor: "#C94A59",
-  	xpShards: 12,
+  	xpShards: 7,
   	visual: "chibi_cultist",
   	color: "#3A224E",
   	accent: "#D9AD63",
@@ -7452,7 +8667,7 @@ html, body {
   	attackRange: 1.8,
   	detectRange: 10,
   	attackCooldown: 1.3,
-  	xpShards: 9,
+  	xpShards: 5,
   	visual: "chibi_crawler",
   	color: "#2C4F43",
   	accent: "#5BD196",
@@ -7469,7 +8684,7 @@ html, body {
   	detectRange: 11,
   	attackCooldown: 1.75,
   	isElite: true,
-  	xpShards: 18,
+  	xpShards: 10,
   	visual: "chibi_frog",
   	color: "#3E6B4C",
   	accent: "#8155C9",
@@ -7486,7 +8701,7 @@ html, body {
   	detectRange: 11,
   	attackCooldown: 1.45,
   	shield: 55,
-  	xpShards: 14,
+  	xpShards: 8,
   	visual: "chibi_knight",
   	color: "#45526E",
   	accent: "#61E8F2",
@@ -7504,7 +8719,7 @@ html, body {
   	attackCooldown: 1.85,
   	isRanged: true,
   	projectileColor: "#61E8F2",
-  	xpShards: 11,
+  	xpShards: 6,
   	visual: "chibi_wisp",
   	color: "#284B63",
   	accent: "#61E8F2",
@@ -7522,7 +8737,7 @@ html, body {
   	attackCooldown: 1.7,
   	shield: 75,
   	isElite: true,
-  	xpShards: 22,
+  	xpShards: 12,
   	visual: "chibi_golem",
   	color: "#384152",
   	accent: "#D9AD63",
@@ -7539,7 +8754,7 @@ html, body {
   	detectRange: 11,
   	attackCooldown: 1.35,
   	shield: 35,
-  	xpShards: 12,
+  	xpShards: 7,
   	visual: "chibi_skeleton",
   	color: "#B8B0A0",
   	accent: "#C94A59",
@@ -7552,12 +8767,12 @@ html, body {
   	subtitle: "Guardian of Bramble Outskirts",
   	subtitleAr: "حارس أطراف الأشواك",
   	isBoss: true,
-  	hp: 420,
+  	hp: 10000,
   	speed: 4.4,
   	damage: 2,
   	attackRange: 2.8,
   	detectRange: 22,
-  	xpShards: 60,
+  	xpShards: 33,
   	visual: "sprite_boar",
   	scale: 1.95
   };
@@ -7568,12 +8783,12 @@ html, body {
   	subtitle: "Mistress of the Mire",
   	subtitleAr: "سيدة مستنقع اللعنات",
   	isBoss: true,
-  	hp: 500,
+  	hp: 12500,
   	speed: 3.8,
   	damage: 2,
   	attackRange: 12,
   	detectRange: 24,
-  	xpShards: 75,
+  	xpShards: 41,
   	visual: "sprite_witch",
   	scale: 1.65
   };
@@ -7584,13 +8799,13 @@ html, body {
   	subtitle: "Sentinel of the Sunken Crypts",
   	subtitleAr: "حارس السراديب الغارقة",
   	isBoss: true,
-  	hp: 620,
+  	hp: 15000,
   	speed: 3.4,
   	damage: 2,
   	attackRange: 3.2,
   	detectRange: 24,
-  	shield: 120,
-  	xpShards: 90,
+  	shield: 480,
+  	xpShards: 50,
   	visual: "chibi_warden_boss",
   	color: "#343E54",
   	accent: "#61E8F2",
@@ -7603,18 +8818,122 @@ html, body {
   	subtitle: "Heart of the Reliquary Spire",
   	subtitleAr: "قلب البرج النهائي",
   	isBoss: true,
-  	hp: 840,
+  	hp: 26000,
   	speed: 4.1,
   	damage: 2,
   	attackRange: 14,
   	detectRange: 28,
-  	xpShards: 150,
+  	xpShards: 82,
   	visual: "chibi_curse_vessel",
   	color: "#1E1433",
   	accent: "#8155C9",
   	scale: 2.2
   };
+  var cinder_imp = {
+  	id: "cinder_imp", name: "Cinder Imp", nameAr: "عفريت الجمر",
+  	hp: 88, speed: 4.5, damage: 2, attackRange: 2.0, detectRange: 11.5, attackCooldown: 1.25,
+  	xpShards: 7, visual: "chibi_crawler", color: "#8c2b1c", accent: "#ffd170", scale: 1.0
+  };
+  var ember_golem = {
+  	id: "ember_golem", name: "Ember Golem", nameAr: "عملاق الجمر",
+  	hp: 175, speed: 2.5, damage: 2, attackRange: 2.6, detectRange: 11, attackCooldown: 1.75,
+  	shield: 85, isElite: true, xpShards: 14, visual: "chibi_golem", color: "#4a1e16", accent: "#ff6b35", scale: 1.4
+  };
+  var star_wraith = {
+  	id: "star_wraith", name: "Star Wraith", nameAr: "طيف النجوم",
+  	hp: 105, speed: 4.3, damage: 2, attackRange: 8.5, detectRange: 13, attackCooldown: 1.65,
+  	isRanged: true, projectileColor: "#BDECF7", xpShards: 9, visual: "chibi_wisp", color: "#1c2c5e", accent: "#BDECF7", scale: 1.05
+  };
+  var void_acolyte = {
+  	id: "void_acolyte", name: "Void Acolyte", nameAr: "تابع الفراغ",
+  	hp: 130, speed: 3.4, damage: 2, attackRange: 9.0, detectRange: 13, attackCooldown: 1.75,
+  	shield: 50, isRanged: true, projectileColor: "#8155C9", xpShards: 12, visual: "chibi_cultist", color: "#221642", accent: "#BDECF7", scale: 1.1
+  };
+  var boss_cinder_colossus = {
+  	id: "boss_cinder_colossus", name: "The Cinder Colossus", nameAr: "عملاق الجمر",
+  	subtitle: "Forgemaster of Ashen Foundry", subtitleAr: "سيد الحدادة الرمادية",
+  	isBoss: true, hp: 18500, speed: 3.3, damage: 2, attackRange: 3.5, detectRange: 26,
+  	shield: 620, xpShards: 55, visual: "chibi_warden_boss", color: "#5c2014", accent: "#ff9429", scale: 2.15
+  };
+  var boss_eclipse_seraph = {
+  	id: "boss_eclipse_seraph", name: "The Eclipse Seraph", nameAr: "ساروف الكسوف",
+  	subtitle: "Watcher of the Astral Observatory", subtitleAr: "حارس المرصد النجمي",
+  	isBoss: true, hp: 22000, speed: 4.2, damage: 2, attackRange: 14, detectRange: 26,
+  	xpShards: 65, visual: "chibi_curse_vessel", color: "#14224a", accent: "#BDECF7", scale: 2.1
+  };
+
+  var sub_thornback_ravager = {
+  	id: "sub_thornback_ravager", name: "Thornback Ravager", nameAr: "وحش الأشواك المفترس",
+  	subtitle: "Guardian of the East Thicket", isMiniBoss: true,
+  	hp: 3600, speed: 4.5, damage: 2, attackRange: 2.4, detectRange: 11.5, attackCooldown: 1.35,
+  	shield: 180, xpShards: 22, visual: "sprite_boar", scale: 1.55
+  };
+  var sub_hex_jailer = {
+  	id: "sub_hex_jailer", name: "Hexbound Jailer", nameAr: "سجّان اللعنات",
+  	subtitle: "Keeper of the Captive Peddler", isMiniBoss: true,
+  	hp: 4500, speed: 3.4, damage: 2, attackRange: 8.8, detectRange: 12.5, attackCooldown: 1.55,
+  	shield: 220, isRanged: true, projectileColor: "#8155C9", xpShards: 26,
+  	visual: "chibi_cultist", color: "#2b1242", accent: "#D6AA62", scale: 1.5
+  };
+  var sub_crypt_bonelord = {
+  	id: "sub_crypt_bonelord", name: "Crypt Bone-Lord", nameAr: "سيد عظام السرداب",
+  	subtitle: "Warden of the West Vault", isMiniBoss: true,
+  	hp: 5600, speed: 3.5, damage: 2, attackRange: 2.5, detectRange: 12, attackCooldown: 1.35,
+  	shield: 280, xpShards: 30, visual: "chibi_skeleton", color: "#d8d0be", accent: "#61E8F2", scale: 1.55
+  };
+  var sub_magma_forgemaster = {
+  	id: "sub_magma_forgemaster", name: "Magma Forgemaster", nameAr: "سيد أفران الصهارة",
+  	subtitle: "Jailer of Orin the Smith", isMiniBoss: true,
+  	hp: 6800, speed: 2.8, damage: 2, attackRange: 2.8, detectRange: 12.5, attackCooldown: 1.55,
+  	shield: 340, xpShards: 35, visual: "chibi_golem", color: "#5e1c10", accent: "#ffd170", scale: 1.65
+  };
+  var sub_astral_archon = {
+  	id: "sub_astral_archon", name: "Astral Archon", nameAr: "أركون النجوم",
+  	subtitle: "Sentinel of the Starlight Prism", isMiniBoss: true,
+  	hp: 8200, speed: 3.8, damage: 2, attackRange: 9.5, detectRange: 13.5, attackCooldown: 1.5,
+  	shield: 320, isRanged: true, projectileColor: "#BDECF7", xpShards: 40,
+  	visual: "chibi_knight", color: "#192b66", accent: "#BDECF7", scale: 1.6
+  };
+  var crystal_ghost = {
+  	id: "crystal_ghost", name: "Crystal Phantom", nameAr: "شبح الكريستال",
+  	hp: 75, speed: 4.9, damage: 1, attackRange: 8.5, detectRange: 22, attackCooldown: 1.45,
+  	isRanged: true, projectileColor: "#61E8F2", xpShards: 24,
+  	visual: "crystal_ghost", color: "#328FF5", accent: "#BDECF7", scale: 1.15
+  };
+
+  var boss_unknown_horror = {
+  	id: "boss_unknown_horror",
+  	name: "????",
+  	nameAr: "؟؟؟؟",
+  	subtitle: "Abyssal Parasite of the Mortal Vessel",
+  	subtitleAr: "طفيلي الهاوية",
+  	isBoss: true,
+  	hp: 40000,
+  	speed: 5.2,
+  	damage: 2,
+  	attackRange: 4.5,
+  	detectRange: 34,
+  	xpShards: 120,
+  	visual: "tentacle_horror",
+  	color: "#1a0b2e",
+  	accent: "#ff3b5c",
+  	scale: 2.35
+  };
+
   var enemiesData = {
+  	boss_unknown_horror: boss_unknown_horror,
+  	sub_thornback_ravager: sub_thornback_ravager,
+  	sub_hex_jailer: sub_hex_jailer,
+  	sub_crypt_bonelord: sub_crypt_bonelord,
+  	sub_magma_forgemaster: sub_magma_forgemaster,
+  	sub_astral_archon: sub_astral_archon,
+  	crystal_ghost: crystal_ghost,
+  	cinder_imp: cinder_imp,
+  	ember_golem: ember_golem,
+  	star_wraith: star_wraith,
+  	void_acolyte: void_acolyte,
+  	boss_cinder_colossus: boss_cinder_colossus,
+  	boss_eclipse_seraph: boss_eclipse_seraph,
   	training_dummy: training_dummy,
   	thorn_crawler: thorn_crawler,
   	cursed_wolf: cursed_wolf,
@@ -7658,6 +8977,17 @@ html, body {
       this.shieldRegenTimer = 0;
 
       this.alive = true;
+      this.isMiniBoss = Boolean(this.def.isMiniBoss || extraCfg.isMiniBoss);
+      this.subBossId = extraCfg.subBossId || null;
+      this.freesPrisoner = extraCfg.freesPrisoner || null;
+      this.isInvasion = Boolean(extraCfg.isInvasion);
+      this.isArenaEnemy = Boolean(extraCfg.isArenaEnemy);
+      this.isDying = false;
+      this.dyingTimer = 0;
+      this.dyingDuration = 2.35;
+      this.dyingFallDone = false;
+      this.dyingVfxTick = 0;
+      this.dyingDir = 1;
       this.isBoss = Boolean(this.def.isBoss);
       this.isIllusion = Boolean(extraCfg.isIllusion);
       this.bossTriggerZ = extraCfg.bossTriggerZ ?? null;
@@ -7681,7 +9011,7 @@ html, body {
     }
 
     takeDamage(amount, guardBreakAmt, knockX, knockZ, vfx, audio) {
-      if (!this.alive) return { hit: false };
+      if (!this.alive || this.isDying) return { hit: false };
       if (this.def.isDummy) {
         this.hitFlash = 0.22;
         this.vel.x = knockX * 0.35;
@@ -7689,6 +9019,17 @@ html, body {
         vfx.spawnBurst('fx_sparks_orange', this.pos, 3, 1.1);
         audio.playSfx('sfx_hit_impact');
         return { hit: true, damage: amount, killed: false };
+      }
+
+      if ((this.poweredPillars || 0) > 0) {
+        this.hitFlash = 0.12;
+        this.lastDmgValue = 0;
+        this.lastDmgTimer = 0.7;
+        audio.playSfx('sfx_parry_clang', 0.85);
+        vfx.spawnRing('fx_ring_dark_flame', this.pos, 2.4, 0.35);
+        vfx.spawnBurst('fx_orb_purple', this.pos, 3, 1.2);
+        if (this.onImmuneHit) this.onImmuneHit(this.poweredPillars);
+        return { hit: true, damage: 0, killed: false, immune: true };
       }
 
       let finalDmg = amount;
@@ -7720,11 +9061,24 @@ html, body {
       this.vel.z = knockZ * km;
 
       if (this.hp <= 0) {
+        this.telegraphActive = false;
+        if (this.isBoss) {
+          this.isDying = true;
+          this.state = 'dying';
+          this.dyingTimer = 0;
+          this.dyingFallDone = false;
+          this.dyingVfxTick = 0;
+          this.dyingDir = this.facing.x < 0 ? -1 : 1;
+          this.vel.x = 0;
+          this.vel.z = 0;
+          audio.playSfx('sfx_hit_impact', 1.0);
+          vfx.spawnBurst('fx_burst_gold', this.pos, 6, 1.8);
+          return { hit: true, damage: finalDmg, killed: false, bossDying: true };
+        }
         this.alive = false;
         this.state = 'dead';
-        this.telegraphActive = false;
         audio.playSfx('sfx_enemy_defeat');
-        vfx.spawnBurst(this.isBoss ? 'fx_burst_gold' : 'fx_smoke_purple', this.pos, this.isBoss ? 10 : 5, this.isBoss ? 2.4 : 1.5);
+        vfx.spawnBurst('fx_smoke_purple', this.pos, 5, 1.5);
         return { hit: true, damage: finalDmg, killed: true };
       }
 
@@ -7758,6 +9112,53 @@ html, body {
         }
       } else {
         this.trailHp = this.hp;
+      }
+
+      if (this.isDying) {
+        this.dyingTimer += dt;
+        // Clear active enemy projectiles so player is safe during the boss defeat sequence
+        combat.clearEnemyProjectiles();
+
+        // Phase 1: Fall down (0.0s -> 0.55s)
+        if (!this.dyingFallDone && this.dyingTimer >= 0.55) {
+          this.dyingFallDone = true;
+          audio.playSfx('sfx_grove_slam', 0.9);
+          vfx.spawnBurst('fx_sparks_orange', this.pos, 6, 1.6);
+          if (combat.onScreenShake) combat.onScreenShake(0.32);
+        }
+
+        // Phase 2: Violent shaking & escalating bursts (0.55s -> 2.35s)
+        if (this.dyingFallDone && this.dyingTimer < this.dyingDuration) {
+          const shakeT = Math.min(1, (this.dyingTimer - 0.55) / (this.dyingDuration - 0.55));
+          this.dyingVfxTick -= dt;
+          if (this.dyingVfxTick <= 0) {
+            this.dyingVfxTick = Math.max(0.08, 0.24 - shakeT * 0.16);
+            const ox = (Math.random() - 0.5) * 2.2 * (this.def.scale || 1);
+            const oz = (Math.random() - 0.5) * 1.4 * (this.def.scale || 1);
+            const fxKey = Math.random() < 0.5 ? 'fx_sparks_orange' : (Math.random() < 0.5 ? 'fx_burst_red' : 'fx_smoke_purple');
+            vfx.spawnBurst(fxKey, { x: this.pos.x + ox, z: this.pos.z + oz }, 3, 1.1 + shakeT * 0.8);
+            audio.playSfx(Math.random() < 0.5 ? 'sfx_hit_impact' : 'sfx_crystal_shatter', 0.45 + shakeT * 0.4, 90);
+            if (combat.onScreenShake) combat.onScreenShake(0.14 + shakeT * 0.28);
+          }
+        }
+
+        // Phase 3: Final Explosion -> then unlock door/portal
+        if (this.dyingTimer >= this.dyingDuration) {
+          this.isDying = false;
+          this.alive = false;
+          this.state = 'dead';
+          audio.playSfx('sfx_crystal_shatter', 1.0);
+          audio.playSfx('sfx_enemy_defeat', 1.0);
+          vfx.spawnRing('fx_ring_dark_flame', this.pos, 6.4, 0.75);
+          vfx.spawnRing('fx_ring_gold_rune', this.pos, 5.2, 0.6);
+          vfx.spawnBurst('fx_burst_gold', this.pos, 14, 2.8);
+          vfx.spawnBurst('fx_burst_red', this.pos, 10, 2.3);
+          vfx.spawnBurst('fx_sparks_orange', this.pos, 12, 2.0);
+          if (combat.onScreenShake) combat.onScreenShake(0.68);
+          if (combat.onHitStop) combat.onHitStop(0.12, 'rgba(255, 232, 175, 0.48)');
+          combat.handleEnemyKilled(this);
+        }
+        return;
       }
 
       if (this.def.isDummy) {
@@ -7809,6 +9210,22 @@ html, body {
         const damp = Math.max(0, 1 - 9 * dt);
         this.vel.x *= damp;
         this.vel.z *= damp;
+      }
+
+      if (this.def.id === 'boss_unknown_horror') {
+        const prevPillars = this.poweredPillars ?? 4;
+        const curPillars = (level.activeWalls || []).filter((w) => w.intact && w.isPowerPillar).length;
+        this.poweredPillars = curPillars;
+        if (prevPillars > 0 && curPillars === 0) {
+          this.state = 'stunned';
+          this.stateTimer = 4.6;
+          this.telegraphActive = false;
+          this.extraTelegraphs = [];
+          vfx.spawnRing('fx_ring_gold_rune', this.pos, 5.5, 0.75);
+          vfx.spawnBurst('fx_burst_gold', this.pos, 10, 2.4);
+          audio.playSfx('sfx_crystal_shatter', 1.0);
+          if (combat.onScreenShake) combat.onScreenShake(0.55);
+        }
       }
 
       if (this.isBoss) {
@@ -7883,8 +9300,131 @@ html, body {
     updateBossAI(dt, player, level, combat, vfx, audio, dist) {
       if (this.def.id === 'boss_feral_boar') this.updateBoarBoss(dt, player, level, combat, vfx, audio, dist);
       else if (this.def.id === 'boss_wicked_witch') this.updateWitchBoss(dt, player, level, combat, vfx, audio, dist);
-      else if (this.def.id === 'boss_hollow_warden') this.updateWardenBoss(dt, player, level, combat, vfx, audio, dist);
+      else if (this.def.id === 'boss_hollow_warden' || this.def.id === 'boss_cinder_colossus') this.updateWardenBoss(dt, player, level, combat, vfx, audio, dist);
+      else if (this.def.id === 'boss_unknown_horror') this.updateTentacleHorrorBoss(dt, player, level, combat, vfx, audio, dist);
       else this.updateCurseVesselBoss(dt, player, level, combat, vfx, audio, dist);
+    }
+
+    updateTentacleHorrorBoss(dt, player, level, combat, vfx, audio, dist) {
+      const spd = this.def.speed * (this.phase === 3 ? 1.32 : this.phase === 2 ? 1.16 : 1.0);
+      if (this.state === 'attack') {
+        if (this.subAction === 'tentacle_lunge_windup') {
+          this.telegraphTimer -= dt;
+          const l = Math.hypot(player.pos.x - this.pos.x, player.pos.z - this.pos.z) || 1;
+          this.telegraphDir.x = (player.pos.x - this.pos.x) / l;
+          this.telegraphDir.z = (player.pos.z - this.pos.z) / l;
+          this.telegraphActive = true;
+          this.telegraphPos.x = this.pos.x + this.telegraphDir.x * 4.8;
+          this.telegraphPos.z = this.pos.z + this.telegraphDir.z * 4.8;
+          this.telegraphRadius = 2.6;
+          if (this.telegraphTimer <= 0) {
+            this.telegraphActive = false;
+            this.subAction = 'tentacle_lunging';
+            this.stateTimer = 0.52;
+            audio.playSfx('sfx_boar_charge', 0.95);
+          }
+        } else if (this.subAction === 'tentacle_lunging') {
+          this.stateTimer -= dt;
+          const step = 19.5 * (this.phase === 3 ? 1.18 : 1.0) * dt;
+          const nx = this.pos.x + this.telegraphDir.x * step;
+          const nz = this.pos.z + this.telegraphDir.z * step;
+          // Smashes any Power Pillar in its path!
+          level.tryBossSmashPillar(nx, nz, 2.3, vfx, audio);
+          if (level.canOccupy(nx, nz, this.radius, false)) {
+            this.pos.x = nx;
+            this.pos.z = nz;
+          } else {
+            this.stateTimer = 0;
+          }
+          if (Math.hypot(player.pos.x - this.pos.x, player.pos.z - this.pos.z) < 2.5) {
+            combat.damagePlayer(this.pos, this.damage);
+          }
+          if (this.stateTimer <= 0) {
+            level.tryBossSmashPillar(this.pos.x, this.pos.z, 2.8, vfx, audio);
+            vfx.spawnRing('fx_ring_dark_flame', this.pos, 3.6, 0.45);
+            audio.playSfx('sfx_grove_slam', 0.85);
+            if (Math.hypot(player.pos.x - this.pos.x, player.pos.z - this.pos.z) <= 3.6) {
+              combat.damagePlayer(this.pos, this.damage);
+            }
+            this.state = 'recover';
+            this.stateTimer = 0.42;
+            this.attackCooldown = this.phase === 3 ? 0.65 : 0.95;
+          }
+        } else if (this.subAction === 'tentacle_lash') {
+          this.telegraphTimer -= dt;
+          this.telegraphActive = true;
+          this.telegraphRadius = 2.8;
+          if (this.telegraphTimer <= 0) {
+            this.telegraphActive = false;
+            audio.playSfx('sfx_scythe_slash', 1.0);
+            audio.playSfx('sfx_grove_slam', 0.8);
+            // Strike 4 cascading tentacle slam points along the lash direction
+            for (let k = 1; k <= 4; k++) {
+              const lx = this.pos.x + this.telegraphDir.x * (k * 2.5);
+              const lz = this.pos.z + this.telegraphDir.z * (k * 2.5);
+              vfx.spawnBurst('fx_burst_red', { x: lx, z: lz }, 4, 1.7);
+              vfx.spawnRing('fx_ring_dark_flame', { x: lx, z: lz }, 2.2, 0.4);
+              level.tryBossSmashPillar(lx, lz, 2.2, vfx, audio);
+              if (Math.hypot(player.pos.x - lx, player.pos.z - lz) <= 2.3) {
+                combat.damagePlayer({ x: lx, z: lz }, this.damage);
+              }
+            }
+            this.state = 'recover';
+            this.stateTimer = 0.4;
+            this.attackCooldown = this.phase === 3 ? 0.6 : 0.9;
+          }
+        } else if (this.subAction === 'tentacle_nova') {
+          this.telegraphTimer -= dt;
+          this.telegraphActive = true;
+          this.telegraphPos.x = this.pos.x;
+          this.telegraphPos.z = this.pos.z;
+          this.telegraphRadius = 5.4;
+          if (this.telegraphTimer <= 0) {
+            this.telegraphActive = false;
+            audio.playSfx('sfx_fire_slash', 1.0);
+            vfx.spawnRing('fx_ring_dark_flame', this.pos, 5.4, 0.55);
+            level.tryBossSmashPillar(this.pos.x, this.pos.z, 5.2, vfx, audio);
+            if (dist <= 5.4) combat.damagePlayer(this.pos, this.damage);
+            const orbs = this.phase === 3 ? 10 : 6;
+            for (let i = 0; i < orbs; i++) {
+              const ang = (Math.PI * 2 * i) / orbs + this.bobTime;
+              combat.spawnEnemyProjectile(this.pos, { x: Math.cos(ang), z: Math.sin(ang) }, 12.2, this.damage, '#ff3b5c', 'fx_orb_purple');
+            }
+            this.state = 'recover';
+            this.stateTimer = 0.45;
+            this.attackCooldown = this.phase === 3 ? 0.75 : 1.05;
+          }
+        }
+        return;
+      }
+
+      if (this.state === 'recover') {
+        this.stateTimer -= dt;
+        if (this.stateTimer <= 0) this.state = 'chase';
+        return;
+      }
+
+      if (this.attackCooldown <= 0) {
+        this.state = 'attack';
+        const r = Math.random();
+        if (dist <= 5.2 && r < 0.36) {
+          this.subAction = 'tentacle_nova';
+          this.telegraphTimer = this.phase === 3 ? 0.45 : 0.58;
+        } else if (r < 0.7) {
+          const l = Math.hypot(player.pos.x - this.pos.x, player.pos.z - this.pos.z) || 1;
+          this.telegraphDir.x = (player.pos.x - this.pos.x) / l;
+          this.telegraphDir.z = (player.pos.z - this.pos.z) / l;
+          this.telegraphPos.x = this.pos.x + this.telegraphDir.x * 5.0;
+          this.telegraphPos.z = this.pos.z + this.telegraphDir.z * 5.0;
+          this.subAction = 'tentacle_lash';
+          this.telegraphTimer = this.phase === 3 ? 0.38 : 0.48;
+        } else {
+          this.subAction = 'tentacle_lunge_windup';
+          this.telegraphTimer = this.phase === 3 ? 0.34 : 0.44;
+        }
+      } else {
+        this.moveToward(player.pos.x, player.pos.z, spd, dt, level);
+      }
     }
 
     updateBoarBoss(dt, player, level, combat, vfx, audio, dist) {
@@ -8222,6 +9762,14 @@ html, body {
         if (sp.enemy.startsWith('boss_') && (save.defeatedBosses || []).includes(sp.enemy)) continue;
         this.enemies.push(new EnemyEntity2D(sp.enemy, { x: sp.x, z: sp.z }, this.diffMults, { bossTriggerZ: sp.bossTriggerZ }));
       }
+      for (const sb of realmDef.subBosses || []) {
+        if ((save.defeatedSubBosses || []).includes(sb.id)) continue;
+        this.enemies.push(new EnemyEntity2D(sb.enemy, { x: sb.x, z: sb.z }, this.diffMults, {
+          isMiniBoss: true,
+          subBossId: sb.id,
+          freesPrisoner: sb.freesPrisoner || null
+        }));
+      }
     }
 
     spawnMinion(defId, pos, extra = {}) {
@@ -8235,15 +9783,30 @@ html, body {
       return this.enemies.filter((e) => e.alive && !e.isBoss && !e.def.isDummy).length;
     }
 
-    getActiveBoss() {
-      return this.enemies.find((e) => e.alive && e.isBoss && e.bossActive) || null;
+    getActiveBoss(playerPos = null) {
+      const mainBoss = this.enemies.find((e) => e.alive && e.isBoss && e.bossActive);
+      if (mainBoss) return mainBoss;
+      if (playerPos) {
+        const sub = this.enemies.find((e) => e.alive && e.isMiniBoss && Math.hypot(e.pos.x - playerPos.x, e.pos.z - playerPos.z) <= 11.5);
+        if (sub) return sub;
+      }
+      return null;
+    }
+
+    clearEnemyProjectiles() {
+      for (let i = this.projectiles.length - 1; i >= 0; i--) {
+        if (!this.projectiles[i].fromPlayer) {
+          this.projectilePool.push(this.projectiles[i]);
+          this.projectiles.splice(i, 1);
+        }
+      }
     }
 
     findNearestTarget(pos, maxDist = 14) {
       let best = null;
       let bestD = maxDist;
       for (const e of this.enemies) {
-        if (!e.alive || e.def.isDummy) continue;
+        if (!e.alive || e.isDying || e.def.isDummy) continue;
         const d = Math.hypot(e.pos.x - pos.x, e.pos.z - pos.z);
         if (d < bestD) {
           best = e;
@@ -8422,7 +9985,7 @@ html, body {
 
         if (!remove && p.fromPlayer) {
           for (const e of this.enemies) {
-            if (!e.alive || p.hitSet.has(e.id)) continue;
+            if (!e.alive || e.isDying || p.hitSet.has(e.id)) continue;
             if (Math.hypot(e.pos.x - p.pos.x, e.pos.z - p.pos.z) <= e.hurtboxRadius + p.radius) {
               p.hitSet.add(e.id);
               const len = Math.hypot(p.vel.x, p.vel.z) || 1;
@@ -8814,6 +10377,11 @@ html, body {
       this.flashColor = 'rgba(255,255,255,0.15)';
       this.rematchBossId = null;
       this.rematchTimer = 0;
+      this.activeArena = null;
+      this.arenaWaveIndex = 0;
+      this.invasionActive = false;
+      this.invasionTimer = 0;
+      this.invasionBannerTimer = 0;
       this._fpsFrames = 0;
       this._fpsAccum = 0;
     }
@@ -8866,9 +10434,75 @@ html, body {
         this.persistState();
       };
 
+      this.level.onPowerPillarDestroyed = (pillar, remaining) => {
+        if (!this.save.settings.reducedMotion) this.cam.shake(0.45);
+        if (remaining > 0) {
+          this.ui.showToast(`⚡ Power Pillar Shattered! (${4 - remaining}/4 destroyed)`);
+        } else {
+          this.ui.showToast(`🔥 ALL PILLARS DESTROYED! ????'s Defense Shattered — STRIKE NOW!`);
+        }
+      };
+
+      this.level.onPotSmashed = (pot) => {
+        if (!this.invasionActive && !this.activeArena && Math.random() < 0.1) {
+          this.triggerCrystalGhostInvasion(1);
+        }
+      };
+
       this.combat.onEnemyKilled = (enemy) => {
-        const gain = enemy.def.xpShards || 5;
+        const gain = enemy.def.xpShards || 3;
         this.save.shards = (this.save.shards || 0) + gain;
+        if (this.mods?.vampiricKill) {
+          this.player.curseEnergy = Math.min(100, this.player.curseEnergy + 15);
+          if (Math.random() < 0.25 && this.player.hearts < this.player.maxHearts) {
+            this.player.hearts = Math.min(this.player.maxHearts, this.player.hearts + 1);
+            this.save.hearts = this.player.hearts;
+            this.audio.playSfx('sfx_heart_heal', 0.6);
+          }
+        }
+
+        // Crystal Ghost Invasion extra ground shard burst + pack clear bonus
+        if (enemy.def.id === 'crystal_ghost') {
+          this.level.groundDrops.push({ x: enemy.pos.x + 0.4, z: enemy.pos.z, type: 'shard', amount: 6, collected: false });
+          this.vfx.spawnBurst('fx_sparkles_blue', enemy.pos, 8, 1.8);
+          const remInvaders = this.combat.enemies.filter((e) => e.alive && e.def.id === 'crystal_ghost').length;
+          if (this.invasionActive && remInvaders === 0) {
+            this.invasionActive = false;
+            this.save.shards += 50;
+            this.audio.playSfx('sfx_seal_unlock');
+            this.ui.showToast('💎 Crystal Ghost Invasion Repelled! +50 Bonus Shards!');
+            this.persistState();
+            return;
+          }
+        }
+
+        // Sub-Boss defeat: unlock guarded weapon/relic or free captive Prisoner Merchant!
+        if (enemy.isMiniBoss && enemy.subBossId) {
+          if (!this.save.defeatedSubBosses) this.save.defeatedSubBosses = [];
+          if (!this.save.defeatedSubBosses.includes(enemy.subBossId)) {
+            this.save.defeatedSubBosses.push(enemy.subBossId);
+          }
+          this.audio.playSfx('sfx_seal_unlock');
+          this.vfx.spawnRing('fx_ring_gold_rune', enemy.pos, 3.6, 0.7);
+          let freedMsg = '';
+          if (enemy.freesPrisoner) {
+            if (!this.save.freedPrisoners) this.save.freedPrisoners = [];
+            if (!this.save.freedPrisoners.includes(enemy.freesPrisoner)) {
+              this.save.freedPrisoners.push(enemy.freesPrisoner);
+            }
+            for (const it of this.level.interactableEntities) {
+              if (it.kind === 'npc' && it.data.id === enemy.freesPrisoner) {
+                it.data.isJailed = false;
+                this.vfx.spawnBurst('fx_burst_gold', { x: it.x, z: it.z }, 8, 2.0);
+                freedMsg = ` • ${this.i18n.pick(it.data, 'name')} Freed!`;
+              }
+            }
+          }
+          this.ui.showToast(`${this.i18n.pick(enemy.def, 'name')} Defeated! (+${gain} Shards)${freedMsg}`);
+          this.persistState();
+          return;
+        }
+
         this.ui.showToast(`+${gain} Crystal Shards`);
       };
 
@@ -8931,6 +10565,67 @@ html, body {
           this.persistState();
           this.ui.showToast('Progress Saved!');
         },
+        isArenaLocked: () => Boolean(this.activeArena || this.save.realm === 'mortal_vessel_arena'),
+        onAbandonWithoutSaving: async () => {
+          this.activeArena = null;
+          this.level.activeArenaGates = [];
+          this.invasionActive = false;
+          const saved = await this.saveMgr.load();
+          this.save = saved || this.saveMgr.createDefaultState();
+          this.applySettings();
+          this.mode = 'title';
+          this.ui.showToast('Abandoned Arena — Unsaved progress discarded.');
+          this.ui.showTitleScreen(this.saveMgr.hasAnySave(), this.save);
+        },
+        onPrisonerPurchase: (itemKey) => {
+          if (!this.save.boughtHeartVessels) this.save.boughtHeartVessels = [];
+          if (itemKey === 'ring' && (this.save.shards || 0) >= 135 && !(this.save.relics || []).includes('smuggled_ring')) {
+            this.save.shards -= 135;
+            this.save.relics.push('smuggled_ring');
+            this.mods = this.relicMgr.computeModifiers(this.save.relics);
+            this.combat.setModifiers(this.mods);
+            this.player.syncStatsFromSave(this.save, this.mods);
+            this.audio.playSfx('sfx_relic_pickup');
+            this.ui.showToast('Bought Smuggled Sigil Ring!');
+          } else if (itemKey === 'core' && (this.save.shards || 0) >= 95 && (this.save.forgeCores || 0) < 3) {
+            this.save.shards -= 95;
+            this.save.forgeCores = (this.save.forgeCores || 0) + 1;
+            this.audio.playSfx('sfx_relic_pickup');
+            const doneQ = this.questMgr.updateProgress(this.save, 'the_broken_forge', this.save.forgeCores);
+            this.ui.showToast(doneQ ? 'Warden Hammer Forged & Unlocked!' : `Bought Ironbound Core (${this.save.forgeCores}/3)!`);
+          } else if (itemKey === 'elixir_55' && (this.save.shards || 0) >= 55) {
+            this.save.shards -= 55;
+            this.save.elixirs = (this.save.elixirs || 0) + 1;
+            this.audio.playSfx('sfx_relic_pickup');
+            this.ui.showToast('Bought Soul Elixir!');
+          } else if (itemKey === 'elixir_50' && (this.save.shards || 0) >= 50) {
+            this.save.shards -= 50;
+            this.save.elixirs = (this.save.elixirs || 0) + 1;
+            this.audio.playSfx('sfx_relic_pickup');
+            this.ui.showToast('Bought Forged Soul Elixir!');
+          } else if ((itemKey === 'vaelen_heart' || itemKey === 'orin_heart') && !this.save.boughtHeartVessels.includes(itemKey)) {
+            const cost = itemKey === 'vaelen_heart' ? 160 : 180;
+            if ((this.save.shards || 0) >= cost) {
+              this.save.shards -= cost;
+              this.save.boughtHeartVessels.push(itemKey);
+              this.save.bonusQuestHearts = (this.save.bonusQuestHearts || 0) + 1;
+              this.player.syncStatsFromSave(this.save, this.mods);
+              this.player.hearts = this.player.maxHearts;
+              this.audio.playSfx('sfx_heart_heal');
+              this.ui.showToast('+1 Max Heart Granted!');
+            }
+          } else if (itemKey === 'whetstone' && (this.save.shards || 0) >= 145) {
+            const wId = this.save.activeWeapon;
+            const lvl = this.save.weaponLevels?.[wId] || 1;
+            if (lvl < 3) {
+              this.save.shards -= 145;
+              this.save.weaponLevels[wId] = lvl + 1;
+              this.audio.playSfx('sfx_forge_hammer');
+              this.ui.showToast(`${this.i18n.pick(this.weaponMgr.get(wId), 'name')} Tempered to Lv.${lvl + 1}!`);
+            }
+          }
+          this.persistState();
+        },
         onResetSave: () => {
           this.saveMgr.reset();
           this.save = this.saveMgr.createDefaultState();
@@ -8971,6 +10666,32 @@ html, body {
             this.persistState();
           }
         },
+        onUseElixir: () => {
+          if (this.mode !== 'playing') return;
+          if ((this.save.elixirs || 0) <= 0) {
+            this.audio.playSfx('sfx_door_locked');
+            this.ui.showToast('No Soul Elixirs left!');
+            return;
+          }
+          this.save.elixirs--;
+          this.player.hearts = Math.min(this.player.maxHearts, this.player.hearts + 3);
+          this.save.hearts = this.player.hearts;
+          this.player.dashEnergy = 100;
+          this.player.curseEnergy = 100;
+          this.audio.playSfx('sfx_heart_heal');
+          this.vfx.spawnBurst('fx_sparkles_blue', this.player.pos, 8, 1.6);
+          this.ui.showToast('Soul Elixir Used! (+3 Hearts & Full Energy)');
+          this.persistState();
+        },
+        onBuyElixir: () => {
+          if ((this.save.shards || 0) >= 60) {
+            this.save.shards -= 60;
+            this.save.elixirs = (this.save.elixirs || 0) + 1;
+            this.audio.playSfx('sfx_relic_pickup');
+            this.ui.showToast('Bought Soul Elixir!');
+            this.persistState();
+          }
+        },
         onUpgradeDash: () => {
           const tier = this.save.dashTier || 1;
           const next = balanceData.dashTiers[tier];
@@ -8982,6 +10703,11 @@ html, body {
             this.ui.showToast(`${next.name} Unlocked!`);
             this.persistState();
           }
+        },
+        onBeginReclaimTrial: () => {
+          this.mode = 'playing';
+          this.enterRealm('mortal_vessel_arena', { x: 0, z: 12 }, false);
+          this.ui.showToast('Approach your dormant body...');
         },
         onChooseEnding: (endingId) => {
           if (!this.save.endingsUnlocked.includes(endingId)) {
@@ -9177,6 +10903,16 @@ html, body {
           ? { ok: true }
           : { ok: false, msg: 'Defeat The Wicked Witch in Mire of Hexes first!' };
       }
+      if (realmId === 'wing4') {
+        return (seals.includes('seal_3') || defeated.includes('boss_hollow_warden'))
+          ? { ok: true }
+          : { ok: false, msg: 'Defeat The Hollow Warden in Sunken Crypts first!' };
+      }
+      if (realmId === 'wing5') {
+        return defeated.includes('boss_cinder_colossus')
+          ? { ok: true }
+          : { ok: false, msg: 'Defeat The Cinder Colossus in Ashen Foundry first!' };
+      }
       if (realmId === 'spire') {
         return seals.length >= 3
           ? { ok: true }
@@ -9221,6 +10957,11 @@ html, body {
       this.vfx.clear();
       this.cam.snapTo(this.player.pos.x, this.player.pos.z);
 
+      this.activeArena = null;
+      this.arenaWaveIndex = 0;
+      this.invasionActive = false;
+      this.invasionTimer = 18 + Math.random() * 14;
+
       if (!silentTitlePreview) {
         if (!Array.isArray(this.save.visitedRealms)) this.save.visitedRealms = [];
         const isFirstVisit = !this.save.visitedRealms.includes(realmId);
@@ -9229,10 +10970,20 @@ html, body {
         this.audio.playSfx('sfx_portal_open', 0.65);
         this.ui.showRealmBanner(def, isFirstVisit);
         this.persistState();
+
+        // 38% chance of Crystal Ghost Invasion when entering any combat wing
+        if (realmId.startsWith('wing') && !this.rematchBossId && Math.random() < 0.38) {
+          setTimeout(() => {
+            if (this.mode === 'playing' && this.save.realm === realmId && !this.activeArena && !this.invasionActive) {
+              this.triggerCrystalGhostInvasion(4);
+            }
+          }, 1600);
+        }
       }
     }
 
     persistState() {
+      if (this.activeArena || this.save.realm === 'mortal_vessel_arena') return; // Cannot save while trapped in a locked arena!
       this.save.hearts = this.player.hearts;
       this.save.playerPos = { x: this.player.pos.x, z: this.player.pos.z };
       this.questMgr.syncFromSave(this.save);
@@ -9268,14 +11019,39 @@ html, body {
           this.audio.playSfx('sfx_seal_unlock');
         }
         for (const it of this.level.interactableEntities) {
-          if (it.kind === 'portal' && it.data.requiresBoss === id) it.visible = true;
+          if (it.kind === 'portal' && it.data.requiresBoss === id) {
+            it.visible = true;
+            this.audio.playSfx('sfx_portal_open', 0.9);
+            this.vfx.spawnRing('fx_ring_gold_rune', { x: it.x, z: it.z }, 3.4, 0.65);
+            this.vfx.spawnBurst('fx_sparkles_blue', { x: it.x, z: it.z }, 8, 1.8);
+          }
         }
-        this.ui.showToast(`Crystal Seal Claimed! (${this.save.seals.length}/3)`);
+        this.ui.showToast(`Crystal Seal Claimed! Portal Open (${this.save.seals.length}/3)`);
+        this.persistState();
+      } else if (id === 'boss_cinder_colossus' || id === 'boss_eclipse_seraph') {
+        for (const it of this.level.interactableEntities) {
+          if (it.kind === 'portal' && it.data.requiresBoss === id) {
+            it.visible = true;
+            this.audio.playSfx('sfx_portal_open', 0.9);
+            this.vfx.spawnRing('fx_ring_gold_rune', { x: it.x, z: it.z }, 3.4, 0.65);
+            this.vfx.spawnBurst('fx_sparkles_blue', { x: it.x, z: it.z }, 8, 1.8);
+          }
+        }
+        this.ui.showToast(id === 'boss_cinder_colossus' ? 'Cinder Colossus Defeated! Astral Observatory Unlocked!' : 'Eclipse Seraph Vanquished! Return Portal Open!');
         this.persistState();
       } else if (id === 'boss_curse_vessel') {
         this.persistState();
         this.mode = 'modal';
         this.ui.openDestinyChoiceModal();
+      } else if (id === 'boss_unknown_horror') {
+        if (!this.save.endingsUnlocked.includes('reclaim_body')) {
+          this.save.endingsUnlocked.push('reclaim_body');
+        }
+        this.save.realm = 'sanctuary';
+        this.save.playerPos = { x: 0, z: 6 };
+        this.saveMgr.save(this.save);
+        this.mode = 'modal';
+        this.ui.showEndingCinematic('reclaim_body');
       }
     }
 
@@ -9296,6 +11072,12 @@ html, body {
           this.enterRealm(data.targetRealm);
         }
       } else if (kind === 'npc') {
+        if (data.isJailed) {
+          this.audio.playSfx('sfx_door_locked');
+          const sbDef = enemiesData[data.requiresSubBoss];
+          this.ui.showToast(`🔒 Caged! Defeat ${sbDef ? this.i18n.pick(sbDef, 'name') : 'the Sub-Boss'} first.`);
+          return;
+        }
         this.ui.openNpcModal(data);
       } else if (kind === 'save_shrine') {
         this.player.hearts = this.player.maxHearts;
@@ -9331,6 +11113,12 @@ html, body {
           this.persistState();
         }
       } else if (kind === 'weapon_pickup') {
+        if (data.requiresSubBoss && !(this.save.defeatedSubBosses || []).includes(data.requiresSubBoss)) {
+          this.audio.playSfx('sfx_door_locked');
+          const sbDef = enemiesData[data.requiresSubBoss];
+          this.ui.showToast(`🔒 Guarded by ${sbDef ? this.i18n.pick(sbDef, 'name') : 'Sub-Boss'}!`);
+          return;
+        }
         if (!this.save.unlockedWeapons.includes(data.weaponId)) {
           this.save.unlockedWeapons.push(data.weaponId);
           this.save.activeWeapon = data.weaponId;
@@ -9351,6 +11139,18 @@ html, body {
         const doneQuest = this.questMgr.updateProgress(this.save, 'the_broken_forge', this.save.forgeCores);
         this.ui.showToast(doneQuest ? 'Warden Hammer Forged & Unlocked!' : `Ironbound Core (${this.save.forgeCores}/3)`);
         this.persistState();
+      } else if (kind === 'elixir_pickup') {
+        if (!this.save.collectedPickups) this.save.collectedPickups = [];
+        if (!this.save.collectedPickups.includes(data.id)) {
+          this.save.collectedPickups.push(data.id);
+          this.save.elixirs = (this.save.elixirs || 0) + 1;
+          nearest.consumed = true;
+          nearest.visible = false;
+          this.audio.playSfx('sfx_relic_pickup');
+          this.vfx.spawnBurst('fx_sparkles_blue', nearest, 6, 1.5);
+          this.ui.showToast('Found Soul Elixir! Press [H] to drink.');
+          this.persistState();
+        }
       } else if (kind === 'stone_key') {
         if (!this.save.keys.includes(data.keyId)) this.save.keys.push(data.keyId);
         nearest.consumed = true;
@@ -9396,6 +11196,12 @@ html, body {
           this.ui.showToast(`${this.i18n.t('lockedDoor')} ${data.requiresKey ? 'Crypt Stone Key' : 'Briar Switch'}`);
         }
       } else if (kind === 'relic') {
+        if (data.requiresSubBoss && !(this.save.defeatedSubBosses || []).includes(data.requiresSubBoss)) {
+          this.audio.playSfx('sfx_door_locked');
+          const sbDef = enemiesData[data.requiresSubBoss];
+          this.ui.showToast(`🔒 Guarded by ${sbDef ? this.i18n.pick(sbDef, 'name') : 'Sub-Boss'}!`);
+          return;
+        }
         if (data.requiresLamps && (this.save.litLamps || []).length < data.requiresLamps) {
           this.audio.playSfx('sfx_door_locked');
           this.ui.showToast(`Light all 3 Rune Lamps first (${this.save.litLamps.length}/3)`);
@@ -9415,6 +11221,31 @@ html, body {
           this.ui.showToast(`Relic: ${this.i18n.pick(relDef, 'name')} (${relDef.effectSummary})`);
           this.persistState();
         }
+      } else if (kind === 'mortal_body') {
+        nearest.consumed = true;
+        nearest.visible = false;
+        this.audio.playSfx('sfx_grove_slam', 1.0);
+        this.audio.playSfx('sfx_seal_unlock', 1.0);
+        this.audio.playAmbience('amb_boss_tension');
+        if (!this.save.settings.reducedMotion) this.cam.shake(0.75);
+        this.vfx.spawnRing('fx_ring_dark_flame', { x: nearest.x, z: nearest.z }, 5.5, 0.75);
+        this.vfx.spawnBurst('fx_burst_red', { x: nearest.x, z: nearest.z }, 12, 2.5);
+        const horror = new EnemyEntity2D('boss_unknown_horror', { x: nearest.x, z: nearest.z - 1.5 }, this.combat.diffMults, { bossTriggerZ: null });
+        horror.bossActive = true;
+        horror.poweredPillars = 4;
+        let hintCooldown = 0;
+        horror.onImmuneHit = (rem) => {
+          const now = performance.now();
+          if (now - hintCooldown > 2800) {
+            hintCooldown = now;
+            this.ui.showToast(`🛡 Invulnerable! Lure ????'s attacks into the ${rem} Power Pillars!`);
+          }
+        };
+        horror.onPhaseShift = () => {
+          if (!this.save.settings.reducedMotion) this.cam.shake(0.45);
+        };
+        this.combat.enemies.push(horror);
+        this.ui.showToast('⚠ ???? EMERGES FROM THE VESSEL!');
       } else if (kind === 'memory') {
         if (!this.save.memories.includes(data.id)) {
           this.save.memories.push(data.id);
@@ -9456,6 +11287,7 @@ html, body {
         if (this.input.wasPressed('quests')) this.ui.openQuestsModal();
         else if (this.input.wasPressed('inventory')) this.ui.openInventoryModal();
         else if (this.input.wasPressed('map')) this.ui.openMapModal(false);
+        else if (this.input.justPressed.has('KeyH')) this.ui.handlers.onUseElixir?.();
       }
 
       if (this.mode === 'dead') {
@@ -9571,11 +11403,112 @@ html, body {
 
       this.level.update(dt, this.player, this.save, this.combat, this.vfx);
       this.combat.update(dt, this.player, this.level);
+      this.updateArenasAndInvasions(dt);
       this.vfx.update(dt);
       this.cam.update(dt, this.player.pos.x, this.player.pos.z, this.save.settings.reducedMotion);
 
-      this.ui.updateHud(dt, this.player, this.save, this.combat.getActiveBoss(), nearest);
+      this.ui.updateHud(dt, this.player, this.save, this.combat.getActiveBoss(this.player.pos), nearest);
       this.input.endFrame();
+    }
+
+    spawnArenaWave(arena, waveIdx) {
+      const wave = arena.waves[waveIdx] || [];
+      for (const sp of wave) {
+        const ent = new EnemyEntity2D(sp.enemy, { x: sp.x, z: sp.z }, this.combat.diffMults, { isArenaEnemy: true });
+        this.combat.enemies.push(ent);
+        this.vfx.spawnBurst('fx_smoke_purple', { x: sp.x, z: sp.z }, 5, 1.5);
+      }
+      this.ui.showToast(`⚔ ${this.i18n.pick(arena, 'name')} — Wave ${waveIdx + 1}/${arena.waves.length}`);
+    }
+
+    updateArenasAndInvasions(dt) {
+      // 1. Check Arena trigger & wave progression
+      if (!this.activeArena) {
+        for (const ar of this.level.realm.arenas || []) {
+          if ((this.save.clearedArenas || []).includes(ar.id)) continue;
+          const tr = ar.trigger;
+          if (Math.abs(this.player.pos.x - tr.x) <= tr.w * 0.5 && Math.abs(this.player.pos.z - tr.z) <= tr.d * 0.5) {
+            this.activeArena = ar;
+            this.arenaWaveIndex = 0;
+            this.level.activeArenaGates = ar.gates.map((g) => ({ ...g }));
+            this.audio.playSfx('sfx_door_locked');
+            this.audio.playSfx('sfx_grove_slam', 0.85);
+            if (!this.save.settings.reducedMotion) this.cam.shake(0.35);
+            this.spawnArenaWave(ar, 0);
+            break;
+          }
+        }
+      } else {
+        // Hard-clamp player inside locked arena bounds so there is no escape until cleared, dead, or abandoned
+        const b = this.activeArena.bounds;
+        const pad = 0.85;
+        this.player.pos.x = Math.max(b.x - b.w * 0.5 + pad, Math.min(b.x + b.w * 0.5 - pad, this.player.pos.x));
+        this.player.pos.z = Math.max(b.z - b.d * 0.5 + pad, Math.min(b.z + b.d * 0.5 - pad, this.player.pos.z));
+
+        const aliveArenaFoes = this.combat.enemies.filter((e) => e.alive && e.isArenaEnemy).length;
+        if (aliveArenaFoes === 0) {
+          this.arenaWaveIndex++;
+          if (this.arenaWaveIndex < this.activeArena.waves.length) {
+            this.audio.playSfx('sfx_portal_open', 0.8);
+            this.spawnArenaWave(this.activeArena, this.arenaWaveIndex);
+          } else {
+            // Arena Defeated! Unlock gates and save victory
+            const finished = this.activeArena;
+            this.activeArena = null;
+            this.level.activeArenaGates = [];
+            if (!this.save.clearedArenas) this.save.clearedArenas = [];
+            if (!this.save.clearedArenas.includes(finished.id)) this.save.clearedArenas.push(finished.id);
+            const bonus = finished.rewardShards || 35;
+            this.save.shards = (this.save.shards || 0) + bonus;
+            if (finished.rewardElixir) this.save.elixirs = (this.save.elixirs || 0) + finished.rewardElixir;
+            this.audio.playSfx('sfx_victory');
+            this.audio.playSfx('sfx_seal_unlock');
+            for (const g of finished.gates) {
+              this.vfx.spawnBurst('fx_burst_gold', { x: g.x, z: g.z }, 6, 1.8);
+            }
+            this.ui.showToast(`🏆 Arena Cleared! Gates Open (+${bonus} Shards${finished.rewardElixir ? ' & +1 Elixir' : ''})`);
+            this.persistState();
+          }
+        }
+      }
+
+      // 2. Periodic chance of a Crystal Ghost Invasion while exploring combat wings
+      if (this.invasionBannerTimer > 0) this.invasionBannerTimer = Math.max(0, this.invasionBannerTimer - dt);
+      if (this.save.realm.startsWith('wing') && !this.activeArena && !this.combat.getActiveBoss(this.player.pos)) {
+        if (!this.invasionActive) {
+          this.invasionTimer -= dt;
+          if (this.invasionTimer <= 0) {
+            this.invasionTimer = 34 + Math.random() * 16;
+            if (Math.random() < 0.25) {
+              this.triggerCrystalGhostInvasion(4);
+            }
+          }
+        }
+      }
+    }
+
+    triggerCrystalGhostInvasion(count = 4) {
+      let spawned = 0;
+      for (let i = 0; i < count * 4 && spawned < count; i++) {
+        const ang = (Math.PI * 2 * spawned) / count + Math.random() * 0.8;
+        const dist = 5.5 + Math.random() * 4.5;
+        const sx = this.player.pos.x + Math.cos(ang) * dist;
+        const sz = this.player.pos.z + Math.sin(ang) * dist;
+        if (this.level.canOccupy(sx, sz, 0.65, false)) {
+          const ghost = new EnemyEntity2D('crystal_ghost', { x: sx, z: sz }, this.combat.diffMults, { isInvasion: true });
+          this.combat.enemies.push(ghost);
+          this.vfx.spawnRing('fx_ring_gold_rune', { x: sx, z: sz }, 2.2, 0.5);
+          this.vfx.spawnBurst('fx_sparkles_blue', { x: sx, z: sz }, 6, 1.6);
+          spawned++;
+        }
+      }
+      if (spawned > 0) {
+        this.invasionActive = true;
+        this.invasionBannerTimer = 3.5;
+        this.audio.playSfx('sfx_seal_unlock');
+        this.audio.playSfx('sfx_portal_open', 0.9);
+        this.ui.showToast('💎 CRYSTAL GHOST INVASION! Banish them for massive Shards!');
+      }
     }
 
     render() {
@@ -9609,6 +11542,32 @@ html, body {
         }
       }
 
+      // Draw dark-crimson energy tether beams from intact Power Pillars to "????"
+      const horrorBoss = this.combat.enemies.find((e) => e.alive && e.def.id === 'boss_unknown_horror' && (e.poweredPillars || 0) > 0);
+      if (horrorBoss) {
+        const bp = this.cam.worldToScreen(horrorBoss.pos.x, horrorBoss.pos.z);
+        const pulse = 0.55 + 0.45 * Math.sin(this.level.time * 9);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (const w of this.level.activeWalls) {
+          if (!w.intact || !w.isPowerPillar) continue;
+          const wp = this.cam.worldToScreen(w.x, w.z);
+          ctx.strokeStyle = `rgba(255, 59, 92, ${0.42 + 0.35 * pulse})`;
+          ctx.lineWidth = 4 + 2 * pulse;
+          ctx.beginPath();
+          ctx.moveTo(wp.sx, wp.sy - this.cam.zoom * 0.4);
+          ctx.lineTo(bp.sx, bp.sy - this.cam.zoom * 0.3);
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(255, 210, 140, 0.75)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(wp.sx, wp.sy - this.cam.zoom * 0.4);
+          ctx.lineTo(bp.sx, bp.sy - this.cam.zoom * 0.3);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
       this.combat.renderProjectiles(ctx, this.cam);
       this.vfx.render(ctx, this.cam);
       this.level.renderAtmosphereMotes(ctx, this.cam, Boolean(this.save.settings?.reducedVfx));
@@ -9628,6 +11587,10 @@ html, body {
         ctx.stroke();
       }
 
+      if (this.invasionActive) {
+        ctx.fillStyle = 'rgba(50, 143, 245, 0.08)';
+        ctx.fillRect(0, 0, this.cam.viewWidth, this.cam.viewHeight);
+      }
       if (this.flashTimer > 0) {
         ctx.fillStyle = this.flashColor;
         ctx.fillRect(0, 0, this.cam.viewWidth, this.cam.viewHeight);
