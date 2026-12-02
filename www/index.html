@@ -37,10 +37,10 @@
 html, body {
   margin: 0;
   padding: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
-  background: var(--bg-deep);
+  background: #000000;
   color: var(--ivory);
   font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', sans-serif;
   touch-action: none;
@@ -72,9 +72,57 @@ html, body {
 #game-canvas {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
+  background: #000000;
   display: block;
+}
+
+#gr-arena-blackout {
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 62;
+  transition: opacity 0.16s ease;
+}
+
+#gr-arena-blackout.active {
+  opacity: 1;
+}
+
+@media (pointer: fine) {
+  body.gr-gold-cursor,
+  body.gr-gold-cursor * {
+    cursor: none !important;
+  }
+}
+
+#gr-normal-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 120;
+  display: none;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
+}
+
+#gr-aim-reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  z-index: 45;
+  display: none;
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+  will-change: transform;
 }
 
 #ui-root {
@@ -99,7 +147,7 @@ html, body {
   padding: 20px;
   pointer-events: auto;
   opacity: 1;
-  transition: opacity 0.55s ease;
+  transition: none;
   cursor: pointer;
 }
 
@@ -138,23 +186,33 @@ html, body {
 #splash-screen {
   position: fixed;
   inset: 0;
-  background: #090b0f;
+  width: 100vw;
+  height: 100vh;
+  background: #070b12;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 14px;
+  padding: 0;
   z-index: 90;
   pointer-events: auto;
-  transition: opacity 0.45s ease;
+  transition: none;
 }
 
 .loading-gif-img {
-  width: min(640px, 92vw);
-  max-height: 74vh;
-  height: auto;
-  object-fit: contain;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
   display: block;
+}
+
+#splash-screen .splash-progress-track {
+  position: fixed;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  z-index: 91;
 }
 
 #splash-screen.fade-out {
@@ -178,9 +236,8 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  animation: floatBob 3.2s ease-in-out infinite;
-  filter: drop-shadow(0 0 26px rgba(50, 143, 245, 0.65));
-}
+  animation: none;
+  }
 
 .portrait-ring-wrap::after {
   content: '';
@@ -206,8 +263,7 @@ html, body {
   margin: 12px 0;
   display: flex;
   align-items: center;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.8));
-}
+  }
 
 .splash-progress-track::after {
   content: '';
@@ -283,8 +339,7 @@ html, body {
   min-width: min(320px, 86vw);
   max-width: min(560px, 94vw);
   overflow-wrap: break-word;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.8));
-}
+  }
 
 .credits-scroll-box .credits-ar {
   color: #2b1407;
@@ -314,7 +369,22 @@ html, body {
   overflow: hidden;
 }
 
+#title-screen.title-bg-active {
+  background: url('assets/brand/main_menu_bg.png') center / cover no-repeat;
+}
+
+#menu-fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .title-fit-box {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -329,7 +399,6 @@ html, body {
   .title-hero-art { width: 48px; }
   .title-crest-box { width: 340px; margin-bottom: 6px; }
   .menu-btn-grid { width: 460px; gap: 5px 8px; }
-  .title-credits-footer { margin-top: 4px; }
 }
 
 .title-center-wrap {
@@ -347,8 +416,7 @@ html, body {
   aspect-ratio: 960 / 415;
   background: url('assets/ui/ui_frame_crown.png') center / 100% 100% no-repeat;
   margin-bottom: 10px;
-  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.85));
-}
+  }
 
 .title-crest-inner {
   position: absolute;
@@ -383,8 +451,7 @@ html, body {
 .title-hero-art {
   width: clamp(52px, 10vh, 76px);
   height: auto;
-  filter: drop-shadow(0 0 18px rgba(189, 236, 247, 0.75));
-  animation: floatBob 3.2s ease-in-out infinite 0.3s;
+  animation: none;
 }
 
 @keyframes floatBob {
@@ -417,7 +484,7 @@ html, body {
     0 0 24px rgba(50, 143, 245, 0.9),
     0 0 44px rgba(50, 143, 245, 0.65),
     0 4px 10px #000;
-  animation: titleGlowPulse 2.8s ease-in-out infinite;
+  animation: none;
   margin: 2px 0 0 0;
   text-align: center;
   line-height: 1.08;
@@ -472,15 +539,13 @@ html, body {
   cursor: pointer;
   transition: transform 0.12s, filter 0.15s;
   text-align: center;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.78));
-}
+  }
 
 .gr-btn:hover:not(:disabled),
 .gr-btn:active:not(:disabled) {
   transform: translateY(-2px);
   color: var(--cyan-ghost);
-  filter: drop-shadow(0 0 12px rgba(50, 143, 245, 0.85));
-}
+  }
 
 .gr-btn:disabled {
   opacity: 0.42;
@@ -502,8 +567,7 @@ html, body {
 .gr-btn.primary:hover:not(:disabled),
 .gr-btn.primary:active:not(:disabled) {
   color: #ffffff;
-  filter: drop-shadow(0 0 14px rgba(214, 170, 98, 0.95));
-}
+  }
 
 .gr-btn.danger {
   background: transparent;
@@ -529,8 +593,7 @@ html, body {
   min-width: min(320px, 86vw);
   max-width: min(560px, 94vw);
   overflow-wrap: break-word;
-  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.8));
-}
+  }
 
 .title-credits-footer .credits-ar {
   color: #2b1407;
@@ -570,8 +633,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.75));
-}
+  }
 
 .hearts-row {
   display: flex;
@@ -585,8 +647,7 @@ html, body {
   width: 21px;
   height: 21px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
-}
+  }
 
 .bar-row {
   display: flex;
@@ -616,8 +677,7 @@ html, body {
   width: 19px;
   height: 19px;
   object-fit: contain;
-  filter: drop-shadow(0 0 6px rgba(50, 143, 245, 0.85));
-}
+  }
 
 .sp-rune-frame {
   position: relative;
@@ -754,7 +814,6 @@ html, body {
   min-width: 100%;
   width: fit-content;
   white-space: nowrap;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.7));
   text-shadow: 0 1px 3px #000;
 }
 
@@ -774,8 +833,7 @@ html, body {
 
 .seal-gem.collected {
   opacity: 1;
-  filter: drop-shadow(0 0 6px rgba(189, 236, 247, 0.9));
-}
+  }
 
 .hud-top-right {
   position: absolute;
@@ -812,15 +870,13 @@ html, body {
   text-shadow: 0 1px 3px #000;
   cursor: pointer;
   transition: transform 0.12s, filter 0.15s;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.65));
-}
+  }
 
 .mini-pill:hover,
 .mini-pill:active {
   transform: translateY(-1px);
   color: var(--cyan-ghost);
-  filter: drop-shadow(0 0 8px rgba(50, 143, 245, 0.8));
-}
+  }
 
 .quest-tracker-box {
   position: relative;
@@ -838,8 +894,7 @@ html, body {
   font-size: 0.62rem;
   color: #241509;
   overflow-wrap: break-word;
-  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.72));
-}
+  }
 
 .quest-tracker-title {
   font-family: 'CinzelBold', 'Georgia', serif;
@@ -869,8 +924,7 @@ html, body {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.4s;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.8));
-}
+  }
 
 .realm-banner-inner {
   position: absolute;
@@ -966,8 +1020,7 @@ html, body {
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.85));
-}
+  }
 
 .boss-name {
   border-style: solid;
@@ -1082,13 +1135,11 @@ html, body {
   justify-content: center;
   cursor: pointer;
   transition: transform 0.14s ease, filter 0.16s ease;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.8));
-}
+  }
 
 .weapon-slot.active {
   transform: translateY(-4px) scale(1.07);
-  filter: drop-shadow(0 0 10px rgba(189, 236, 247, 0.95)) drop-shadow(0 0 18px rgba(50, 143, 245, 0.75));
-}
+  }
 
 .weapon-slot.locked {
   opacity: 0.36;
@@ -1100,8 +1151,7 @@ html, body {
   width: 32px;
   height: 32px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.85));
-}
+  }
 
 .weapon-slot .slot-num {
   position: absolute;
@@ -1136,8 +1186,7 @@ html, body {
   display: none;
   pointer-events: auto;
   cursor: pointer;
-  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.8));
-}
+  }
 
 .toast-banner {
   position: absolute;
@@ -1160,8 +1209,7 @@ html, body {
   transition: opacity 0.25s;
   pointer-events: none;
   text-align: right;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.8));
-}
+  }
 
 .toast-banner.visible { opacity: 1; }
 
@@ -1175,9 +1223,9 @@ html, body {
   justify-content: center;
   pointer-events: none;
   opacity: 0;
-  z-index: 65;
-  background: radial-gradient(circle at 50% 50%, rgba(40, 4, 10, 0.25) 0%, rgba(0, 0, 0, 0.88) 78%);
-  transition: opacity 0.9s ease;
+  z-index: 140;
+  background: rgba(12, 2, 6, 0.88);
+  transition: none;
 }
 
 #death-overlay.visible {
@@ -1270,16 +1318,15 @@ html, body {
 .modal-card {
   width: min(780px, 95vw);
   max-height: 88vh;
-  background: rgba(14, 22, 42, 0.92);
-  border: 24px solid transparent;
-  border-image: url('assets/ui/ui_panel_dark.png') 86 92 86 92 fill / 24px 26px 24px 26px stretch;
+  background: transparent;
+  border: 14px solid transparent;
+  border-image: url('assets/ui/ui_panel_dark.png') 86 92 86 92 fill / 14px 16px 14px 16px stretch;
   padding: 6px 10px 10px 10px;
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  filter: drop-shadow(0 18px 42px rgba(0, 0, 0, 0.9));
-}
+  }
 
 .modal-header {
   position: relative;
@@ -1294,8 +1341,7 @@ html, body {
   padding: 2px 42px;
   margin: 0 auto 14px auto;
   text-align: center;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75));
-}
+  }
 
 .modal-header h2 {
   margin: 0;
@@ -1333,12 +1379,10 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
-}
+  }
 
 .card-item.owned {
-  filter: drop-shadow(0 0 8px rgba(50, 143, 245, 0.55)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.7));
-}
+  }
 
 .item-icon-slot {
   width: 46px;
@@ -1366,8 +1410,7 @@ html, body {
   font-weight: 600;
   line-height: 1.55;
   overflow-wrap: break-word;
-  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.75));
-}
+  }
 
 .settings-row {
   display: flex;
@@ -1418,8 +1461,7 @@ html, body {
 }
 
 .settings-row:focus-within {
-  filter: drop-shadow(0 0 10px rgba(189, 236, 247, 0.85));
-}
+  }
 
 .settings-row select:focus,
 .settings-row input:focus {
@@ -1447,8 +1489,7 @@ html, body {
               url('assets/ui/ui_ring_bronze.png') center / 100% 100% no-repeat;
   pointer-events: auto;
   touch-action: none;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75));
-}
+  }
 
 .joy-knob {
   position: absolute;
@@ -1459,8 +1500,7 @@ html, body {
   margin: -22px 0 0 -22px;
   border-radius: 50%;
   background: url('assets/ui/ui_orb_cyan.png') center / 100% 100% no-repeat;
-  filter: drop-shadow(0 0 10px rgba(50, 143, 245, 0.85));
-}
+  }
 
 .touch-actions {
   position: absolute;
@@ -1488,8 +1528,7 @@ html, body {
   align-items: center;
   justify-content: center;
   touch-action: none;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.75));
-}
+  }
 
 .touch-btn.atk {
   border-radius: 0;
@@ -1515,17 +1554,15 @@ html, body {
 #destiny-black-overlay {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100vh;
   background: #000000;
   z-index: 78;
   display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
   opacity: 0;
-  transition: opacity 0.85s ease;
+  transition: none;
   pointer-events: auto;
-  overflow-y: auto;
+  overflow: hidden;
 }
 
 #destiny-black-overlay.visible {
@@ -1533,22 +1570,32 @@ html, body {
 }
 
 .destiny-lines-wrap {
-  max-width: min(680px, 92vw);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(760px, 90vw);
   text-align: center;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  transition: top 0.65s ease;
+  pointer-events: none;
+}
+
+#destiny-black-overlay.choosing .destiny-lines-wrap {
+  top: 22%;
 }
 
 .destiny-line {
   font-family: 'CinzelBold', 'Georgia', serif;
-  font-size: clamp(0.88rem, 2.0vw, 1.18rem);
-  line-height: 1.45;
+  font-size: clamp(1.05rem, 2.5vw, 1.48rem);
+  line-height: 1.5;
   color: #f4e8d4;
-  text-shadow: 0 0 12px rgba(189, 236, 247, 0.35);
+  text-shadow: 0 0 14px rgba(189, 236, 247, 0.4);
   opacity: 0;
   transform: translateY(6px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
+  transition: none;
 }
 
 .destiny-line.shown {
@@ -1558,36 +1605,38 @@ html, body {
 
 .destiny-line.sep {
   color: #a577f2;
-  margin: 4px 0;
+  font-size: clamp(1.15rem, 2.7vw, 1.6rem);
 }
 
 .destiny-line.warm {
   color: #ffd170;
-  text-shadow: 0 0 14px rgba(255, 190, 90, 0.55);
+  text-shadow: 0 0 16px rgba(255, 190, 90, 0.58);
 }
 
 .destiny-line.final-prompt {
   color: #BDECF7;
-  font-size: clamp(1.0rem, 2.3vw, 1.32rem);
-  margin-top: 8px;
+  font-size: clamp(1.18rem, 2.8vw, 1.65rem);
 }
 
 .destiny-choices-row {
-  margin-top: 22px;
+  position: fixed;
+  top: 58%;
+  left: 50%;
+  transform: translate(-50%, -44%);
+  width: min(680px, 94vw);
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
   justify-content: center;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(10px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition: none;
 }
 
 .destiny-choices-row.ready {
   opacity: 1;
   pointer-events: auto;
-  transform: translateY(0);
+  transform: translate(-50%, -50%);
 }
 
 .destiny-choice-card {
@@ -1619,6 +1668,13 @@ html, body {
 <body>
   <canvas id="game-canvas"></canvas>
   <div id="ui-root"></div>
+  <div id="gr-arena-blackout" aria-hidden="true"></div>
+  <div id="gr-normal-cursor" aria-hidden="true">
+    <svg viewBox="0 0 32 32" width="100%" height="100%">
+      <path d="M4 3 L26 15 L15 18 L12 29 Z" fill="#D6AA62" stroke="#09152F" stroke-width="2" stroke-linejoin="round" />
+      <path d="M6.5 6 L21.5 14.3 L13.8 16.5 L11.8 24.2 Z" fill="#ffe3a8" opacity="0.85" />
+    </svg>
+  </div>
   <script>
 (function () {
   'use strict';
@@ -1799,8 +1855,140 @@ html, body {
   	}
   ];
 
+  var achievementsData = [
+  	{
+  		id: "ach_first_seal",
+  		title: "Keeper of the Briar Seal",
+  		titleAr: "حامل ختم الأشواك",
+  		desc: "Defeat The Feral Boar in Bramble Outskirts without cheats.",
+  		descAr: "اهزم الخنزير البري المتوحش في أطراف الأشواك دون غش.",
+  		icon: "ui_gem_green"
+  	},
+  	{
+  		id: "ach_second_seal",
+  		title: "Hexbreaker of the Mire",
+  		titleAr: "كاسر لعنات المستنقع",
+  		desc: "Defeat The Wicked Witch in Mire of Hexes without cheats.",
+  		descAr: "اهزم الساحرة الشريرة في مستنقع اللعنات دون غش.",
+  		icon: "ui_gem_blue"
+  	},
+  	{
+  		id: "ach_third_seal",
+  		title: "Silencer of the Crypts",
+  		titleAr: "مُسكت السراديب",
+  		desc: "Defeat The Hollow Warden in Sunken Crypts without cheats.",
+  		descAr: "اهزم الحارس الأجوف في السراديب الغارقة دون غش.",
+  		icon: "ui_gem_amber"
+  	},
+  	{
+  		id: "ach_eternal_guardian",
+  		title: "Eternal Guardian",
+  		titleAr: "الحارس الأبدي",
+  		desc: "Vanquish The Curse Vessel and seal Ghostreach forever (No Cheats).",
+  		descAr: "اهزم وعاء اللعنة واحرس البرج إلى الأبد دون غش.",
+  		icon: "ui_orb_cyan"
+  	},
+  	{
+  		id: "ach_humanity_restored",
+  		title: "Warmth of the Sun",
+  		titleAr: "دفء الشمس",
+  		desc: "Destroy ???? and reclaim your mortal body cleanly (No Cheats).",
+  		descAr: "اقضِ على الطفيلي واستعد جسدك البشري دون غش.",
+  		icon: "ui_heart_full"
+  	},
+  	{
+  		id: "ach_nightmare_victor",
+  		title: "Nightmare Conqueror",
+  		titleAr: "قاهر الكابوس",
+  		desc: "Complete a main ending on locked Nightmare difficulty without cheats.",
+  		descAr: "أكمل إحدى النهايات الرئيسية على صعوبة كابوس المقفلة دون غش.",
+  		icon: "ui_weapon_scythe"
+  	},
+  	{
+  		id: "ach_speedrunner",
+  		title: "Fleet Phantom",
+  		titleAr: "الطيف الخاطف",
+  		desc: "Reach any legitimate ending in under 45 minutes of play time.",
+  		descAr: "حقق أي نهاية شرعية في أقل من 45 دقيقة لعب.",
+  		icon: "env_pickup_feather"
+  	},
+  	{
+  		id: "ach_relic_hunter",
+  		title: "Curator of Ghostreach",
+  		titleAr: "حافظ آثار Ghostreach",
+  		desc: "Collect all 15 ancient Relics legitimately without cheats.",
+  		descAr: "اجمع الآثار القديمة الخمسة عشر كاملة دون غش.",
+  		icon: "env_pickup_heart_gold"
+  	},
+  	{
+  		id: "ach_memory_keeper",
+  		title: "Kaelen Remembered",
+  		titleAr: "استعادة الهوية",
+  		desc: "Uncover all 5 Memory Echoes without cheats.",
+  		descAr: "اكتشف أصداء الذكريات الخمسة كاملة دون غش.",
+  		icon: "fx_sparkles_blue"
+  	}
+  ];
+
+  var rolesData = [
+  	{
+  		id: "warrior",
+  		name: "Warrior",
+  		nameAr: "محارب",
+  		tagline: "Vanguard of Bramble & Ash",
+  		taglineAr: "طليعة الأشواك والرماد",
+  		desc: "Heavy-hitting frontline stance echoing the shattered vanguard and forge-breakers. Boosts close melee damage and stagger/guard break.",
+  		descAr: "أسلوب قتالي أمامي مستوحى من الطليعة المحطمة وكاسري الدروع، يزيد ضرر القتال القريب وكسر الدروع.",
+  		perkText: "+20% Melee & Guard-Break DMG",
+  		perkTextAr: "+20% ضرر قريب وكسر دروع",
+  		stats: { meleeMult: 0.2, guardBreakMult: 0.2, moveSpeedMult: 0.05 },
+  		color: "#D6AA62"
+  	},
+  	{
+  		id: "magician",
+  		name: "Magician",
+  		nameAr: "ساحر",
+  		tagline: "Warden of Hex & Starlight",
+  		taglineAr: "حارس اللعنات وضوء النجوم",
+  		desc: "Arcane spirit-channeling stance tied to the Mire rituals and Astral Observatory. Boosts ranged/special power and Curse Energy charge.",
+  		descAr: "أسلوب سحري مرتبط بطقوس المستنقع والمرصد النجمي، يقوّي الهجمات البعيدة والخاصة وشحن الطاقة.",
+  		perkText: "+25% Ranged & Special Charge",
+  		perkTextAr: "+25% ضرر بعيد وشحن خاص",
+  		stats: { rangedMult: 0.25, specialChargeMult: 0.25 },
+  		color: "#8155C9"
+  	},
+  	{
+  		id: "knight",
+  		name: "Knight",
+  		nameAr: "فارس",
+  		tagline: "Sworn Shield of the Keep",
+  		taglineAr: "درع القلعة المخلص",
+  		desc: "Disciplined bastion stance honoring the Keep's sworn guardians. Grants +1 Max Heart and stronger parry/defensive poise.",
+  		descAr: "أسلوب دفاعي منضبط يستحضر حراس القلعة، يمنح +1 قلب أقصى وثباتًا أعلى عند الصد.",
+  		perkText: "+1 Max Heart & Steadfast Ward",
+  		perkTextAr: "+1 قلب أقصى وثبات دفاعي",
+  		stats: { bonusMaxHearts: 1, guardBreakMult: 0.1 },
+  		color: "#BDECF7"
+  	},
+  	{
+  		id: "swordsman",
+  		name: "Swordsman",
+  		nameAr: "مبارز",
+  		tagline: "Swift Blade of Kaelen",
+  		taglineAr: "نصل كايلن السريع",
+  		desc: "Agile bladework recalling Kaelen's stand at the Outer Gate. Boosts movement speed, Ghost Dash regeneration, and blade strikes.",
+  		descAr: "مبارزة رشيقة تستحضر صمود كايلن عند البوابة، تزيد سرعة الحركة وشحن الاندفاع وضربات النصل.",
+  		perkText: "+15% Speed & +25% Dash Regen",
+  		perkTextAr: "+15% سرعة و+25% شحن اندفاع",
+  		stats: { moveSpeedMult: 0.15, dashRegenMult: 0.25, meleeMult: 0.1 },
+  		color: "#61E8F2"
+  	}
+  ];
+
   const ASSET_PATHS = {
     ghostreach_keyart: 'assets/brand/ghostreach_keyart.jpg',
+    cursor_azure_gold: 'assets/ui/cursor_azure_gold.png',
+    main_menu_bg: 'assets/brand/main_menu_bg.png',
     splash_1: 'assets/brand/splash_1.png',
     splash_2: 'assets/brand/splash_2.png',
     loading_gif: 'assets/brand/loading.gif',
@@ -2024,7 +2212,7 @@ html, body {
 
     preloadCore(onProgress) {
       const keys = [
-        'ghost_2d_atlas', 'ghostreach_keyart',
+        'ghost_2d_atlas', 'ghostreach_keyart', 'main_menu_bg',
         'chars_ghost_idle', 'chars_boar_idle', 'chars_boar_run', 'chars_boar_charge', 'chars_boar_stunned',
         'chars_witch_idle', 'chars_witch_cast', 'chars_witch_hurt', 'chars_witch_vanish',
         'env_tile_stone_wall', 'env_tile_dirt_grass', 'env_tile_mossy_roots', 'env_tile_lava_grate',
@@ -2068,6 +2256,36 @@ html, body {
       } catch { /* ignore */ }
     }
 
+    applyResolutionAndFullscreen() {
+      const s = this.save?.settings || {};
+      const resStr = s.resolution || '1280x720';
+      const parts = resStr.split('x').map((n) => parseInt(n, 10));
+      const rw = parts[0] || 1280;
+      const rh = parts[1] || 720;
+
+      if (s.fullscreen) {
+        const docEl = document.documentElement;
+        if (docEl.requestFullscreen && !document.fullscreenElement) {
+          docEl.requestFullscreen().catch(() => {});
+        }
+        // In fullscreen, scale the logical/canvas render resolution cleanly while filling 100vw x 100vh
+        this.canvas.width = rw;
+        this.canvas.height = rh;
+        this.canvas.style.width = '100vw';
+        this.canvas.style.height = '100vh';
+        this.cam.resize(rw, rh);
+      } else {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+        this.canvas.width = rw;
+        this.canvas.height = rh;
+        this.canvas.style.width = '100vw';
+        this.canvas.style.height = '100vh';
+        this.cam.resize(rw, rh);
+      }
+    }
+
     async init() {
       if (typeof indexedDB === 'undefined') return;
       try {
@@ -2099,11 +2317,17 @@ html, body {
       return STORAGE_PREFIX + slotNum;
     }
 
-    createDefaultState() {
+    createDefaultState(lockedDifficulty = 'normal') {
+      const validDiff = ['story', 'normal', 'nightmare'].includes(lockedDifficulty) ? lockedDifficulty : 'normal';
       return {
         version: 2,
         slot: this.activeSlot,
         timestamp: Date.now(),
+        lockedDifficulty: validDiff,
+        role: 'swordsman',
+        playTimeSec: 0,
+        cheatsUsed: false,
+        achievements: [],
         realm: 'sanctuary',
         lastShrineRealm: 'sanctuary',
         lastShrinePos: { x: 0, z: 6 },
@@ -2114,9 +2338,13 @@ html, body {
         forgeCores: 0,
         dashTier: 1,
         activeWeapon: 'spirit_sword',
-        unlockedWeapons: ['spirit_sword'],
+        unlockedWeapons: ['spirit_sword', 'regular_falchion', 'regular_staff'],
         weaponLevels: {
           spirit_sword: 1,
+          regular_falchion: 1,
+          regular_staff: 1,
+          breaching_maul: 1,
+          wisp_ward_rod: 1,
           iron_halberd: 1,
           curse_lantern: 1,
           warden_hammer: 1,
@@ -2153,7 +2381,7 @@ html, body {
         discoveredSecrets: [],
         settings: {
           lang: 'en',
-          difficulty: 'normal',
+          difficulty: validDiff,
           quality: 'medium',
           fullscreen: false,
           resolution: '1280x720',
@@ -2171,6 +2399,7 @@ html, body {
           mobileScale: 1.0,
           mobileOpacity: 0.78,
           autoAimMobile: true,
+          playtestGodMode: false,
           keybinds: null
         }
       };
@@ -2211,6 +2440,12 @@ html, body {
             seals: (d.seals || []).length,
             hearts: d.hearts ?? 5,
             shards: d.shards ?? 0,
+            difficulty: d.lockedDifficulty || d.settings?.difficulty || 'normal',
+            role: d.role || 'swordsman',
+            playTimeSec: d.playTimeSec || 0,
+            cheatsUsed: Boolean(d.cheatsUsed || d.settings?.playtestGodMode),
+            endings: (d.endingsUnlocked || []).length,
+            achievements: (d.achievements || []).length,
             timestamp: d.timestamp || 0
           };
         } catch {
@@ -2263,7 +2498,12 @@ html, body {
       if (!raw) return null;
       try {
         const parsed = JSON.parse(raw);
-        return { ...this.createDefaultState(), ...parsed, slot: slotNum };
+        const lockedDiff = parsed.lockedDifficulty || parsed.settings?.difficulty || 'normal';
+        const merged = { ...this.createDefaultState(lockedDiff), ...parsed, slot: slotNum };
+        merged.lockedDifficulty = lockedDiff;
+        merged.settings = { ...this.createDefaultState(lockedDiff).settings, ...(parsed.settings || {}), difficulty: lockedDiff };
+        if (merged.settings.playtestGodMode) merged.cheatsUsed = true;
+        return merged;
       } catch {
         return null;
       }
@@ -2442,7 +2682,10 @@ html, body {
   	creditsEn1: "Developed, Designed & Programmed by: Muzammil Salah Dagosh",
   	creditsEn2: "Supervision & Follow-up: Salah Dagosh",
   	appGenre: "Indie Dark Fantasy Action-Adventure",
-  	appVersion: "Version 1.0.0"
+  	appVersion: "Version 1.0.0",
+  	achievements: "Achievements",
+  	timeSpent: "Time Spent",
+  	roles: "Combat Roles"
   };
   var ar = {
   	title: "GHOSTREACH",
@@ -2488,7 +2731,10 @@ html, body {
   	creditsEn1: "Developed, Designed & Programmed by: Muzammil Salah Dagosh",
   	creditsEn2: "Supervision & Follow-up: Salah Dagosh",
   	appGenre: "مغامرة وأكشن فانتازيا مظلمة مستقلة",
-  	appVersion: "الإصدار 1.0.0"
+  	appVersion: "الإصدار 1.0.0",
+  	achievements: "الإنجازات",
+  	timeSpent: "مدة اللعب",
+  	roles: "الأدوار القتالية"
   };
   var i18nData = {
   	en: en,
@@ -2579,8 +2825,30 @@ html, body {
         this.joystickVec.y = 0;
       });
 
+      const blockMiddleClick = (e) => {
+        if (e.button === 1 || e.which === 2) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      };
+      const blockAux = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      };
+      window.addEventListener('mousedown', blockMiddleClick, { capture: true });
+      document.addEventListener('mousedown', blockMiddleClick, { capture: true });
+      window.addEventListener('pointerdown', blockMiddleClick, { capture: true });
+      document.addEventListener('pointerdown', blockMiddleClick, { capture: true });
+      window.addEventListener('auxclick', blockAux, { capture: true });
+      document.addEventListener('auxclick', blockAux, { capture: true });
+      document.addEventListener('contextmenu', (e) => e.preventDefault(), { capture: true });
+
       if (canvas) {
         canvas.addEventListener('mousedown', (e) => {
+          if (e.button === 1) {
+            e.preventDefault();
+            return;
+          }
           if (e.button === 0) {
             this.virtualJust.add('lightAttack');
             this.virtualHeld.add('lightAttack');
@@ -2589,18 +2857,27 @@ html, body {
             this.virtualHeld.add('heavyAttack');
           }
         });
+        canvas.addEventListener('auxclick', (e) => e.preventDefault());
         window.addEventListener('mouseup', (e) => {
           if (e.button === 0) this.virtualHeld.delete('lightAttack');
           if (e.button === 2) this.virtualHeld.delete('heavyAttack');
         });
         canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-        canvas.addEventListener('mousemove', (e) => {
+        this.pointerClient = null;
+        const updatePointer = (e) => {
           const rect = canvas.getBoundingClientRect();
+          this.pointerClient = { x: e.clientX, y: e.clientY };
           this.mouseAim = {
             ndcX: ((e.clientX - rect.left) / rect.width) * 2 - 1,
             ndcY: -((e.clientY - rect.top) / rect.height) * 2 + 1
           };
           this.mouseActive = true;
+        };
+        canvas.addEventListener('mousemove', updatePointer);
+        canvas.addEventListener('pointermove', updatePointer);
+        canvas.addEventListener('mouseleave', () => {
+          this.pointerClient = null;
+          this.mouseActive = false;
         });
         canvas.addEventListener('wheel', (e) => {
           this.wheelDelta += Math.sign(e.deltaY);
@@ -2640,7 +2917,7 @@ html, body {
     }
 
     wasDigitPressed() {
-      for (let i = 1; i <= 7; i++) {
+      for (let i = 1; i <= 9; i++) {
         if (this.justPressed.has('Digit' + i)) return i;
       }
       return 0;
@@ -2955,6 +3232,168 @@ html, body {
   		upgradeCosts: [0, 130, 280],
   		pros: "Fastest ranged weapon & high Dash refund",
   		cons: "Requires defeating Wing 4 to reach Wing 5"
+  	},
+  	{
+  		id: "regular_falchion",
+  		slot: 8,
+  		name: "Regular Falchion",
+  		nameAr: "فالتشيون عادي",
+  		rarity: "Common",
+  		rarityAr: "عادي",
+  		category: "weapon",
+  		type: "melee_curved",
+  		unlockedByDefault: true,
+  		unlockSource: "Starter Gear",
+  		description: "Curved single-edged blade issued to trainees. Stronger cleave and knockback than a standard sword.",
+  		descriptionAr: "نصل منحني متوازن يمنح ضربة قاطعة ودفعًا أقوى من السيف العادي.",
+  		specialName: "Crescent Cleave",
+  		specialNameAr: "ضربة الهلال",
+  		specialDesc: "Sweeps a wide arc that pushes nearby foes back.",
+  		specialDescAr: "يمسح قوسًا واسعًا يدفع الأعداء للخلف.",
+  		damage: 21,
+  		heavyMultiplier: 1.9,
+  		range: 2.9,
+  		arcDeg: 140,
+  		cooldown: 0.34,
+  		heavyCooldown: 0.72,
+  		comboMax: 2,
+  		knockback: 5.4,
+  		stagger: 22,
+  		guardBreak: 18,
+  		dashRefundOnHit: 5,
+  		lifesteal: 0,
+  		breaksWalls: false,
+  		isRanged: false,
+  		vfx: "fx_slash_cyan_large",
+  		heavyVfx: "fx_slash_gold",
+  		sfx: "sfx_sword_swing",
+  		icon: "ui_weapon_sword",
+  		color: "#D6AA62",
+  		upgradeCosts: [0, 70, 155],
+  		pros: "Stronger cleave & knockback than Spirit Sword",
+  		cons: "Slightly slower cadence than Spirit Sword"
+  	},
+  	{
+  		id: "regular_staff",
+  		slot: 9,
+  		name: "Regular Staff",
+  		nameAr: "عصا عادية",
+  		rarity: "Common",
+  		rarityAr: "weapon",
+  		category: "weapon",
+  		type: "ranged",
+  		unlockedByDefault: true,
+  		unlockSource: "Starter Gear",
+  		description: "Apprentice spirit staff firing steady ranged bolts to pick off foes from a distance.",
+  		descriptionAr: "عصا طيفية أساسية تطلق مقذوفات بعيدة المدى لإصابة الأعداء عن بُعد.",
+  		specialName: "Arcane Bolt",
+  		specialNameAr: "قذيفة سحرية",
+  		specialDesc: "Fires a stronger spirit bolt with higher stagger.",
+  		specialDescAr: "يطلق قذيفة طيفية أقوى مع ترنح أعلى للهدف.",
+  		damage: 15,
+  		heavyMultiplier: 1.95,
+  		range: 13.5,
+  		arcDeg: 35,
+  		cooldown: 0.4,
+  		heavyCooldown: 0.82,
+  		comboMax: 2,
+  		knockback: 2.4,
+  		stagger: 12,
+  		guardBreak: 12,
+  		dashRefundOnHit: 4,
+  		lifesteal: 0,
+  		breaksWalls: false,
+  		isRanged: true,
+  		projectileSpeed: 17,
+  		vfx: "fx_orb_cyan",
+  		heavyVfx: "fx_orb_gold",
+  		sfx: "sfx_staff_cast",
+  		icon: "ui_weapon_staff",
+  		color: "#BDECF7",
+  		upgradeCosts: [0, 70, 155],
+  		pros: "Safe ranged attacks from the start",
+  		cons: "Lower burst than rare staffs/lanterns"
+  	},
+  	{
+  		id: "breaching_maul",
+  		slot: 10,
+  		name: "Breaching Maul (Tool)",
+  		nameAr: "مطرقة الاختراق (أداة)",
+  		rarity: "Rare",
+  		rarityAr: "نادر",
+  		category: "tool",
+  		type: "melee_heavy",
+  		unlockedByDefault: false,
+  		unlockSource: "Found in Sanctuary East Grounds",
+  		description: "Field tool built to crack brittle walls, shatter enemy guards, and slam nearby foes.",
+  		descriptionAr: "أداة ميدانية مصممة لتحطيم الجدران المتشققة وكسر دروع الأعداء.",
+  		specialName: "Fracture Slam",
+  		specialNameAr: "تحطيم الصدع",
+  		specialDesc: "Slams the ground to break guards and crack nearby stone.",
+  		specialDescAr: "يضرب الأرض لكسر الدروع وتصديع الحجارة القريبة.",
+  		damage: 32,
+  		heavyMultiplier: 2.1,
+  		range: 3.0,
+  		arcDeg: 145,
+  		cooldown: 0.65,
+  		heavyCooldown: 1.05,
+  		comboMax: 2,
+  		knockback: 8.5,
+  		stagger: 45,
+  		guardBreak: 65,
+  		dashRefundOnHit: 2,
+  		lifesteal: 0,
+  		breaksWalls: true,
+  		isRanged: false,
+  		vfx: "fx_slash_gold",
+  		heavyVfx: "fx_burst_gold",
+  		sfx: "sfx_forge_hammer",
+  		icon: "custom_hammer",
+  		color: "#D9AD63",
+  		upgradeCosts: [0, 85, 185],
+  		pros: "Breaks cracked walls & high guard break",
+  		cons: "Heavy swing speed"
+  	},
+  	{
+  		id: "wisp_ward_rod",
+  		slot: 11,
+  		name: "Wisp Lantern Rod (Tool)",
+  		nameAr: "عصا الفانوس الطيفي (أداة)",
+  		rarity: "Epic",
+  		rarityAr: "ملحمي",
+  		category: "tool",
+  		type: "ranged",
+  		unlockedByDefault: false,
+  		unlockSource: "Found in Mire of Hexes",
+  		description: "Spirit-guiding tool that launches piercing wisp bolts and recharges Dash on hits.",
+  		descriptionAr: "أداة إرشاد تطلق ومضات طيفية خارقة وتعيد شحن الاندفاع عند الإصابة.",
+  		specialName: "Wisp Burst",
+  		specialNameAr: "اندفاع الومضة",
+  		specialDesc: "Fires a piercing wisp beam through targets.",
+  		specialDescAr: "يطلق شعاعًا طيفيًا يخترق الأهداف.",
+  		damage: 22,
+  		heavyMultiplier: 2.05,
+  		range: 15.0,
+  		arcDeg: 38,
+  		cooldown: 0.34,
+  		heavyCooldown: 0.74,
+  		comboMax: 2,
+  		knockback: 3.2,
+  		stagger: 16,
+  		guardBreak: 20,
+  		dashRefundOnHit: 6,
+  		lifesteal: 0,
+  		breaksWalls: false,
+  		isRanged: true,
+  		projectileSpeed: 20,
+  		vfx: "fx_orb_cyan",
+  		heavyVfx: "fx_orb_gold",
+  		sfx: "sfx_staff_cast",
+  		icon: "ui_weapon_staff",
+  		color: "#61E8F2",
+  		upgradeCosts: [0, 95, 205],
+  		pros: "Fast ranged tool & strong Dash refund",
+  		cons: "Light close-quarters knockback"
   	}
   ];
 
@@ -3667,6 +4106,15 @@ html, body {
   			z: -2,
   			label: "Hidden Shadow Cache (+35 Shards)",
   			labelAr: "كنز الظلال المخفي (+35 شظية)"
+  		},
+  		{
+  			id: "hub_maul_pickup",
+  			type: "weapon_pickup",
+  			weaponId: "breaching_maul",
+  			x: 20,
+  			z: 5,
+  			label: "Breaching Maul (Tool)",
+  			labelAr: "مطرقة الاختراق (أداة)"
   		}
   	],
   	relics: [
@@ -4376,6 +4824,15 @@ html, body {
   			z: -2,
   			label: "Hidden Hexed Cache (+55 Shards)",
   			labelAr: "كنز المستنقع المخفي (+55 شظية)"
+  		},
+  		{
+  			id: "w2_rod_pickup",
+  			type: "weapon_pickup",
+  			weaponId: "wisp_ward_rod",
+  			x: 18,
+  			z: -5,
+  			label: "Wisp Lantern Rod (Tool)",
+  			labelAr: "عصا الفانوس الطيفي (أداة)"
   		}
   	],
   	relics: [
@@ -5306,8 +5763,10 @@ html, body {
 
   const CREDITS_AR_1 = 'إعداد وتصميم وبرمجة / مزمل صلاح دقوش';
   const CREDITS_AR_2 = 'إشراف ومتابعة / صلاح دقوش';
+  const CREDITS_AR_3 = 'القصة / مهند الصادق';
   const CREDITS_EN_1 = 'Developed, Designed & Programmed by: Muzammil Salah Dagosh';
   const CREDITS_EN_2 = 'Supervision & Follow-up: Salah Dagosh';
+  const CREDITS_EN_3 = 'Story by: Muhannad Alsadig';
 
   class UIManager {
     constructor(assets, i18n, weaponMgr, relicMgr, questMgr, audio, input, saveMgr) {
@@ -5449,8 +5908,10 @@ html, body {
       <div class="credits-block">
         <div class="credits-ar">${CREDITS_AR_1}</div>
         <div class="credits-ar">${CREDITS_AR_2}</div>
+        <div class="credits-ar">${CREDITS_AR_3}</div>
         <div class="credits-en">${CREDITS_EN_1}</div>
         <div class="credits-en">${CREDITS_EN_2}</div>
+        <div class="credits-en">${CREDITS_EN_3}</div>
       </div>
     `;
     }
@@ -5470,25 +5931,16 @@ html, body {
       <!-- Loading Screen (Reversed-Loop GIF) -->
       <div id="splash-screen">
         <img id="loading-gif-img" class="loading-gif-img" alt="Loading..." />
-        <div class="splash-progress-track" style="margin-top:6px"><div class="splash-progress-inner"><div class="splash-progress-fill" id="splash-progress-fill"></div></div></div>
+        
       </div>
 
       <!-- Title Screen (Auto-scaled to viewport, no scrolling) -->
-      <div id="title-screen" class="overlay-screen" style="display:none">
+      <div id="title-screen" class="overlay-screen title-bg-active" style="display:none">
+        <canvas id="menu-fx-canvas"></canvas>
         <div id="title-fit-box" class="title-fit-box">
           <div class="title-center-wrap">
-            <div class="title-brand-row">
-              <div class="portrait-ring-wrap">
-                <img id="title-keyart-img" class="title-keyart-badge" alt="Ghostreach Key Art" />
-              </div>
-              <img id="title-ghost-img" class="title-hero-art" alt="Little Ghostreach" />
-            </div>
-            <div class="title-crest-box">
-              <div class="title-crest-inner">
-                <h1 class="title-logo font-display" id="ui-title-logo">GHOSTREACH</h1>
-                <div class="title-sub" id="ui-title-sub">Little Ghostreach: The Three Crystal Seals</div>
-              </div>
-            </div>
+
+
             <div class="menu-btn-grid">
               <button class="gr-btn primary" id="btn-new-game">New Game</button>
               <button class="gr-btn" id="btn-continue">Continue</button>
@@ -5496,12 +5948,13 @@ html, body {
               <button class="gr-btn" id="btn-title-settings">Settings</button>
               <button class="gr-btn" id="btn-title-controls">Controls</button>
 
+              <button class="gr-btn" id="btn-title-achievements">Achievements</button>
               <button class="gr-btn" id="btn-title-about">About Game</button>
               <button class="gr-btn" id="btn-title-credits">Credits</button>
-              <button class="gr-btn danger" id="btn-title-exit" style="grid-column:span 2">Exit</button>
+              <button class="gr-btn danger" id="btn-title-exit">Exit</button>
             </div>
           </div>
-          <div class="title-credits-footer">${this.creditsHtmlBlock()}</div>
+          
         </div>
       </div>
 
@@ -5562,6 +6015,8 @@ html, body {
             <button class="mini-pill" id="btn-hud-map">${this.input.isTouchDevice ? 'Map' : 'Map [M]'}</button>
             <button class="mini-pill" id="btn-hud-elixir" style="color:#ff94a2">🧪 1 [H]</button>
             <button class="mini-pill" id="btn-hud-mem">Echoes</button>
+            <button class="mini-pill" id="btn-hud-roles">Roles</button>
+            <button class="mini-pill" id="btn-hud-ach">Trophies</button>
             <button class="mini-pill" id="btn-hud-touch">Pad</button>
             <button class="mini-pill" id="btn-hud-pause">Pause</button>
           </div>
@@ -5578,6 +6033,17 @@ html, body {
         <div class="toast-banner" id="toast-banner"></div>
         <button class="interact-prompt" id="interact-prompt">[E] Interact</button>
 
+        <div id="gr-aim-reticle" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="100%" height="100%">
+            <circle cx="32" cy="32" r="18" fill="none" stroke="#BDECF7" stroke-width="2" stroke-dasharray="10 6" opacity="0.92" />
+            <circle cx="32" cy="32" r="24" fill="none" stroke="#D6AA62" stroke-width="1.35" opacity="0.62" />
+            <line x1="32" y1="6" x2="32" y2="16" stroke="#BDECF7" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="32" y1="48" x2="32" y2="58" stroke="#BDECF7" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="6" y1="32" x2="16" y2="32" stroke="#BDECF7" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="48" y1="32" x2="58" y2="32" stroke="#BDECF7" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="32" cy="32" r="3.4" fill="#F4E8D4" />
+          </svg>
+        </div>
         <div class="weapon-bar" id="hud-weapons"></div>
       </div>
 
@@ -5612,7 +6078,6 @@ html, body {
             <button class="gr-btn primary" id="btn-destiny-reclaim">Take Your Body & Restore Humanity</button>
           </div>
         </div>
-        <div class="destiny-skip-hint" id="destiny-skip-hint">Click or press Space to continue</div>
       </div>
 
       <!-- Souls-like Death Overlay -->
@@ -5636,8 +6101,10 @@ html, body {
       document.getElementById('intro-splash-1-img').src = this.assets.getUrl('splash_1');
       document.getElementById('intro-splash-2-img').src = this.assets.getUrl('splash_2');
       document.getElementById('loading-gif-img').src = this.assets.getUrl('loading_gif');
-      document.getElementById('title-keyart-img').src = keyartUrl;
-      document.getElementById('title-ghost-img').src = this.assets.getUrl('chars_ghost_idle');
+      const tKeyart = document.getElementById('title-keyart-img');
+      if (tKeyart) tKeyart.src = keyartUrl;
+      const tGhost = document.getElementById('title-ghost-img');
+      if (tGhost) tGhost.src = this.assets.getUrl('chars_ghost_idle');
       document.getElementById('hud-hp-icon').src = this.assets.getUrl('ui_heart_full');
       document.getElementById('hud-dash-orb').src = this.assets.getUrl('ui_orb_cyan');
 
@@ -5652,6 +6119,7 @@ html, body {
       click('btn-select-save', () => this.openSaveSlotsModal());
       click('btn-title-settings', () => this.openSettingsModal());
       click('btn-title-controls', () => this.openControlsModal());
+      click('btn-title-achievements', () => this.openAchievementsModal());
       click('btn-title-about', () => this.openAboutModal());
       click('btn-title-credits', () => this.openCreditsModal());
       click('btn-title-exit', () => this.handlers.onExitApp?.());
@@ -5661,6 +6129,8 @@ html, body {
       click('btn-hud-map', () => this.openMapModal(false));
       click('btn-hud-elixir', () => this.handlers.onUseElixir?.());
       click('btn-hud-mem', () => this.openMemoriesModal());
+      click('btn-hud-roles', () => this.openRolesModal());
+      click('btn-hud-ach', () => this.openAchievementsModal());
       click('btn-hud-touch', () => {
         this.showMobilePad = !this.showMobilePad;
         this.syncMobilePadVisibility();
@@ -5682,9 +6152,8 @@ html, body {
       });
     }
 
-    setSplashProgress(pct) {
-      const el = document.getElementById('splash-progress-fill');
-      if (el) el.style.width = `${Math.min(100, Math.max(10, pct))}%`;
+    setSplashProgress(_pct) {
+      // Loading progress bar intentionally removed
     }
 
     playIntroSplashes() {
@@ -5718,6 +6187,7 @@ html, body {
       const screen = document.getElementById('title-screen');
       const box = document.getElementById('title-fit-box');
       if (!screen || !box || screen.style.display === 'none') return;
+      this.resizeMenuFxCanvas();
       box.style.transform = 'none';
       const padX = 24;
       const padY = 16;
@@ -5727,6 +6197,133 @@ html, body {
       const bh = box.scrollHeight || box.offsetHeight || 1;
       const scale = Math.min(1, availW / bw, availH / bh);
       box.style.transform = `scale(${scale.toFixed(4)})`;
+    }
+
+    resizeMenuFxCanvas() {
+      const fxCanvas = document.getElementById('menu-fx-canvas');
+      if (!fxCanvas) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (fxCanvas.width !== w || fxCanvas.height !== h) {
+        fxCanvas.width = w;
+        fxCanvas.height = h;
+      }
+    }
+
+    initMenuAmbientFx(reducedVfx = false) {
+      this.resizeMenuFxCanvas();
+      const w = window.innerWidth || 1280;
+      const h = window.innerHeight || 720;
+      const bugCount = reducedVfx ? 3 : 6;
+      const moteCount = reducedVfx ? 4 : 10;
+      const bugs = [];
+      for (let i = 0; i < bugCount; i++) {
+        const isLantern = i % 3 === 0;
+        bugs.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 26,
+          vy: -6 - Math.random() * 14,
+          phase: Math.random() * Math.PI * 2,
+          turnTimer: 0.8 + Math.random() * 2.2,
+          radius: isLantern ? (3.2 + Math.random() * 1.8) : (2.2 + Math.random() * 1.6),
+          glowRadius: isLantern ? (22 + Math.random() * 12) : (14 + Math.random() * 9),
+          color: isLantern ? '255, 198, 92' : (i % 2 === 0 ? '146, 238, 255' : '188, 148, 255')
+        });
+      }
+      const motes = [];
+      for (let i = 0; i < moteCount; i++) {
+        motes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 16,
+          vy: -10 - Math.random() * 18,
+          phase: Math.random() * Math.PI * 2,
+          size: 1.0 + Math.random() * 2.0,
+          alpha: 0.25 + Math.random() * 0.45
+        });
+      }
+      this._menuFxState = { bugs, motes, time: 0, reducedVfx };
+    }
+
+    updateAndRenderMenuFx(dt, reducedVfx = false) {
+      const fxCanvas = document.getElementById('menu-fx-canvas');
+      const screen = document.getElementById('title-screen');
+      if (!fxCanvas || !screen || screen.style.display === 'none') return;
+      this.resizeMenuFxCanvas();
+      if (!this._menuFxState || this._menuFxState.reducedVfx !== Boolean(reducedVfx)) {
+        this.initMenuAmbientFx(reducedVfx);
+      }
+      const st = this._menuFxState;
+      st.time += dt;
+      const w = fxCanvas.width;
+      const h = fxCanvas.height;
+      const ctx = fxCanvas.getContext('2d');
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
+      // Soft floating forest dust / spirit particles
+      for (const m of st.motes) {
+        m.x += (m.vx + Math.sin(st.time * 1.4 + m.phase) * 9) * dt;
+        m.y += m.vy * dt;
+        if (m.x < -12) m.x = w + 12;
+        else if (m.x > w + 12) m.x = -12;
+        if (m.y < -12) {
+          m.y = h + 12;
+          m.x = Math.random() * w;
+        }
+        const twinkle = 0.45 + 0.55 * Math.sin(st.time * 3.1 + m.phase);
+        ctx.globalAlpha = Math.max(0, Math.min(0.85, m.alpha * twinkle));
+        ctx.fillStyle = '#BDECF7';
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Animated glowing bugs / fireflies drifting in organic curves
+      for (const b of st.bugs) {
+        b.turnTimer -= dt;
+        if (b.turnTimer <= 0) {
+          b.turnTimer = 0.7 + Math.random() * 2.1;
+          b.vx += (Math.random() - 0.5) * 28;
+          b.vy += (Math.random() - 0.5) * 20 - 4;
+          const spd = Math.hypot(b.vx, b.vy) || 1;
+          const maxSpd = 34;
+          if (spd > maxSpd) {
+            b.vx = (b.vx / spd) * maxSpd;
+            b.vy = (b.vy / spd) * maxSpd;
+          }
+        }
+        const swayX = Math.sin(st.time * 2.3 + b.phase) * 14;
+        const swayY = Math.cos(st.time * 1.8 + b.phase * 1.3) * 10;
+        b.x += (b.vx + swayX) * dt;
+        b.y += (b.vy + swayY) * dt;
+
+        if (b.x < -30) b.x = w + 30;
+        else if (b.x > w + 30) b.x = -30;
+        if (b.y < -30) {
+          b.y = h + 30;
+          b.x = Math.random() * w;
+        } else if (b.y > h + 30) {
+          b.y = -30;
+        }
+
+        const pulse = 0.42 + 0.58 * (0.5 + 0.5 * Math.sin(st.time * 4.4 + b.phase));
+        ctx.globalAlpha = (0.28 * pulse);
+        ctx.fillStyle = `rgb(${b.color})`;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.glowRadius * 0.65, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(255, 252, 232, ${(0.82 * pulse).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.radius * (0.85 + 0.2 * pulse), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
     }
 
     hideSplash() {
@@ -5826,11 +6423,20 @@ html, body {
 
     showTitleScreen(hasSave, save) {
       this.save = save;
-      document.getElementById('title-screen').style.display = 'flex';
+      const titleEl = document.getElementById('title-screen');
+      const bgImg = this.assets?.getImage?.('main_menu_bg');
+      if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
+        titleEl.style.backgroundImage = `url('${this.assets.getUrl('main_menu_bg')}')`;
+        titleEl.style.backgroundPosition = 'center';
+        titleEl.style.backgroundSize = 'cover';
+        titleEl.style.backgroundRepeat = 'no-repeat';
+      }
+      titleEl.style.display = 'flex';
       document.getElementById('hud').style.display = 'none';
       document.getElementById('mobile-controls').style.display = 'none';
       document.getElementById('btn-continue').disabled = !hasSave;
       this.refreshTexts();
+      this.initMenuAmbientFx(Boolean(this.save?.settings?.reducedVfx));
       requestAnimationFrame(() => this.fitTitleMenu());
       setTimeout(() => {
         this.fitTitleMenu();
@@ -5848,13 +6454,17 @@ html, body {
 
     refreshTexts() {
       const t = (k) => this.i18n.t(k);
-      document.getElementById('ui-title-logo').textContent = t('title');
-      document.getElementById('ui-title-sub').textContent = t('subtitle');
+      const logoEl = document.getElementById('ui-title-logo');
+      if (logoEl) logoEl.textContent = t('title');
+      const subEl = document.getElementById('ui-title-sub');
+      if (subEl) subEl.textContent = t('subtitle');
       document.getElementById('btn-new-game').textContent = t('newGame');
       document.getElementById('btn-continue').textContent = `${t('continue')} (Slot ${this.saveMgr?.activeSlot || 1})`;
       document.getElementById('btn-select-save').textContent = t('selectSave');
       document.getElementById('btn-title-settings').textContent = t('settings');
       document.getElementById('btn-title-controls').textContent = t('controls');
+      const achBtn = document.getElementById('btn-title-achievements');
+      if (achBtn) achBtn.textContent = t('achievements');
       document.getElementById('btn-title-about').textContent = t('aboutGame');
       document.getElementById('btn-title-credits').textContent = t('credits');
       document.getElementById('btn-title-exit').textContent = t('exit');
@@ -5930,20 +6540,25 @@ html, body {
         ).join('');
       }
 
+      const unlockedIds = save.unlockedWeapons || ['spirit_sword'];
       const wBar = document.getElementById('hud-weapons');
-      const wSig = `${save.activeWeapon}`;
+      const wSig = `${save.activeWeapon}|${unlockedIds.join(',')}|${this.i18n.lang}`;
       if (wBar.dataset.sig !== wSig) {
         wBar.dataset.sig = wSig;
         wBar.innerHTML = '';
-        const activeW = this.weaponMgr.get(save.activeWeapon);
-        if (activeW) {
+        const unlockedList = this.weaponMgr.getAll().filter((w) => unlockedIds.includes(w.id));
+        unlockedList.forEach((w, idx) => {
+          const isAct = w.id === save.activeWeapon;
           const slot = document.createElement('div');
-          slot.className = 'weapon-slot active';
-          slot.title = this.i18n.pick(activeW, 'name');
-          slot.innerHTML = `<span class="slot-num">${activeW.slot}</span><img src="${this.assets.getUrl(activeW.icon)}" alt="${activeW.name}" />`;
-          slot.addEventListener('click', () => this.handlers.onSwapWeapon?.());
+          slot.className = `weapon-slot ${isAct ? 'active' : ''}`;
+          slot.title = this.i18n.pick(w, 'name');
+          slot.innerHTML = `<span class="slot-num">${idx + 1}</span><img src="${this.assets.getUrl(w.icon)}" alt="${w.name}" />`;
+          slot.addEventListener('click', () => {
+            if (isAct) this.handlers.onSwapWeapon?.();
+            else this.handlers.onSelectWeapon?.(w.id);
+          });
           wBar.appendChild(slot);
-        }
+        });
       }
 
       const qInfo = this.questMgr.getActivePrimary(save);
@@ -6025,18 +6640,120 @@ html, body {
       if (btn) btn.addEventListener('click', () => this.closeModal());
     }
 
+    formatPlayTime(sec = 0) {
+      const total = Math.max(0, Math.floor(sec));
+      const h = Math.floor(total / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      return h > 0 ? `${h}h ${pad(m)}m ${pad(s)}s` : `${pad(m)}m ${pad(s)}s`;
+    }
+
+    openNewGameDifficultyModal(targetSlot = this.saveMgr.activeSlot) {
+      const curDiff = this.save?.settings?.difficulty || 'normal';
+      const diffs = [
+        { key: 'story', name: 'Story', desc: '0.72× Enemy HP • 0.65× Incoming DMG • 1.25× Player DMG. Ideal for lore & exploration.' },
+        { key: 'normal', name: 'Normal', desc: '1.0× Standard Balance. The intended Little Ghostreach dark-fantasy challenge.' },
+        { key: 'nightmare', name: 'Nightmare', desc: '1.45× Enemy HP • 1.50× Incoming DMG • 0.90× Player DMG. Required for Nightmare Conqueror.' }
+      ];
+      const cards = diffs.map((d) => `
+        <div class="card-item ${curDiff === d.key ? 'owned' : ''}">
+          <div style="font-weight:700;color:${d.key === 'nightmare' ? '#ff6b7d' : d.key === 'story' ? '#5BD196' : '#D6AA62'}">${d.name}</div>
+          <div style="font-size:0.8rem;color:#cbd5e1;line-height:1.4">${d.desc}</div>
+          <button class="gr-btn ${d.key === 'normal' ? 'primary' : ''}" data-pick-diff="${d.key}">Lock ${d.name} & Begin</button>
+        </div>
+      `).join('');
+      this.openModal('new_diff', `
+        ${this.modalHeader(`Slot ${targetSlot} — Choose Difficulty`)}
+        <p style="text-align:center;color:#ffd170;font-size:0.84rem;margin:0 0 10px">🔒 Difficulty is permanently locked to this save file once started.</p>
+        <div class="modal-grid">${cards}</div>
+      `);
+      this.bindCloseBtn();
+      document.querySelectorAll('[data-pick-diff]').forEach((btn) => {
+        btn.onclick = () => {
+          const chosen = btn.dataset.pickDiff;
+          this.closeModal();
+          this.handlers.onStartInSlot?.(targetSlot, true, chosen);
+        };
+      });
+    }
+
+    openAchievementsModal() {
+      const unlocked = this.save?.achievements || [];
+      const playTimeStr = this.formatPlayTime(this.save?.playTimeSec || 0);
+      const cheatsTainted = Boolean(this.save?.cheatsUsed || this.save?.settings?.playtestGodMode);
+      const diffLabel = (this.save?.lockedDifficulty || this.save?.settings?.difficulty || 'normal').toUpperCase();
+      const cards = achievementsData.map((a) => {
+        const isDone = unlocked.includes(a.id);
+        return `<div class="card-item ${isDone ? 'owned' : ''}" style="opacity:${isDone ? 1 : 0.48}">
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="item-icon-slot"><img src="${this.assets.getUrl(a.icon)}" alt="${a.title}" /></div>
+            <div>
+              <div style="font-weight:700;color:${isDone ? '#ffd170' : '#94a3b8'}">${this.i18n.pick(a, 'title')} ${isDone ? '🏆' : '🔒'}</div>
+              <div style="font-size:0.74rem;color:#BDECF7">${isDone ? 'Unlocked' : 'Locked'}</div>
+            </div>
+          </div>
+          <div style="font-size:0.8rem;color:#cbd5e1">${this.i18n.pick(a, 'desc')}</div>
+        </div>`;
+      }).join('');
+      this.openModal('achievements', `
+        ${this.modalHeader(`${this.i18n.t('achievements')} (${unlocked.length}/${achievementsData.length})`)}
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding:6px 10px;border:1px solid #8155C9;border-radius:6px;background:rgba(12,18,38,0.8);font-size:0.82rem">
+          <span>🔒 Difficulty: <strong style="color:#D6AA62">${diffLabel}</strong></span>
+          <span>⏱ ${this.i18n.t('timeSpent')}: <strong style="color:#BDECF7">${playTimeStr}</strong></span>
+          <span>${cheatsTainted ? '<strong style="color:#ff6b7d">⚠ Cheats Used (Completions Disabled)</strong>' : '<strong style="color:#5BD196">✓ Clean Run Eligible</strong>'}</span>
+        </div>
+        <div class="modal-grid">${cards}</div>
+      `);
+      this.bindCloseBtn();
+    }
+
+    openRolesModal() {
+      const curRoleId = this.save?.role || 'swordsman';
+      const cards = rolesData.map((r) => {
+        const active = curRoleId === r.id;
+        return `<div class="card-item ${active ? 'owned' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-weight:700;color:${r.color}">${this.i18n.pick(r, 'name')} ${active ? '★' : ''}</span>
+            <span style="font-size:0.74rem;color:#BDECF7">${this.i18n.pick(r, 'tagline')}</span>
+          </div>
+          <div style="font-size:0.8rem;color:#cbd5e1;line-height:1.4">${this.i18n.pick(r, 'desc')}</div>
+          <div style="font-size:0.76rem;color:#ffd170;font-weight:700">${this.i18n.pick(r, 'perkText')}</div>
+          <button class="mini-pill" data-pick-role="${r.id}">${active ? 'Active Role' : 'Adopt Role'}</button>
+        </div>`;
+      }).join('');
+      this.openModal('roles', `
+        ${this.modalHeader(this.i18n.t('roles'))}
+        <p style="text-align:center;color:#cbd5e1;font-size:0.83rem;margin:0 0 10px">Switch your combat stance anytime to match Ghostreach's realms and weapons.</p>
+        <div class="modal-grid">${cards}</div>
+      `);
+      this.bindCloseBtn();
+      document.querySelectorAll('[data-pick-role]').forEach((btn) => {
+        btn.onclick = () => {
+          const roleId = btn.dataset.pickRole;
+          this.handlers.onSelectRole?.(roleId);
+          this.openRolesModal();
+        };
+      });
+    }
+
     openSaveSlotsModal() {
       const slots = this.saveMgr.listSlots();
       const cards = slots.map((s) => {
         const realmDef = s.realm ? levelsData[s.realm] : null;
         const isSelected = s.slot === this.saveMgr.activeSlot;
+        const diffName = (s.difficulty || 'normal').toUpperCase();
         return `<div class="card-item ${isSelected ? 'owned' : ''}">
-        <div style="font-weight:700;color:#D6AA62">Save Slot ${s.slot} ${isSelected ? '★' : ''}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#D6AA62">
+          <span>Save Slot ${s.slot} ${isSelected ? '★' : ''}</span>
+          ${!s.empty ? `<span style="font-size:0.72rem;color:#BDECF7">🔒 ${diffName}</span>` : ''}
+        </div>
         ${s.empty
           ? `<div style="color:#94a3b8;font-size:0.84rem">Empty Slot</div>
              <button class="gr-btn primary" data-slot-new="${s.slot}">Start New Game</button>`
           : `<div style="color:#BDECF7;font-size:0.84rem">${realmDef ? this.i18n.pick(realmDef, 'name') : s.realm}</div>
-             <div style="font-size:0.8rem;color:#cbd5e1">Seals: ${s.seals}/3 • Hearts: ${s.hearts} • ◆ ${s.shards}</div>
+             <div style="font-size:0.78rem;color:#cbd5e1">Seals: ${s.seals}/3 • Hearts: ${s.hearts} • ◆ ${s.shards}</div>
+             <div style="font-size:0.76rem;color:#94a3b8">⏱ ${this.formatPlayTime(s.playTimeSec)} • 🏆 ${s.achievements}/${achievementsData.length} ${s.cheatsUsed ? '• <span style="color:#ff6b7d">⚠ Cheats</span>' : ''}</div>
              <div style="display:flex;gap:6px;margin-top:4px">
                <button class="mini-pill" data-slot-load="${s.slot}">Load</button>
                <button class="mini-pill" style="border-color:#C94A59" data-slot-del="${s.slot}">Erase</button>
@@ -6049,8 +6766,7 @@ html, body {
       document.querySelectorAll('[data-slot-new]').forEach((b) => {
         b.onclick = () => {
           const slot = parseInt(b.dataset.slotNew, 10);
-          this.closeModal();
-          this.handlers.onStartInSlot?.(slot, true);
+          this.openNewGameDifficultyModal(slot);
         };
       });
       document.querySelectorAll('[data-slot-load]').forEach((b) => {
@@ -6277,16 +6993,16 @@ html, body {
 
     openNpcModal(npc) {
       if (npc.role === 'blacksmith') {
-        const rows = this.weaponMgr.getAll().map((w) => {
-          const unlocked = (this.save.unlockedWeapons || []).includes(w.id);
+        const unlockedList = this.weaponMgr.getAll().filter((w) => (this.save.unlockedWeapons || []).includes(w.id));
+        const rows = unlockedList.length ? unlockedList.map((w) => {
           const lvl = this.save.weaponLevels?.[w.id] || 1;
           const cost = lvl < 3 ? w.upgradeCosts[lvl] : null;
-          return `<div class="card-item ${unlocked ? 'owned' : ''}">
+          return `<div class="card-item owned">
           <div style="font-weight:700;color:#D6AA62">${this.i18n.pick(w, 'name')} (Lv.${lvl}/3)</div>
-          <div style="font-size:0.78rem;color:#cbd5e1">${unlocked ? (cost ? `Next Upgrade: ◆ ${cost} Shards` : 'Max Level Forged!') : w.unlockSource}</div>
-          ${unlocked && cost ? `<button class="mini-pill" data-upg-w="${w.id}" ${(this.save.shards || 0) < cost ? 'disabled' : ''}>Upgrade (◆${cost})</button>` : ''}
+          <div style="font-size:0.78rem;color:#cbd5e1">${cost ? `Next Upgrade: ◆ ${cost} Shards` : 'Max Level Forged!'}</div>
+          ${cost ? `<button class="mini-pill" data-upg-w="${w.id}" ${(this.save.shards || 0) < cost ? 'disabled' : ''}>Upgrade (◆${cost})</button>` : ''}
         </div>`;
-        }).join('');
+        }).join('') : `<div style="color:#94a3b8;font-size:0.86rem">No unlocked weapons to temper yet.</div>`;
         this.openModal('npc', `
         ${this.modalHeader(this.i18n.pick(npc, 'name'))}
         <p style="color:#F4E8D4;font-size:0.9rem">"Bring me Crystal Shards to temper your blades, and 3 Ironbound Cores (${this.save.forgeCores || 0}/3) to reforge the Warden Hammer!"</p>
@@ -6431,7 +7147,6 @@ html, body {
       const overlay = document.getElementById('destiny-black-overlay');
       const wrap = document.getElementById('destiny-lines-wrap');
       const choicesRow = document.getElementById('destiny-choices-row');
-      const hintEl = document.getElementById('destiny-skip-hint');
 
       document.getElementById('destiny-img-guardian').src = this.assets.getUrl('chars_ghost_idle');
       document.getElementById('destiny-img-human').src = this.assets.getUrl('chars_hero_victory');
@@ -6452,47 +7167,67 @@ html, body {
         { text: "The choice is yours.", cls: "final-prompt" }
       ];
 
-      wrap.innerHTML = lines.map((l, i) => `<div class="destiny-line ${l.cls}" id="dline-${i}">${l.text}</div>`).join('');
+      wrap.innerHTML = `<div class="destiny-line" id="destiny-single-line"></div>`;
+      const singleLineEl = document.getElementById('destiny-single-line');
+      overlay.classList.remove('choosing');
       choicesRow.classList.remove('ready');
-      hintEl.style.display = 'block';
-      overlay.style.display = 'flex';
+      overlay.style.display = 'block';
       requestAnimationFrame(() => overlay.classList.add('visible'));
 
       let step = 0;
       let timer = null;
+      let swapTimer = null;
       const cleanup = () => {
         if (timer) clearTimeout(timer);
+        if (swapTimer) clearTimeout(swapTimer);
         overlay.removeEventListener('click', onAdvance);
         window.removeEventListener('keydown', onKey);
       };
 
-      const revealNext = () => {
-        if (step < lines.length) {
-          const el = document.getElementById(`dline-${step}`);
-          if (el) el.classList.add('shown');
+      const openChoices = () => {
+        overlay.classList.add('choosing');
+        choicesRow.classList.add('ready');
+        cleanup();
+      };
+
+      const showCurrentLine = (immediate = false) => {
+        if (swapTimer) clearTimeout(swapTimer);
+        if (step >= lines.length) {
+          openChoices();
+          return;
+        }
+        const entry = lines[step];
+        const applyLine = () => {
+          singleLineEl.className = `destiny-line ${entry.cls}`.trim();
+          singleLineEl.textContent = entry.text;
           this.audio.playSfx('sfx_ui_scroll', 0.45, 120);
+          requestAnimationFrame(() => singleLineEl.classList.add('shown'));
           step++;
           if (step < lines.length) {
-            timer = setTimeout(revealNext, 1150);
+            const holdMs = Math.max(1750, 1350 + entry.text.length * 24);
+            timer = setTimeout(() => showCurrentLine(false), holdMs);
           } else {
-            timer = setTimeout(() => {
-              choicesRow.classList.add('ready');
-              hintEl.style.display = 'none';
-              cleanup();
-            }, 900);
+            timer = setTimeout(openChoices, 1300);
           }
+        };
+
+        if (immediate || !singleLineEl.classList.contains('shown')) {
+          singleLineEl.classList.remove('shown');
+          applyLine();
+        } else {
+          singleLineEl.classList.remove('shown');
+          swapTimer = setTimeout(applyLine, 340);
         }
       };
 
       const onAdvance = (e) => {
         if (e.target && e.target.closest('button')) return;
         if (timer) clearTimeout(timer);
+        if (swapTimer) clearTimeout(swapTimer);
         if (step < lines.length) {
-          revealNext();
+          showCurrentLine(true);
         } else {
-          choicesRow.classList.add('ready');
-          hintEl.style.display = 'none';
-          cleanup();
+          openChoices();
         }
       };
 
@@ -6505,7 +7240,7 @@ html, body {
 
       overlay.addEventListener('click', onAdvance);
       window.addEventListener('keydown', onKey);
-      timer = setTimeout(revealNext, 850);
+      timer = setTimeout(() => showCurrentLine(true), 750);
 
       document.getElementById('btn-destiny-guardian').onclick = () => {
         cleanup();
@@ -6527,6 +7262,12 @@ html, body {
     showEndingCinematic(endingId) {
       const isReclaim = endingId === 'reclaim_body';
       const memCount = (this.save.memories || []).length;
+      const isCheated = Boolean(this.save.cheatsUsed || this.save.settings?.playtestGodMode);
+      const runTime = this.formatPlayTime(this.save.playTimeSec || 0);
+      const runDiff = (this.save.lockedDifficulty || this.save.settings?.difficulty || 'normal').toUpperCase();
+      const statusBanner = isCheated
+        ? `<div style="margin:8px auto;padding:6px 12px;border:1.5px solid #C94A59;border-radius:6px;background:rgba(60,12,22,0.85);color:#ff94a2;font-size:0.84rem;font-weight:700">⚠ Cheats Enabled — Ending & Achievements Not Counted as Official Completion • Time: ${runTime}</div>`
+        : `<div style="margin:8px auto;padding:6px 12px;border:1.5px solid #5BD196;border-radius:6px;background:rgba(12,42,32,0.85);color:#5BD196;font-size:0.84rem;font-weight:700">🏆 Official Completion (${runDiff}) • Time Spent: ${runTime} • Achievements: ${(this.save.achievements || []).length}/${achievementsData.length}</div>`;
       const epilogue = isReclaim
         ? `As the Curse Vessel shatters, golden dawn pierces the Reliquary Spire. Kaelen awakens in living flesh. Bram the Blacksmith rebuilds the outer gate, and Vesper records your true name (${memCount}/5 echoes remembered).`
         : `You draw the fractured darkness into your spectral heart. Violet and cyan light crown the Spire—now eternally sealed under the silent watch of Little Ghostreach (${memCount}/5 echoes remembered).`;
@@ -6535,6 +7276,7 @@ html, body {
       ${this.modalHeader(isReclaim ? this.i18n.t('ending1Title') : this.i18n.t('ending2Title'))}
       <div style="text-align:center">
         <img src="${this.assets.getUrl(isReclaim ? 'chars_hero_victory' : 'ghostreach_keyart')}" style="height:155px;border-radius:16px;filter:drop-shadow(0 0 18px ${isReclaim ? '#D6AA62' : '#328FF5'})" />
+        ${statusBanner}
         <p style="font-size:0.96rem;line-height:1.55;color:#F4E8D4;margin:12px 0">${epilogue}</p>
         <div class="credits-scroll-box" style="margin:10px auto">
           ${this.creditsHtmlBlock()}
@@ -6582,21 +7324,29 @@ html, body {
 
     showDeathOverlay() {
       this.deathReadyForRespawn = false;
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      if (modalBackdrop) modalBackdrop.style.display = 'none';
       const el = document.getElementById('death-overlay');
       const titleEl = document.getElementById('death-title');
       const subEl = document.getElementById('death-sub');
       if (titleEl) titleEl.textContent = this.i18n.lang === 'ar' ? 'تلاشت روحك' : 'YOUR SOUL VANQUISHED';
       if (subEl) subEl.textContent = this.i18n.lang === 'ar' ? 'اضغط للعودة إلى آخر مذبح' : 'Tap or Press Space to Awaken at Last Shrine';
-      if (el) el.classList.add('visible');
+      if (el) {
+        el.style.display = 'flex';
+        el.classList.add('visible');
+      }
       setTimeout(() => {
         this.deathReadyForRespawn = true;
-      }, 1250);
+      }, 650);
     }
 
     hideDeathOverlay() {
       this.deathReadyForRespawn = false;
       const el = document.getElementById('death-overlay');
-      if (el) el.classList.remove('visible');
+      if (el) {
+        el.classList.remove('visible');
+        el.style.display = 'none';
+      }
     }
 
     openSettingsModal() {
@@ -6606,15 +7356,18 @@ html, body {
       this.openModal('settings', `
       ${this.modalHeader(this.i18n.t('settings'))}
       <div class="settings-row"><span>Language</span><select id="set-lang"><option value="en" ${s.lang === 'en' ? 'selected' : ''}>English</option><option value="ar" ${s.lang === 'ar' ? 'selected' : ''}>العربية</option></select></div>
-      <div class="settings-row"><span>Difficulty</span><select id="set-diff"><option value="story" ${s.difficulty === 'story' ? 'selected' : ''}>Story</option><option value="normal" ${s.difficulty === 'normal' ? 'selected' : ''}>Normal</option><option value="nightmare" ${s.difficulty === 'nightmare' ? 'selected' : ''}>Nightmare</option></select></div>
+      <div class="settings-row"><span>Difficulty ${this.saveMgr?.hasSave() ? '<small style="color:#D6AA62">(🔒 Locked to Save)</small>' : ''}</span><select id="set-diff" ${this.saveMgr?.hasSave() ? 'disabled' : ''}><option value="story" ${s.difficulty === 'story' ? 'selected' : ''}>Story</option><option value="normal" ${s.difficulty === 'normal' ? 'selected' : ''}>Normal</option><option value="nightmare" ${s.difficulty === 'nightmare' ? 'selected' : ''}>Nightmare</option></select></div>
       <div class="settings-row"><span>Graphics Quality</span><select id="set-qual"><option value="low" ${s.quality === 'low' ? 'selected' : ''}>Low</option><option value="medium" ${s.quality === 'medium' ? 'selected' : ''}>Medium</option><option value="high" ${s.quality === 'high' ? 'selected' : ''}>High</option></select></div>
       <div class="settings-row"><span>Fullscreen</span><input type="checkbox" id="set-fullscreen" ${s.fullscreen ? 'checked' : ''} /></div>
-      ${isDesktopApp ? `<div class="settings-row"><span>Resolution</span><select id="set-resolution" ${s.fullscreen ? 'disabled' : ''}>
+      <div class="settings-row"><span>Resolution ${s.fullscreen ? '<small style="color:#BDECF7">(Fullscreen Render Scale)</small>' : ''}</span><select id="set-resolution">
+        <option value="800x600" ${curRes === '800x600' ? 'selected' : ''}>800 × 600 (Low / SVGA)</option>
+        <option value="960x540" ${curRes === '960x540' ? 'selected' : ''}>960 × 540 (qHD)</option>
+        <option value="1024x576" ${curRes === '1024x576' ? 'selected' : ''}>1024 × 576 (WSVGA)</option>
         <option value="1280x720" ${curRes === '1280x720' ? 'selected' : ''}>1280 × 720 (HD)</option>
         <option value="1600x900" ${curRes === '1600x900' ? 'selected' : ''}>1600 × 900</option>
         <option value="1920x1080" ${curRes === '1920x1080' ? 'selected' : ''}>1920 × 1080 (Full HD)</option>
         <option value="2560x1440" ${curRes === '2560x1440' ? 'selected' : ''}>2560 × 1440 (2K)</option>
-      </select></div>` : ''}
+      </select></div>
       <div class="settings-row"><span>Master Volume</span><input type="range" id="set-mvol" min="0" max="1" step="0.05" value="${s.masterVol}" /></div>
       <div class="settings-row"><span>Ambience Volume</span><input type="range" id="set-avol" min="0" max="1" step="0.05" value="${s.ambienceVol}" /></div>
       <div class="settings-row"><span>SFX Volume</span><input type="range" id="set-svol" min="0" max="1" step="0.05" value="${s.sfxVol}" /></div>
@@ -6628,6 +7381,17 @@ html, body {
       <div class="settings-row"><span>Mobile Touch Scale</span><input type="range" id="set-mscale" min="0.7" max="1.35" step="0.05" value="${s.mobileScale ?? 1}" /></div>
       <div class="settings-row"><span>Mobile Touch Opacity</span><input type="range" id="set-mopac" min="0.35" max="1.0" step="0.05" value="${s.mobileOpacity ?? 0.78}" /></div>
       <div class="settings-row"><span>Mobile Auto-Aim Assist</span><input type="checkbox" id="set-maim" ${s.autoAimMobile !== false ? 'checked' : ''} /></div>
+      <details style="margin:10px 0 4px;border:1.5px solid #8155C9;border-radius:8px;padding:8px 10px;background:rgba(18,12,38,0.75)">
+        <summary style="cursor:pointer;font-weight:700;color:#BDECF7;font-size:0.86rem">🛠 Developer Playtest Tools (Quick Ending & Boss Test)</summary>
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+          <div class="settings-row" style="margin-bottom:0"><span>Playtest God Mode (9999 DMG + Invincible)</span><input type="checkbox" id="set-pt-god" ${s.playtestGodMode ? 'checked' : ''} /></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+            <button class="mini-pill" id="pt-unlock-all">⚡ Unlock All Gear & 3 Seals</button>
+            <button class="mini-pill" id="pt-warp-spire">🏰 Jump to Spire Final Boss</button>
+            <button class="mini-pill" style="border-color:#D6AA62;color:#ffd170" id="pt-jump-ending">🎬 Trigger Ending Choice Now</button>
+          </div>
+        </div>
+      </details>
       <div style="margin-top:14px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap">
         <button class="gr-btn" id="set-defaults">Reset Defaults</button>
         <button class="gr-btn danger" id="set-reset">${this.i18n.t('resetSave')}</button>
@@ -6635,23 +7399,30 @@ html, body {
       </div>
     `);
       this.bindCloseBtn();
-      const fsEl = document.getElementById('set-fullscreen');
-      const resEl = document.getElementById('set-resolution');
-      if (fsEl && resEl) {
-        fsEl.onchange = () => { resEl.disabled = fsEl.checked; };
-      }
+
       document.getElementById('set-defaults').onclick = () => {
-        const defs = this.saveMgr.createDefaultState().settings;
+        const defs = this.saveMgr.createDefaultState(this.save?.lockedDifficulty || s.difficulty).settings;
         const keepLang = document.getElementById('set-lang').value;
+        const keepLockedDiff = this.save?.lockedDifficulty || s.difficulty;
         Object.assign(s, JSON.parse(JSON.stringify(defs)));
         s.lang = keepLang;
+        s.difficulty = keepLockedDiff;
         this.handlers.onSettingsChanged?.();
         this.openSettingsModal();
         this.showToast('Default Settings Restored');
       };
       document.getElementById('set-apply').onclick = () => {
         s.lang = document.getElementById('set-lang').value;
-        s.difficulty = document.getElementById('set-diff').value;
+        if (this.saveMgr?.hasSave() && this.save?.lockedDifficulty) {
+          s.difficulty = this.save.lockedDifficulty;
+        } else {
+          s.difficulty = document.getElementById('set-diff').value;
+          if (this.save) this.save.lockedDifficulty = s.difficulty;
+        }
+        const ptGodCheck = document.getElementById('set-pt-god');
+        if (ptGodCheck && ptGodCheck.checked && this.save) {
+          this.save.cheatsUsed = true;
+        }
         s.quality = document.getElementById('set-qual').value;
         s.fullscreen = document.getElementById('set-fullscreen').checked;
         const resSelect = document.getElementById('set-resolution');
@@ -6669,8 +7440,25 @@ html, body {
         s.mobileScale = parseFloat(document.getElementById('set-mscale').value);
         s.mobileOpacity = parseFloat(document.getElementById('set-mopac').value);
         s.autoAimMobile = document.getElementById('set-maim').checked;
+        const ptGodEl = document.getElementById('set-pt-god');
+        if (ptGodEl) s.playtestGodMode = ptGodEl.checked;
         this.handlers.onSettingsChanged?.();
         this.closeModal();
+      };
+      const ptUnlock = document.getElementById('pt-unlock-all');
+      if (ptUnlock) ptUnlock.onclick = () => {
+        this.handlers.onPlaytestUnlockAll?.();
+        this.openSettingsModal();
+      };
+      const ptSpire = document.getElementById('pt-warp-spire');
+      if (ptSpire) ptSpire.onclick = () => {
+        this.closeModal();
+        this.handlers.onPlaytestWarpSpire?.();
+      };
+      const ptEnd = document.getElementById('pt-jump-ending');
+      if (ptEnd) ptEnd.onclick = () => {
+        this.closeModal();
+        this.handlers.onPlaytestTriggerEnding?.();
       };
       document.getElementById('set-reset').onclick = () => {
         if (!this.resetConfirmPending) {
@@ -6841,7 +7629,7 @@ html, body {
     }
 
     setQuality(maxParticles, reducedVfx) {
-      this.maxParticles = reducedVfx ? Math.min(35, maxParticles) : maxParticles;
+      this.maxParticles = reducedVfx ? Math.min(28, maxParticles) : Math.min(60, maxParticles);
       this.reducedVfx = Boolean(reducedVfx);
     }
 
@@ -7044,6 +7832,155 @@ html, body {
         frameIdx * cell, meta.row * cell, cell, cell,
         -pxSize * 0.5, -pxSize * 0.5, pxSize, pxSize
       );
+      ctx.restore();
+
+      this.drawEquippedGearCode(ctx, cam, sx, sy, player);
+    }
+
+    drawEquippedGearCode(ctx, cam, sx, sy, player) {
+      const wDef = this.weaponMgrRef?.get?.(player.activeWeaponId);
+      if (!wDef) return;
+      const z = cam.zoom;
+      const dir = player.flipX ? -1 : 1;
+      // Anchor right at the character's forward hand/arm position
+      const hx = sx + dir * z * 0.34;
+      const hy = sy - z * 0.12;
+      const isSwinging = player.state === 'attack' || player.state === 'heavy_attack';
+      const baseAngle = dir === 1 ? -0.52 : Math.PI + 0.52;
+      const swingAngle = isSwinging ? dir * 0.72 : 0;
+
+      ctx.save();
+      ctx.translate(hx, hy);
+      ctx.rotate(baseAngle + swingAngle);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const id = wDef.id;
+      if (id === 'spirit_sword') {
+        ctx.strokeStyle = '#D6AA62';
+        ctx.lineWidth = Math.max(2.2, z * 0.055);
+        ctx.beginPath();
+        ctx.moveTo(-z * 0.06, -z * 0.08);
+        ctx.lineTo(-z * 0.06, z * 0.08);
+        ctx.stroke();
+
+        ctx.fillStyle = '#BDECF7';
+        ctx.strokeStyle = '#09152F';
+        ctx.lineWidth = Math.max(1.8, z * 0.045);
+        ctx.beginPath();
+        ctx.moveTo(-z * 0.06, -z * 0.045);
+        ctx.lineTo(z * 0.44, 0);
+        ctx.lineTo(-z * 0.06, z * 0.045);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (id === 'regular_falchion') {
+        ctx.strokeStyle = '#8c5a2b';
+        ctx.lineWidth = Math.max(2.2, z * 0.055);
+        ctx.beginPath();
+        ctx.moveTo(-z * 0.14, 0);
+        ctx.lineTo(0, 0);
+        ctx.stroke();
+
+        ctx.fillStyle = '#D6AA62';
+        ctx.strokeStyle = '#09152F';
+        ctx.lineWidth = Math.max(1.8, z * 0.045);
+        ctx.beginPath();
+        ctx.moveTo(0, -z * 0.05);
+        ctx.quadraticCurveTo(z * 0.28, -z * 0.07, z * 0.46, z * 0.04);
+        ctx.lineTo(0, z * 0.065);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (id === 'ember_greatsword') {
+        ctx.strokeStyle = '#D6AA62';
+        ctx.lineWidth = Math.max(2.5, z * 0.065);
+        ctx.beginPath();
+        ctx.moveTo(0, -z * 0.11);
+        ctx.lineTo(0, z * 0.11);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ff6b35';
+        ctx.strokeStyle = '#09152F';
+        ctx.lineWidth = Math.max(2, z * 0.05);
+        ctx.beginPath();
+        ctx.moveTo(0, -z * 0.09);
+        ctx.lineTo(z * 0.56, 0);
+        ctx.lineTo(0, z * 0.09);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (id === 'iron_halberd') {
+        ctx.strokeStyle = '#7c5534';
+        ctx.lineWidth = Math.max(2.2, z * 0.055);
+        ctx.beginPath();
+        ctx.moveTo(-z * 0.24, 0);
+        ctx.lineTo(z * 0.54, 0);
+        ctx.stroke();
+
+        ctx.fillStyle = '#90D8FF';
+        ctx.strokeStyle = '#09152F';
+        ctx.lineWidth = Math.max(1.8, z * 0.045);
+        ctx.beginPath();
+        ctx.moveTo(z * 0.36, -z * 0.15);
+        ctx.quadraticCurveTo(z * 0.54, 0, z * 0.36, z * 0.15);
+        ctx.lineTo(z * 0.3, z * 0.05);
+        ctx.lineTo(z * 0.3, -z * 0.05);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (id === 'cursed_scythe') {
+        ctx.strokeStyle = '#6c45a8';
+        ctx.lineWidth = Math.max(2.2, z * 0.055);
+        ctx.beginPath();
+        ctx.moveTo(-z * 0.22, 0);
+        ctx.lineTo(z * 0.42, 0);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#c49bff';
+        ctx.lineWidth = Math.max(2.5, z * 0.065);
+        ctx.beginPath();
+        ctx.arc(z * 0.22, z * 0.2, z * 0.28, -Math.PI * 0.75, Math.PI * 0.05);
+        ctx.stroke();
+      } else if (id === 'warden_hammer' || id === 'breaching_maul') {
+        const isHammer = id === 'warden_hammer';
+        ctx.strokeStyle = '#6e472b';
+        ctx.lineWidth = Math.max(2.4, z * 0.06);
+        ctx.beginPath();
+        ctx.moveTo(-z * 0.12, 0);
+        ctx.lineTo(z * 0.36, 0);
+        ctx.stroke();
+
+        ctx.fillStyle = isHammer ? '#D6AA62' : '#9aa8bd';
+        ctx.strokeStyle = '#09152F';
+        ctx.lineWidth = Math.max(1.8, z * 0.05);
+        const hw = z * (isHammer ? 0.18 : 0.15);
+        const hh = z * (isHammer ? 0.3 : 0.24);
+        ctx.fillRect(z * 0.3, -hh * 0.5, hw, hh);
+        ctx.strokeRect(z * 0.3, -hh * 0.5, hw, hh);
+      } else if (id === 'astral_chakram') {
+        ctx.strokeStyle = '#BDECF7';
+        ctx.lineWidth = Math.max(2.4, z * 0.06);
+        ctx.beginPath();
+        ctx.arc(z * 0.26, 0, z * 0.16, 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        ctx.strokeStyle = '#7c5534';
+        ctx.lineWidth = Math.max(2.2, z * 0.055);
+        ctx.beginPath();
+        ctx.moveTo(-z * 0.22, 0);
+        ctx.lineTo(z * 0.44, 0);
+        ctx.stroke();
+
+        ctx.fillStyle = wDef.color || '#BDECF7';
+        ctx.strokeStyle = '#09152F';
+        ctx.lineWidth = Math.max(1.8, z * 0.045);
+        ctx.beginPath();
+        ctx.arc(z * 0.48, 0, z * 0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
       ctx.restore();
     }
 
@@ -7623,7 +8560,8 @@ html, body {
       this.time = 0;
       this._lastSave = save;
       this.secretAlpha = {};
-      for (const wz of this.realm.walkZones || []) {
+      const renderZones = this.arenaOnlyMode && this.getActiveArenaZone() ? [this.getActiveArenaZone()] : (this.realm.walkZones || []);
+      for (const wz of renderZones) {
         if (wz.secretDark) {
           const found = (save.discoveredSecrets || []).includes(wz.id);
           this.secretAlpha[wz.id] = found ? 0 : 1;
@@ -7747,16 +8685,7 @@ html, body {
       }
     }
 
-    isInsideWalkable(x, z, save, isDashing) {
-      for (const wz of this.realm.walkZones || []) {
-        if (wz.waterBlocked && !save?.waterDrained) continue;
-        if (Math.abs(x - wz.x) <= wz.w * 0.5 && Math.abs(z - wz.z) <= wz.d * 0.5) return true;
-      }
-      for (const mp of this.movingPlatforms) {
-        if (Math.abs(x - mp.curX) <= mp.w * 0.52 && Math.abs(z - mp.curZ) <= mp.d * 0.52) return true;
-      }
-      return false;
-    }
+
 
     canDashStep(x, z, dirX, dirZ, radius, save = null) {
       const activeSave = save || this._lastSave;
@@ -7779,6 +8708,36 @@ html, body {
         if (this.canOccupy(x + dirX * dist, z + dirZ * dist, radius, false, activeSave)) {
           return true;
         }
+      }
+      return false;
+    }
+
+    getActiveArenaZone() {
+      const zones = this.realm.walkZones || [];
+      if (!zones.length) return null;
+      if (!this.arenaOnlyMode) return null;
+      const idx = Math.max(0, Math.min(zones.length - 1, this.currentArenaIdx || 0));
+      return zones[idx];
+    }
+
+    isInsideWalkable(x, z, save, isDashing) {
+      if (this.arenaOnlyMode) {
+        const az = this.getActiveArenaZone();
+        if (az) {
+          if (az.waterBlocked && !save?.waterDrained) return false;
+          if (Math.abs(x - az.x) <= az.w * 0.5 && Math.abs(z - az.z) <= az.d * 0.5) return true;
+        }
+        for (const mp of this.movingPlatforms) {
+          if (Math.abs(x - mp.curX) <= mp.w * 0.52 && Math.abs(z - mp.curZ) <= mp.d * 0.52) return true;
+        }
+        return false;
+      }
+      for (const wz of this.realm.walkZones || []) {
+        if (wz.waterBlocked && !save?.waterDrained) continue;
+        if (Math.abs(x - wz.x) <= wz.w * 0.5 && Math.abs(z - wz.z) <= wz.d * 0.5) return true;
+      }
+      for (const mp of this.movingPlatforms) {
+        if (Math.abs(x - mp.curX) <= mp.w * 0.52 && Math.abs(z - mp.curZ) <= mp.d * 0.52) return true;
       }
       return false;
     }
@@ -8002,97 +8961,128 @@ html, body {
       ctx.fillRect(0, 0, cam.viewWidth, cam.viewHeight);
     }
 
-    renderFloorLayer(ctx, cam, save) {
-      const z = cam.zoom;
+        _bakeFloorCache(save) {
+      const zones = this.realm.walkZones || [];
+      if (!zones.length) return null;
+      let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+      const activeZones = this.arenaOnlyMode && this.getActiveArenaZone() ? [this.getActiveArenaZone()] : zones;
+      for (const wz of activeZones) {
+        minX = Math.min(minX, wz.x - wz.w * 0.5);
+        maxX = Math.max(maxX, wz.x + wz.w * 0.5);
+        minZ = Math.min(minZ, wz.z - wz.d * 0.5);
+        maxZ = Math.max(maxZ, wz.z + wz.d * 0.5);
+      }
+      for (const mp of this.movingPlatforms) {
+        minX = Math.min(minX, mp.min - mp.w);
+        maxX = Math.max(maxX, mp.max + mp.w);
+        minZ = Math.min(minZ, mp.z - mp.d);
+        maxZ = Math.max(maxZ, mp.z + mp.d);
+      }
+      const pad = 2;
+      minX -= pad; maxX += pad; minZ -= pad; maxZ += pad;
+      const ppu = 28; // 28 px per world unit cached once on load
+      const cw = Math.max(32, Math.min(2600, Math.ceil((maxX - minX) * ppu)));
+      const ch = Math.max(32, Math.min(2600, Math.ceil((maxZ - minZ) * ppu)));
 
-      for (const wz of this.realm.walkZones || []) {
-        const topLeft = cam.worldToScreen(wz.x - wz.w * 0.5, wz.z - wz.d * 0.5);
-        const pw = wz.w * z;
-        const ph = wz.d * z;
+      if (!this._floorCanvas) {
+        this._floorCanvas = document.createElement('canvas');
+        this._floorCtx = this._floorCanvas.getContext('2d');
+      }
+      this._floorCanvas.width = cw;
+      this._floorCanvas.height = ch;
+
+      const fctx = this._floorCtx;
+      fctx.clearRect(0, 0, cw, ch);
+
+      for (const wz of activeZones) {
+        const rx = (wz.x - wz.w * 0.5 - minX) * ppu;
+        const rz = (wz.z - wz.d * 0.5 - minZ) * ppu;
+        const pw = wz.w * ppu;
+        const ph = wz.d * ppu;
 
         const texKey = wz.floor === 'grate' ? 'env_tile_lava_grate'
           : wz.floor === 'moss' ? 'env_tile_mossy_roots'
           : wz.floor === 'dirt' ? 'env_tile_dirt_grass'
           : wz.floor === 'bridge' ? 'env_bridge_rope'
           : 'env_tile_stone_wall';
-        const pat = this.assets.getPattern(ctx, texKey);
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(topLeft.sx, topLeft.sy, pw, ph);
-        ctx.clip();
+        const pat = this.assets.getPattern(fctx, texKey);
+        fctx.save();
+        fctx.beginPath();
+        fctx.rect(rx, rz, pw, ph);
+        fctx.clip();
         if (pat) {
-          ctx.save();
-          const patScale = z / 64;
-          ctx.translate(topLeft.sx, topLeft.sy);
-          ctx.scale(patScale, patScale);
-          ctx.fillStyle = pat;
-          ctx.fillRect(0, 0, pw / patScale, ph / patScale);
-          ctx.restore();
+          fctx.fillStyle = pat;
+          fctx.fillRect(rx, rz, pw, ph);
         } else {
-          ctx.fillStyle = this.realm.groundColor || '#183D84';
-          ctx.fillRect(topLeft.sx, topLeft.sy, pw, ph);
+          fctx.fillStyle = this.realm.groundColor || '#183D84';
+          fctx.fillRect(rx, rz, pw, ph);
         }
         if (wz.floor === 'mire') {
-          ctx.fillStyle = 'rgba(78, 118, 92, 0.35)';
-          ctx.fillRect(topLeft.sx, topLeft.sy, pw, ph);
+          fctx.fillStyle = 'rgba(78, 118, 92, 0.35)';
+          fctx.fillRect(rx, rz, pw, ph);
         }
         if (wz.waterBlocked && !save?.waterDrained) {
-          ctx.fillStyle = 'rgba(36, 102, 133, 0.72)';
-          ctx.fillRect(topLeft.sx, topLeft.sy, pw, ph);
+          fctx.fillStyle = 'rgba(36, 102, 133, 0.72)';
+          fctx.fillRect(rx, rz, pw, ph);
         }
-
-        ctx.restore();
+        fctx.restore();
       }
 
-      // Ground dark spots / shadow pools (cached offscreen sprite + camera culling)
       const dsCanvas = this._getDarkSpotCanvas();
       for (const ds of this.darkSpots) {
-        if (!this._isNearCam(cam, ds.x, ds.z, ds.rx + 1.5)) continue;
-        const p = cam.worldToScreen(ds.x, ds.z);
-        const rx = ds.rx * z;
-        const rz = ds.rz * z;
-        ctx.save();
-        ctx.globalAlpha = ds.alpha;
-        ctx.translate(p.sx, p.sy);
-        ctx.rotate(ds.rot);
-        ctx.drawImage(dsCanvas, -rx, -rz, rx * 2, rz * 2);
-        ctx.restore();
+        const px = (ds.x - minX) * ppu;
+        const pz = (ds.z - minZ) * ppu;
+        const rx = ds.rx * ppu;
+        const rz = ds.rz * ppu;
+        fctx.save();
+        fctx.globalAlpha = ds.alpha;
+        fctx.translate(px, pz);
+        fctx.rotate(ds.rot);
+        fctx.drawImage(dsCanvas, -rx, -rz, rx * 2, rz * 2);
+        fctx.restore();
       }
 
-      // Moving Platforms
+      for (const hz of this.realm.hazards || []) {
+        const px = (hz.x - minX) * ppu;
+        const pz = (hz.z - minZ) * ppu;
+        fctx.save();
+        fctx.fillStyle = hz.type === 'poison_bubble' ? 'rgba(129, 85, 201, 0.45)' : 'rgba(78, 118, 92, 0.42)';
+        fctx.beginPath();
+        fctx.arc(px, pz, hz.r * ppu, 0, Math.PI * 2);
+        fctx.fill();
+        fctx.restore();
+      }
+
+      this._floorCacheBounds = { minX, maxX, minZ, maxZ };
+      return this._floorCanvas;
+    }
+
+    renderFloorLayer(ctx, cam, save) {
+      const z = cam.zoom;
+      const sig = `${this.currentRealmId}|${this.arenaOnlyMode ? 1 : 0}|${this.currentArenaIdx || 0}|${save?.waterDrained ? 1 : 0}`;
+      if (this._floorCacheSig !== sig || !this._floorCanvas) {
+        this._floorCacheSig = sig;
+        this._bakeFloorCache(save);
+      }
+
+      if (this._floorCanvas && this._floorCacheBounds) {
+        const b = this._floorCacheBounds;
+        const tl = cam.worldToScreen(b.minX, b.minZ);
+        const br = cam.worldToScreen(b.maxX, b.maxZ);
+        ctx.drawImage(this._floorCanvas, tl.sx, tl.sy, br.sx - tl.sx, br.sy - tl.sy);
+      }
+
+      // Dynamic moving platforms & crumbling tiles only
       for (const mp of this.movingPlatforms) {
         const p = cam.worldToScreen(mp.curX - mp.w * 0.5, mp.curZ - mp.d * 0.5);
         ctx.fillStyle = '#2b477a';
         ctx.fillRect(p.sx, p.sy, mp.w * z, mp.d * z);
-        ctx.strokeStyle = '#BDECF7';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(p.sx, p.sy, mp.w * z, mp.d * z);
       }
-
-      // Crumbling Tiles
       for (const ct of this.crumblingTiles) {
         if (ct.state === 'fallen') continue;
         const p = cam.worldToScreen(ct.x + ct.shakeX - ct.w * 0.5, ct.z - ct.d * 0.5);
         ctx.fillStyle = ct.state === 'shaking' ? '#8c4b4b' : '#5e534b';
         ctx.fillRect(p.sx, p.sy, ct.w * z, ct.d * z);
-        ctx.strokeStyle = '#D6AA62';
-        ctx.strokeRect(p.sx, p.sy, ct.w * z, ct.d * z);
-      }
-
-      // Hazards
-      for (const hz of this.realm.hazards || []) {
-        const p = cam.worldToScreen(hz.x, hz.z);
-        ctx.save();
-        ctx.fillStyle = hz.type === 'poison_bubble' ? 'rgba(129, 85, 201, 0.45)' : 'rgba(78, 118, 92, 0.42)';
-        ctx.beginPath();
-        ctx.arc(p.sx, p.sy, hz.r * z, 0, Math.PI * 2);
-        ctx.fill();
-        if (hz.type === 'poison_bubble') {
-          ctx.strokeStyle = '#a577f2';
-          ctx.lineWidth = 2;
-          ctx.stroke();
-        }
-        ctx.restore();
       }
     }
 
@@ -8101,7 +9091,8 @@ html, body {
       if (!zones.length) return;
 
       let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
-      for (const wz of zones) {
+      const activeZones = this.arenaOnlyMode && this.getActiveArenaZone() ? [this.getActiveArenaZone()] : zones;
+      for (const wz of activeZones) {
         minX = Math.min(minX, wz.x - wz.w * 0.5);
         maxX = Math.max(maxX, wz.x + wz.w * 0.5);
         minZ = Math.min(minZ, wz.z - wz.d * 0.5);
@@ -8143,7 +9134,7 @@ html, body {
 
       vctx.globalCompositeOperation = 'destination-out';
       vctx.fillStyle = '#ffffff';
-      for (const wz of zones) {
+      for (const wz of activeZones) {
         if (wz.waterBlocked && !save?.waterDrained) continue;
         if (wz.secretDark && !(save?.discoveredSecrets || []).includes(wz.id)) continue;
         const rx = (wz.x - wz.w * 0.5 - minX) * ppu;
@@ -8218,64 +9209,24 @@ html, body {
       ctx.restore();
     }
 
-    renderAtmosphereMotes(ctx, cam, reducedVfx = false) {
+        renderAtmosphereMotes(ctx, cam, reducedVfx = false) {
       if (reducedVfx) return;
       const w = cam.viewWidth;
       const h = cam.viewHeight;
-      const palette = {
-        sanctuary: { mote: 'rgba(189, 236, 247, 0.42)', mist: 'rgba(20, 42, 84, 0.14)' },
-        wing1:     { mote: 'rgba(214, 170, 98, 0.36)',  mist: 'rgba(16, 36, 28, 0.18)' },
-        wing2:     { mote: 'rgba(165, 119, 242, 0.44)', mist: 'rgba(42, 22, 68, 0.19)' },
-        wing3:     { mote: 'rgba(144, 216, 255, 0.36)', mist: 'rgba(14, 26, 48, 0.18)' },
-        wing4:     { mote: 'rgba(255, 130, 60, 0.48)',  mist: 'rgba(64, 22, 12, 0.22)' },
-        wing5:     { mote: 'rgba(189, 236, 247, 0.52)', mist: 'rgba(18, 28, 72, 0.2)' },
-        spire:     { mote: 'rgba(214, 170, 98, 0.48)',  mist: 'rgba(48, 18, 72, 0.2)' }
-      }[this.currentRealmId] || { mote: 'rgba(189, 236, 247, 0.35)', mist: 'rgba(12, 20, 40, 0.16)' };
-
-      for (const m of this.ambientMotes) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(189, 236, 247, 0.35)';
+      const limit = Math.min(10, this.ambientMotes.length);
+      for (let i = 0; i < limit; i++) {
+        const m = this.ambientMotes[i];
         const px = (((m.ox * w - cam.x * 16 + this.time * m.speedX) % w) + w) % w;
         const py = (((m.oy * h - cam.y * 16 + this.time * m.speedY) % h) + h) % h;
-        if (m.isMist) {
-          const rad = 90 + Math.sin(this.time * 0.6 + m.phase) * 20;
-          const mistCanvas = this._getMistCanvas(palette.mist);
-          ctx.drawImage(mistCanvas, px - rad, py - rad, rad * 2, rad * 2);
-        } else {
-          const pulse = 0.55 + 0.45 * Math.sin(this.time * 2.4 + m.phase);
-          ctx.save();
-          ctx.globalAlpha = pulse;
-          ctx.fillStyle = palette.mote;
-          ctx.beginPath();
-          ctx.arc(px, py, m.size, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
+        ctx.fillRect(px, py, m.size, m.size);
       }
+      ctx.restore();
     }
 
-    renderPlayerSightVignette(ctx, cam, playerPos, settings = {}) {
-      const w = cam.viewWidth;
-      const h = cam.viewHeight;
-      const darkness = Math.max(0.15, Math.min(0.96, settings.viewDarkness ?? 0.72));
-      const p = cam.worldToScreen(playerPos.x, playerPos.z);
-      const rad = Math.max(w, h) * 0.68;
-
-      if (!this._sightCanvas) {
-        this._sightCanvas = document.createElement('canvas');
-        this._sightCanvas.width = 256;
-        this._sightCanvas.height = 256;
-        const sctx = this._sightCanvas.getContext('2d');
-        const g = sctx.createRadialGradient(128, 128, 22, 128, 128, 128);
-        g.addColorStop(0, 'rgba(0, 0, 0, 0)');
-        g.addColorStop(0.55, 'rgba(0, 0, 0, 0.35)');
-        g.addColorStop(1, 'rgba(0, 0, 0, 1)');
-        sctx.fillStyle = g;
-        sctx.fillRect(0, 0, 256, 256);
-      }
-
-      ctx.save();
-      ctx.globalAlpha = darkness;
-      ctx.drawImage(this._sightCanvas, p.sx - rad, p.sy - rad, rad * 2, rad * 2);
-      ctx.restore();
+        renderPlayerSightVignette(_ctx, _cam, _playerPos, _settings = {}) {
+      // Cached void/edge shadow layer already frames playable areas without per-frame radial blits
     }
 
     renderAtmosphereLayer(ctx, cam, reducedVfx = false) {
@@ -8318,7 +9269,7 @@ html, body {
             x: w.x,
             z: w.z,
             scale: w.w * 1.45,
-            light: w.isPowerPillar ? '#ff4d6d' : undefined
+            light: w.isPowerPillar ? '#3b2459' : undefined
           });
         }
       }
@@ -9787,7 +10738,7 @@ html, body {
       const mainBoss = this.enemies.find((e) => e.alive && e.isBoss && e.bossActive);
       if (mainBoss) return mainBoss;
       if (playerPos) {
-        const sub = this.enemies.find((e) => e.alive && e.isMiniBoss && Math.hypot(e.pos.x - playerPos.x, e.pos.z - playerPos.z) <= 11.5);
+        const sub = this.enemies.find((e) => e.alive && e.isMiniBoss && (e.state === 'attack' || e.state === 'recover' || e.hp < e.maxHp || Math.hypot(e.pos.x - playerPos.x, e.pos.z - playerPos.z) <= 4.2));
         if (sub) return sub;
       }
       return null;
@@ -9821,7 +10772,9 @@ html, body {
       const isHeavy = mode === 'heavy';
       const isSpecial = mode === 'special';
       const isFinisher = !isHeavy && !isSpecial && weaponStats.comboMax >= 3 && comboStep === weaponStats.comboMax;
-      const baseDmg = weaponStats.damage * this.diffMults.playerDmgMult * (this.mods.allAttackMult || 1);
+      const baseDmg = this._player?.playtestGodMode
+        ? 9999
+        : (weaponStats.damage * this.diffMults.playerDmgMult * (this.mods.allAttackMult || 1));
       const mult = isSpecial ? 2.35 : isHeavy ? weaponStats.heavyMultiplier : isFinisher ? 1.48 : (1 + (comboStep - 1) * 0.14);
 
       level.tryHitBreakables(
@@ -9882,7 +10835,7 @@ html, body {
         if (!level.hasLineOfSight(player.pos.x, player.pos.z, enemy.pos.x, enemy.pos.z)) continue;
 
         hitSet.add(enemy.id);
-        const dmg = Math.round(baseDmg * mult * (dist < 3.2 ? (this.mods.closeMeleeMult || 1) : 1));
+        const dmg = Math.round(baseDmg * mult * (this.mods.meleeRoleMult || 1) * (dist < 3.2 ? (this.mods.closeMeleeMult || 1) : 1));
         const guardDmg = Math.round(weaponStats.guardBreak * (isSpecial ? 2.2 : isHeavy ? 1.65 : 1.0) * (this.mods.guardBreakMult || 1));
         const inv = 1 / (dist || 1);
         const kb = weaponStats.knockback * (isHeavy ? 1.35 : isFinisher ? 1.45 : 1);
@@ -10109,7 +11062,7 @@ html, body {
     }
 
     triggerHurt(knockX, knockZ, damage, audio, vfx) {
-      if (this.isInvulnerable()) return false;
+      if (this.isInvulnerable() || this.playtestGodMode) return false;
       if (this.parryTimer > 0) {
         this.parryTimer = 0;
         this.iframeTimer = 0.45;
@@ -10362,6 +11315,7 @@ html, body {
       this.cam = new Camera2D();
       this.vfx = new VFX2D(this.assets);
       this.charRenderer = new CharacterRenderer2D(this.assets);
+      this.charRenderer.weaponMgrRef = this.weaponMgr;
       this.level = new Level2D(this.assets);
       this.combat = new Combat2D(this.assets, this.vfx, this.audio);
       this.player = new Player2D();
@@ -10400,7 +11354,7 @@ html, body {
       const existing = await this.saveMgr.load();
       if (existing) this.save = existing;
 
-      if (typeof Neutralino !== 'undefined' && !window.__NEUTRALINO_INIT__) {
+      if (this.hasValidNeutralinoSession() && !window.__NEUTRALINO_INIT__) {
         window.__NEUTRALINO_INIT__ = true;
         try {
           Neutralino.init();
@@ -10420,12 +11374,229 @@ html, body {
         }
       });
       this.input.bindEvents(this.canvas);
+      this.finePointer = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      this.reticleEl = document.getElementById('gr-aim-reticle');
+      this.normalCursorEl = document.getElementById('gr-normal-cursor');
+      const syncReticle = () => {
+        const activeInGame = this.finePointer
+          && this.mode === 'playing'
+          && !this.ui.currentModal
+          && !this.ui.showMobilePad
+          && document.getElementById('hud').style.display === 'block';
+        const pt = this.input.pointerClient;
+        const splash1 = document.getElementById('intro-splash-1');
+        const splash2 = document.getElementById('intro-splash-2');
+        const loadingSp = document.getElementById('splash-screen');
+        const overSplash = Boolean(
+          (splash1 && splash1.style.display !== 'none' && !splash1.classList.contains('fade-out')) ||
+          (splash2 && splash2.style.display !== 'none' && !splash2.classList.contains('fade-out')) ||
+          (loadingSp && loadingSp.style.display !== 'none' && !loadingSp.classList.contains('fade-out'))
+        );
+        const useGoldCursor = Boolean(this.finePointer && !activeInGame && !overSplash && pt);
+
+        document.body.classList.toggle('gr-ingame-cursor', Boolean(activeInGame));
+        document.body.classList.toggle('gr-gold-cursor', useGoldCursor);
+
+        if (this.reticleEl) {
+          if (activeInGame && pt) {
+            this.reticleEl.style.display = 'block';
+            this.reticleEl.style.transform = `translate3d(${pt.x}px, ${pt.y}px, 0) translate(-50%, -50%)`;
+          } else {
+            this.reticleEl.style.display = 'none';
+          }
+        }
+        if (this.normalCursorEl) {
+          if (useGoldCursor) {
+            this.normalCursorEl.style.display = 'block';
+            this.normalCursorEl.style.transform = `translate3d(${pt.x}px, ${pt.y}px, 0)`;
+          } else {
+            this.normalCursorEl.style.display = 'none';
+          }
+        }
+      };
+      this._syncReticle = syncReticle;
+      const origOpenModal = this.ui.openModal.bind(this.ui);
+      this.ui.openModal = (key, bodyHtml) => { origOpenModal(key, bodyHtml); syncReticle(); };
+      const origCloseModal = this.ui.closeModal.bind(this.ui);
+      this.ui.closeModal = () => { origCloseModal(); syncReticle(); };
+      const origShowTitle = this.ui.showTitleScreen.bind(this.ui);
+      this.ui.showTitleScreen = (hasSave, save) => { origShowTitle(hasSave, save); syncReticle(); };
+      const origShowHud = this.ui.showGameplayHud.bind(this.ui);
+      this.ui.showGameplayHud = (save) => { origShowHud(save); syncReticle(); };
+      window.addEventListener('mousemove', (e) => {
+        if (this.finePointer) {
+          this.input.pointerClient = { x: e.clientX, y: e.clientY };
+          syncReticle();
+        }
+      }, { passive: true });
+      window.addEventListener('blur', () => {
+        this.input.pointerClient = null;
+        syncReticle();
+      });
       this.applySettings();
       this.resizeCanvas();
-      window.addEventListener('resize', () => {
+      const syncViewport = () => {
         this.resizeCanvas();
         this.ui.fitTitleMenu();
+      };
+      window.addEventListener('resize', syncViewport);
+      document.addEventListener('fullscreenchange', () => {
+        syncViewport();
+        setTimeout(syncViewport, 80);
+        setTimeout(syncViewport, 240);
       });
+
+      this.level.arenaOnlyMode = true;
+      this.level.currentArenaIdx = 0;
+      this._arenaBlackoutEl = document.getElementById('gr-arena-blackout');
+      this._arenaTransitioning = false;
+      this._arenaCooldown = 0;
+
+            const resolveConnectorKind = (realmId, fromZone, toZone) => {
+        const floorA = fromZone?.floor || '';
+        const floorB = toZone?.floor || '';
+        const idA = fromZone?.id || '';
+        const idB = toZone?.id || '';
+        if (floorA === 'bridge' || floorB === 'bridge' || idA.includes('bridge') || idB.includes('bridge') || realmId === 'wing1') {
+          return { kind: 'bridge', label: 'Long Bridge', labelAr: 'جسر طويل', floor: 'bridge', w: 6, d: 18 };
+        }
+        if (realmId === 'wing3' || realmId === 'wing4' || floorA === 'grate' || floorB === 'grate' || idA.includes('crypt') || idB.includes('crypt')) {
+          return { kind: 'tunnel', label: 'Deep Tunnel', labelAr: 'نفق عميق', floor: 'grate', w: 7, d: 18 };
+        }
+        return { kind: 'corridor', label: 'Stone Corridor', labelAr: 'ممر حجري', floor: 'stone', w: 7.5, d: 18 };
+      };
+
+      const triggerArenaBlackoutLoad = (nextIdx, entryPos, connectorInfo = null) => {
+        const zones = this.level.realm?.walkZones || [];
+        if (!zones.length || this._arenaTransitioning) return;
+        const clampedIdx = ((nextIdx % zones.length) + zones.length) % zones.length;
+        this._arenaTransitioning = true;
+        this._arenaCooldown = 0.72;
+        if (this._arenaBlackoutEl) {
+          this._arenaBlackoutEl.classList.add('active');
+        }
+        setTimeout(() => {
+          this.level.currentArenaIdx = clampedIdx;
+          this.level._shadowSig = null;
+          this.player.pos.x = entryPos.x;
+          this.player.pos.z = entryPos.z;
+          this.player.lastSafePos.x = entryPos.x;
+          this.player.lastSafePos.z = entryPos.z;
+          this.cam.snapTo(entryPos.x, entryPos.z);
+          this.vfx.clear();
+          this.combat.clearEnemyProjectiles();
+          if (connectorInfo) {
+            const cName = this.i18n.lang === 'ar' ? connectorInfo.labelAr : connectorInfo.label;
+            this.ui.showToast(`${cName}`);
+          }
+          if (this._arenaBlackoutEl) {
+            this._arenaBlackoutEl.classList.remove('active');
+          }
+          setTimeout(() => {
+            this._arenaTransitioning = false;
+          }, 190);
+        }, 180);
+      };
+
+      const drawConnectorEntrances = (ctx, cam, az, realmId, zones) => {
+        if (!az || zones.length <= 1) return;
+        const z = cam.zoom;
+        const halfW = az.w * 0.5;
+        const halfD = az.d * 0.5;
+        const nextIdx = ((this.level.currentArenaIdx || 0) + 1) % zones.length;
+        const nz = zones[nextIdx];
+        const conn = resolveConnectorKind(realmId, az, nz);
+
+        // Place a clear visual tunnel/bridge/corridor threshold marker at the north exit of the current zone
+        const gx = az.x;
+        const gz = az.z - halfD + 0.45;
+        const p = cam.worldToScreen(gx, gz);
+        const gateW = Math.min(3.6, az.w * 0.28) * z;
+        const gateH = 1.15 * z;
+
+        ctx.save();
+        // Arch / tunnel mouth frame
+        ctx.fillStyle = conn.kind === 'tunnel' ? 'rgba(12, 8, 22, 0.92)' : conn.kind === 'bridge' ? 'rgba(62, 42, 20, 0.88)' : 'rgba(18, 28, 52, 0.88)';
+        ctx.strokeStyle = conn.kind === 'bridge' ? '#D6AA62' : conn.kind === 'tunnel' ? '#a577f2' : '#BDECF7';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(p.sx - gateW * 0.5, p.sy - gateH * 0.5, gateW, gateH, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        // Chevron arrows showing direction forward
+        ctx.strokeStyle = '#F4E8D4';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(p.sx - 8, p.sy + 4);
+        ctx.lineTo(p.sx, p.sy - 4);
+        ctx.lineTo(p.sx + 8, p.sy + 4);
+        ctx.stroke();
+
+        // Label above the tunnel/bridge/corridor entrance
+        const labelText = this.i18n.lang === 'ar' ? conn.labelAr : conn.label;
+        ctx.font = `700 ${Math.max(10, Math.round(z * 0.24))}px 'CinzelBold', Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#000000';
+        ctx.strokeText(labelText, p.sx, p.sy - gateH * 0.55);
+        ctx.fillStyle = '#ffe3a8';
+        ctx.fillText(labelText, p.sx, p.sy - gateH * 0.55);
+        ctx.restore();
+      };
+
+      const origRender = this.render.bind(this);
+      this.render = () => {
+        origRender();
+        if (this.mode === 'playing' && this.level.arenaOnlyMode) {
+          const zones = this.level.realm?.walkZones || [];
+          const az = zones[this.level.currentArenaIdx || 0];
+          drawConnectorEntrances(this.ctx, this.cam, az, this.level.currentRealmId, zones);
+        }
+        if (this.mode === 'dead' || (this.player && this.player.state === 'death')) {
+          const w = this.cam.viewWidth || this.canvas.width;
+          const h = this.cam.viewHeight || this.canvas.height;
+          const ctx = this.ctx;
+          ctx.save();
+          ctx.fillStyle = 'rgba(18, 3, 8, 0.88)';
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#e03c4f';
+          ctx.font = `700 ${Math.max(24, Math.round(h * 0.055))}px 'CinzelBold', Georgia, serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(this.i18n.lang === 'ar' ? 'تلاشت روحك' : 'YOUR SOUL VANQUISHED', w * 0.5, h * 0.44);
+          ctx.fillStyle = '#F4E8D4';
+          ctx.font = `700 ${Math.max(14, Math.round(h * 0.025))}px 'CinzelBold', Georgia, serif`;
+          ctx.fillText(this.i18n.lang === 'ar' ? 'اضغط أو اضغط Space للعودة لآخر مذبح' : 'Tap or Press Space to Awaken at Last Shrine', w * 0.5, h * 0.55);
+          ctx.restore();
+        }
+      };
+
+      const origUpdate = this.update.bind(this);
+      this.update = (dt) => {
+        origUpdate(dt);
+        if (this._arenaCooldown > 0) this._arenaCooldown = Math.max(0, this._arenaCooldown - dt);
+        if (this.mode === 'playing' && this.level.arenaOnlyMode && !this._arenaTransitioning && this._arenaCooldown <= 0) {
+          const zones = this.level.realm?.walkZones || [];
+          const curIdx = this.level.currentArenaIdx || 0;
+          const az = zones[curIdx];
+          if (az && zones.length > 1) {
+            const halfD = az.d * 0.5;
+            const px = this.player.pos.x;
+            const pz = this.player.pos.z;
+            // Only trigger when stepping directly into the marked north exit threshold near center X
+            const nearCenterX = Math.abs(px - az.x) <= Math.min(1.8, az.w * 0.14);
+            const atNorthExit = pz <= az.z - halfD + 0.55 && this.player.facing.z < -0.35;
+            if (nearCenterX && atNorthExit) {
+              const nextIdx = (curIdx + 1) % zones.length;
+              const nz = zones[nextIdx];
+              const conn = resolveConnectorKind(this.level.currentRealmId, az, nz);
+              triggerArenaBlackoutLoad(nextIdx, { x: nz.x, z: nz.z + nz.d * 0.5 - 1.5 }, conn);
+            }
+          }
+        }
+      };
 
       this.level.onSecretDiscovered = () => {
         this.audio.playSfx('sfx_seal_unlock');
@@ -10534,15 +11705,21 @@ html, body {
       };
 
       this.ui.setHandlers({
-        onNewGame: () => this.startNewGame(),
+        onNewGame: () => {
+          // Pick first empty slot if current slot already has a save, or let player lock difficulty for active slot
+          const slots = this.saveMgr.listSlots();
+          const emptySlot = slots.find((sl) => sl.empty);
+          const targetSlot = this.saveMgr.hasSave() && emptySlot ? emptySlot.slot : this.saveMgr.activeSlot;
+          this.ui.openNewGameDifficultyModal(targetSlot);
+        },
         onContinue: () => this.continueGame(),
-        onStartInSlot: async (slot, isNew) => {
+        onStartInSlot: async (slot, isNew, chosenDiff = 'normal') => {
           this.saveMgr.setSlot(slot);
           if (isNew) {
-            this.startNewGame();
+            this.startNewGame(chosenDiff);
           } else {
             const loaded = await this.saveMgr.load(slot);
-            this.save = loaded || this.saveMgr.createDefaultState();
+            this.save = loaded || this.saveMgr.createDefaultState(chosenDiff);
             this.continueGame();
           }
         },
@@ -10648,11 +11825,28 @@ html, body {
             this.audio.playSfx('sfx_ui_click');
           }
         },
+        onSelectRole: (roleId) => {
+          const def = rolesData.find((r) => r.id === roleId);
+          if (!def) return;
+          this.save.role = roleId;
+          this.refreshCombinedModifiers();
+          this.audio.playSfx('sfx_ui_click');
+          this.ui.showToast(`Role: ${this.i18n.pick(def, 'name')}`);
+          this.persistState();
+        },
         onSwapWeapon: () => {
           this.save.activeWeapon = this.weaponMgr.cycleWeapon(this.save.unlockedWeapons, this.save.activeWeapon, 1);
           this.audio.playSfx('sfx_ui_click');
         },
-        onWarpRealm: (realmId) => this.tryEnterRealmInOrder(realmId),
+        onWarpRealm: (realmId) => {
+          this.ui.hideDeathOverlay();
+          if (this.player.state === 'death') {
+            this.player.state = 'idle';
+            this.save.hearts = Math.max(1, this.save.hearts || this.player.maxHearts);
+          }
+          this.mode = 'playing';
+          this.tryEnterRealmInOrder(realmId);
+        },
         onStartRematch: (bossId, realmId) => this.startBossRematch(bossId, realmId),
         onUpgradeWeapon: (wId) => {
           const lvl = this.save.weaponLevels[wId] || 1;
@@ -10709,17 +11903,63 @@ html, body {
           this.enterRealm('mortal_vessel_arena', { x: 0, z: 12 }, false);
           this.ui.showToast('Approach your dormant body...');
         },
+        onPlaytestUnlockAll: () => {
+          this.save.cheatsUsed = true;
+          this.save.unlockedWeapons = this.weaponMgr.getAll().map((w) => w.id);
+          for (const w of this.weaponMgr.getAll()) this.save.weaponLevels[w.id] = 3;
+          this.save.relics = this.relicMgr.getAll().map((r) => r.id);
+          this.save.seals = ['seal_1', 'seal_2', 'seal_3'];
+          this.save.dashTier = 4;
+          this.save.shards = Math.max(this.save.shards || 0, 9999);
+          this.save.elixirs = Math.max(this.save.elixirs || 0, 9);
+          this.mods = this.relicMgr.computeModifiers(this.save.relics);
+          this.combat.setModifiers(this.mods);
+          this.player.syncStatsFromSave(this.save, this.mods);
+          this.player.hearts = this.player.maxHearts;
+          this.audio.playSfx('sfx_seal_unlock');
+          this.ui.showToast('⚡ Cheats Enabled — Completions Disabled for This Save');
+          this.persistState();
+        },
+        onPlaytestWarpSpire: () => {
+          this.save.cheatsUsed = true;
+          this.save.seals = ['seal_1', 'seal_2', 'seal_3'];
+          if (this.mode === 'title') {
+            this.applySettings();
+            this.ui.showGameplayHud(this.save);
+          }
+          this.mode = 'playing';
+          this.enterRealm('spire', { x: 0, z: -25 }, false);
+          this.ui.showToast('🏰 Warped to Spire (Cheats Active — No Completion)');
+        },
+        onPlaytestTriggerEnding: () => {
+          this.save.cheatsUsed = true;
+          if (this.mode === 'title') {
+            this.applySettings();
+            this.ui.showGameplayHud(this.save);
+          }
+          this.mode = 'modal';
+          this.ui.openDestinyChoiceModal();
+        },
         onChooseEnding: (endingId) => {
-          if (!this.save.endingsUnlocked.includes(endingId)) {
-            this.save.endingsUnlocked.push(endingId);
+          if (!this.isCheatsTainted()) {
+            if (!this.save.endingsUnlocked.includes(endingId)) {
+              this.save.endingsUnlocked.push(endingId);
+            }
+            this.evaluateAchievements();
+          } else {
+            this.ui.showToast('⚠ Cheats Active — Ending Not Counted as Completion');
           }
           this.audio.playSfx('sfx_victory');
           this.persistState();
         },
         onRespawn: () => {
-          this.save.hearts = this.player.maxHearts;
-          this.enterRealm(this.save.lastShrineRealm || 'sanctuary', this.save.lastShrinePos);
+          this.ui.hideDeathOverlay();
+          this.player.state = 'idle';
           this.mode = 'playing';
+          const targetRealm = this.save.lastShrineRealm || 'sanctuary';
+          const targetPos = this.save.lastShrinePos || null;
+          this.save.hearts = this.player.maxHearts;
+          this.enterRealm(targetRealm, targetPos, false);
         }
       });
 
@@ -10779,7 +12019,13 @@ html, body {
           }
         }
         this.update(dt);
+        const titleOpen = document.getElementById('title-screen')?.style.display === 'flex';
+      const destinyOpen = document.getElementById('destiny-black-overlay')?.style.display === 'block';
+      if (!titleOpen && !destinyOpen) {
         this.render();
+      } else {
+        this.vfx.update(dt);
+      }
         requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
@@ -10795,11 +12041,74 @@ html, body {
       this.cam.resize(w, h);
     }
 
+    isCheatsTainted() {
+      return Boolean(this.save?.cheatsUsed || this.save?.settings?.playtestGodMode || this.player?.playtestGodMode);
+    }
+
+    unlockAchievement(id) {
+      if (this.isCheatsTainted()) return false;
+      if (!Array.isArray(this.save.achievements)) this.save.achievements = [];
+      if (this.save.achievements.includes(id)) return false;
+      this.save.achievements.push(id);
+      const def = achievementsData.find((a) => a.id === id);
+      if (def) {
+        this.audio.playSfx('sfx_seal_unlock', 0.9);
+        this.ui.showToast(`🏆 Achievement: ${this.i18n.pick(def, 'title')}`);
+      }
+      return true;
+    }
+
+    evaluateAchievements() {
+      if (this.isCheatsTainted()) return;
+      const defeated = this.save.defeatedBosses || [];
+      const endings = this.save.endingsUnlocked || [];
+      const diff = this.save.lockedDifficulty || this.save.settings?.difficulty || 'normal';
+      if (defeated.includes('boss_feral_boar')) this.unlockAchievement('ach_first_seal');
+      if (defeated.includes('boss_wicked_witch')) this.unlockAchievement('ach_second_seal');
+      if (defeated.includes('boss_hollow_warden')) this.unlockAchievement('ach_third_seal');
+      if (endings.includes('embrace_curse')) this.unlockAchievement('ach_eternal_guardian');
+      if (endings.includes('reclaim_body')) this.unlockAchievement('ach_humanity_restored');
+      if (endings.length > 0 && diff === 'nightmare') this.unlockAchievement('ach_nightmare_victor');
+      if (endings.length > 0 && (this.save.playTimeSec || 0) > 0 && (this.save.playTimeSec || 0) <= 45 * 60) {
+        this.unlockAchievement('ach_speedrunner');
+      }
+      if ((this.save.relics || []).length >= relicsData.length) this.unlockAchievement('ach_relic_hunter');
+      if ((this.save.memories || []).length >= memoriesData.length) this.unlockAchievement('ach_memory_keeper');
+    }
+
+    refreshCombinedModifiers() {
+      const baseMods = this.relicMgr.computeModifiers(this.save?.relics || []);
+      const roleDef = rolesData.find((r) => r.id === (this.save?.role || 'swordsman')) || rolesData[3];
+      const rs = roleDef?.stats || {};
+      this.mods = {
+        ...baseMods,
+        bonusMaxHearts: (baseMods.bonusMaxHearts || 0) + (rs.bonusMaxHearts || 0),
+        dashRegenMult: (baseMods.dashRegenMult || 1) + (rs.dashRegenMult || 0),
+        moveSpeedMult: (baseMods.moveSpeedMult || 1) + (rs.moveSpeedMult || 0),
+        rangedMult: (baseMods.rangedMult || 1) + (rs.rangedMult || 0),
+        guardBreakMult: (baseMods.guardBreakMult || 1) + (rs.guardBreakMult || 0),
+        specialChargeMult: (baseMods.specialChargeMult || 1) + (rs.specialChargeMult || 0),
+        meleeRoleMult: 1 + (rs.meleeMult || 0)
+      };
+      this.combat.setModifiers(this.mods);
+      this.player.syncStatsFromSave(this.save, this.mods);
+    }
+
     applySettings() {
       const s = this.save.settings || {};
+      if (this.saveMgr?.hasSave() && this.save?.lockedDifficulty) {
+        s.difficulty = this.save.lockedDifficulty;
+      } else if (this.save) {
+        this.save.lockedDifficulty = s.difficulty || 'normal';
+      }
+      if (s.playtestGodMode && this.save) {
+        this.save.cheatsUsed = true;
+      }
       this.i18n.setLang(s.lang || 'en');
       this.audio.applySettings(s);
-      this.combat.setDifficulty(s.difficulty || 'normal');
+      this.combat.setDifficulty(this.save?.lockedDifficulty || s.difficulty || 'normal');
+      this.refreshCombinedModifiers();
+      this.player.playtestGodMode = Boolean(s.playtestGodMode);
       this.input.setKeybinds(s.keybinds);
       const q = balanceData.qualityPresets[s.quality || 'medium'] || balanceData.qualityPresets.medium;
       this.vfx.setQuality(q.maxParticles, s.reducedVfx);
@@ -10819,11 +12128,21 @@ html, body {
       this.applyDisplaySettings();
     }
 
+    hasValidNeutralinoSession() {
+      if (typeof Neutralino === 'undefined' || !Neutralino.window) return false;
+      const tok = window.NL_TOKEN || sessionStorage.getItem('NL_TOKEN') || '';
+      const port = window.NL_PORT || '';
+      if (!tok || !port) return false;
+      const parts = String(tok).split('.');
+      return parts.length >= 2 && Boolean(parts[1]);
+    }
+
     async applyDisplaySettings() {
+      this.applyResolutionAndFullscreen?.();
       const s = this.save.settings || {};
       const wantFullscreen = Boolean(s.fullscreen);
       const resStr = s.resolution || '1280x720';
-      if (typeof Neutralino !== 'undefined' && Neutralino.window) {
+      if (this.hasValidNeutralinoSession()) {
         try {
           const isFull = await Neutralino.window.isFullScreen();
           if (wantFullscreen) {
@@ -10837,6 +12156,9 @@ html, body {
             }
           }
           this.resizeCanvas();
+          this.ui.fitTitleMenu();
+          setTimeout(() => { this.resizeCanvas(); this.ui.fitTitleMenu(); }, 90);
+          setTimeout(() => { this.resizeCanvas(); this.ui.fitTitleMenu(); }, 260);
         } catch (err) {
           console.warn('Neutralino display settings error:', err);
         }
@@ -10851,12 +12173,15 @@ html, body {
       }
     }
 
-    startNewGame() {
-      const keptSettings = { ...this.save.settings };
-      const keptEndings = [...(this.save.endingsUnlocked || [])];
-      this.save = this.saveMgr.createDefaultState();
+    startNewGame(chosenDiff = 'normal') {
+      const validDiff = ['story', 'normal', 'nightmare'].includes(chosenDiff) ? chosenDiff : 'normal';
+      const keptSettings = { ...this.save.settings, difficulty: validDiff, playtestGodMode: false };
+      this.save = this.saveMgr.createDefaultState(validDiff);
       this.save.settings = keptSettings;
-      this.save.endingsUnlocked = keptEndings;
+      this.save.lockedDifficulty = validDiff;
+      this.save.cheatsUsed = false;
+      this.save.playTimeSec = 0;
+      this.save.role = 'swordsman';
       this.applySettings();
       this.ui.showGameplayHud(this.save);
       this.enterRealm('sanctuary');
@@ -10943,9 +12268,34 @@ html, body {
       this.questMgr.syncFromSave(this.save);
 
       const def = this.level.getRealmDef(realmId);
-      this.level.loadRealm(realmId, this.save);
       const spawn = customSpawn || def.spawn || { x: 0, z: 0 };
+      this._arenaTransitioning = false;
+      this._arenaCooldown = 0.25;
+      if (this._arenaBlackoutEl) {
+        this._arenaBlackoutEl.classList.remove('active');
+      }
+      const zones = def.walkZones || [];
+      let matchedIdx = 0;
+      for (let i = 0; i < zones.length; i++) {
+        const wz = zones[i];
+        if (wz.waterBlocked && !this.save?.waterDrained) continue;
+        if (Math.abs(spawn.x - wz.x) <= wz.w * 0.5 + 1.0 && Math.abs(spawn.z - wz.z) <= wz.d * 0.5 + 1.0) {
+          matchedIdx = i;
+          break;
+        }
+      }
+      this.level.currentArenaIdx = matchedIdx;
+      this.level._shadowSig = null;
+      this.level._floorCacheSig = null;
+      this.level.loadRealm(realmId, this.save);
       this.player.resetForRealm(spawn, this.save, this.mods);
+      if (!this.level.canOccupy(this.player.pos.x, this.player.pos.z, this.player.radius, false, this.save)) {
+        const fallback = def.spawn || (zones[0] ? { x: zones[0].x, z: zones[0].z } : { x: 0, z: 6 });
+        this.player.pos.x = fallback.x;
+        this.player.pos.z = fallback.z;
+        this.player.lastSafePos.x = fallback.x;
+        this.player.lastSafePos.z = fallback.z;
+      }
       this.combat.spawnRealmEnemies(def, this.save);
       for (const e of this.combat.enemies) {
         if (e.isBoss) {
@@ -10987,6 +12337,7 @@ html, body {
       this.save.hearts = this.player.hearts;
       this.save.playerPos = { x: this.player.pos.x, z: this.player.pos.z };
       this.questMgr.syncFromSave(this.save);
+      this.evaluateAchievements();
       this.saveMgr.save(this.save);
     }
 
@@ -10995,13 +12346,15 @@ html, body {
       if (this.rematchBossId === id) {
         const elapsed = this.rematchTimer;
         this.rematchBossId = null;
-        if (!this.save.bossBestTimes) this.save.bossBestTimes = {};
-        const prev = this.save.bossBestTimes[id];
-        if (!prev || elapsed < prev) this.save.bossBestTimes[id] = elapsed;
-        this.save.shards = (this.save.shards || 0) + 40;
+        if (!this.isCheatsTainted()) {
+          if (!this.save.bossBestTimes) this.save.bossBestTimes = {};
+          const prev = this.save.bossBestTimes[id];
+          if (!prev || elapsed < prev) this.save.bossBestTimes[id] = elapsed;
+          this.save.shards = (this.save.shards || 0) + 40;
+        }
         this.player.hearts = this.player.maxHearts;
         this.audio.playSfx('sfx_victory');
-        this.ui.showToast(`Rematch Clear! ${elapsed.toFixed(1)}s (+40 Shards)`);
+        this.ui.showToast(this.isCheatsTainted() ? `Rematch Clear (${elapsed.toFixed(1)}s) — Cheats Active (Not Recorded)` : `Rematch Clear! ${elapsed.toFixed(1)}s (+40 Shards)`);
         this.persistState();
         setTimeout(() => this.enterRealm('sanctuary'), 1800);
         return;
@@ -11044,8 +12397,13 @@ html, body {
         this.mode = 'modal';
         this.ui.openDestinyChoiceModal();
       } else if (id === 'boss_unknown_horror') {
-        if (!this.save.endingsUnlocked.includes('reclaim_body')) {
-          this.save.endingsUnlocked.push('reclaim_body');
+        if (!this.isCheatsTainted()) {
+          if (!this.save.endingsUnlocked.includes('reclaim_body')) {
+            this.save.endingsUnlocked.push('reclaim_body');
+          }
+          this.evaluateAchievements();
+        } else {
+          this.ui.showToast('⚠ Cheats Active — Ending Not Counted as Completion');
         }
         this.save.realm = 'sanctuary';
         this.save.playerPos = { x: 0, z: 6 };
@@ -11266,14 +12624,24 @@ html, body {
         this.player.animTime += dt;
         this.player.bobTime += dt;
         this.level.time += dt;
-        if (Math.random() < 0.14 && !this.save.settings?.reducedVfx) {
-          this.vfx.spawnEffect('fx_sparkles_blue', {
-            x: (Math.random() - 0.5) * 16,
-            z: (Math.random() - 0.5) * 14 - 2
-          }, { vx: 0, vz: -0.7, duration: 1.4, scaleStart: 0.5, scaleEnd: 0.9, optional: true });
-        }
-        this.vfx.update(dt);
-        this.input.endFrame();
+        this.ui.updateAndRenderMenuFx(dt, Boolean(this.save?.settings?.reducedVfx));
+        if (this.player && this.player.state === 'death') {
+        const w = this.cam.viewWidth || this.canvas.width;
+        const h = this.cam.viewHeight || this.canvas.height;
+        this.ctx.save();
+        this.ctx.fillStyle = 'rgba(15, 2, 6, 0.85)';
+        this.ctx.fillRect(0, 0, w, h);
+        this.ctx.fillStyle = '#e03c4f';
+        this.ctx.font = `700 ${Math.max(24, Math.round(h * 0.055))}px 'CinzelBold', Georgia, serif`;
+        this.ctx.textAlign = 'center';
+        this.ctx.textBaseline = 'middle';
+        this.ctx.fillText(this.i18n.lang === 'ar' ? 'تلاشت روحك' : 'YOUR SOUL VANQUISHED', w * 0.5, h * 0.45);
+        this.ctx.fillStyle = '#F4E8D4';
+        this.ctx.font = `700 ${Math.max(14, Math.round(h * 0.025))}px 'CinzelBold', Georgia, serif`;
+        this.ctx.fillText(this.i18n.lang === 'ar' ? 'اضغط أو اضغط Space للعودة لآخر مذبح' : 'Tap or Press Space to Awaken at Last Shrine', w * 0.5, h * 0.55);
+        this.ctx.restore();
+      }
+      this.input.endFrame();
         return;
       }
 
@@ -11288,9 +12656,22 @@ html, body {
         else if (this.input.wasPressed('inventory')) this.ui.openInventoryModal();
         else if (this.input.wasPressed('map')) this.ui.openMapModal(false);
         else if (this.input.justPressed.has('KeyH')) this.ui.handlers.onUseElixir?.();
+        const wheelDir = this.input.consumeWheel();
+        if (wheelDir !== 0) {
+          this.save.activeWeapon = this.weaponMgr.cycleWeapon(this.save.unlockedWeapons, this.save.activeWeapon, wheelDir > 0 ? 1 : -1);
+          this.audio.playSfx('sfx_ui_click', 0.5);
+        }
+        const digitIdx = this.input.wasDigitPressed();
+        if (digitIdx > 0) {
+          const ordered = this.weaponMgr.getAll().filter((w) => (this.save.unlockedWeapons || []).includes(w.id));
+          if (ordered[digitIdx - 1]) {
+            this.save.activeWeapon = ordered[digitIdx - 1].id;
+            this.audio.playSfx('sfx_ui_click', 0.5);
+          }
+        }
       }
 
-      if (this.mode === 'dead') {
+      if (this.mode === 'dead' || this.player.state === 'death') {
         if (this.flashTimer > 0) this.flashTimer = Math.max(0, this.flashTimer - dt);
         if (this.hitStopTimer > 0) {
           this.hitStopTimer = Math.max(0, this.hitStopTimer - dt);
@@ -11300,11 +12681,13 @@ html, body {
         this.player.animTime += dt;
         this.vfx.update(dt * 0.55);
         this.cam.update(dt, this.player.pos.x, this.player.pos.z, this.save.settings.reducedMotion);
-        if (this.ui.deathReadyForRespawn && (this.input.wasPressed('dash') || this.input.wasPressed('interact') || this.input.justPressed.has('Enter'))) {
+        const allowRespawnNow = Boolean(this.ui.deathReadyForRespawn) || (this.player.animTime >= 0.75);
+        if (allowRespawnNow && (this.input.wasPressed('dash') || this.input.wasPressed('interact') || this.input.justPressed.has('Enter') || this.input.justPressed.has('Space'))) {
           this.ui.hideDeathOverlay();
-          this.save.hearts = this.player.maxHearts;
-          this.enterRealm(this.save.lastShrineRealm || 'sanctuary', this.save.lastShrinePos);
+          this.player.state = 'idle';
           this.mode = 'playing';
+          this.save.hearts = this.player.maxHearts;
+          this.enterRealm(this.save.lastShrineRealm || 'sanctuary', this.save.lastShrinePos || null, false);
         }
         this.input.endFrame();
         return;
@@ -11314,6 +12697,8 @@ html, body {
         this.input.endFrame();
         return;
       }
+
+      this.save.playTimeSec = (this.save.playTimeSec || 0) + dt;
 
       if (this.flashTimer > 0) this.flashTimer = Math.max(0, this.flashTimer - dt);
       if (this.hitStopTimer > 0) {
@@ -11369,33 +12754,33 @@ html, body {
           this.vfx.spawnRing('fx_ring_gold_rune', this.player.pos, 1.5, 0.25);
         },
         onAimFacing: () => {
-          this.audio.unlock();
-          if ((this.input.isTouchDevice && this.save.settings.autoAimMobile !== false) || this.player.lockedTarget?.alive) {
-            const tgt = this.player.lockedTarget?.alive ? this.player.lockedTarget : this.combat.findNearestTarget(this.player.pos, 11);
-            if (tgt) {
-              const dx = tgt.pos.x - this.player.pos.x;
-              const dz = tgt.pos.z - this.player.pos.z;
+            if (this.player.lockedTarget && this.player.lockedTarget.alive) {
+              const dx = this.player.lockedTarget.pos.x - this.player.pos.x;
+              const dz = this.player.lockedTarget.pos.z - this.player.pos.z;
               const l = Math.hypot(dx, dz) || 1;
               this.player.facing.x = dx / l;
               this.player.facing.z = dz / l;
-              this.player.flipX = dx < 0;
-              return;
-            }
-          }
-          if (this.input.mouseActive && this.input.mouseAim && !this.input.isTouchDevice) {
-            const sx = (this.input.mouseAim.ndcX * 0.5 + 0.5) * this.cam.viewWidth;
-            const sy = (-this.input.mouseAim.ndcY * 0.5 + 0.5) * this.cam.viewHeight;
-            const wPos = this.cam.screenToWorld(sx, sy);
-            const dx = wPos.wx - this.player.pos.x;
-            const dz = wPos.wz - this.player.pos.z;
-            const l = Math.hypot(dx, dz);
-            if (l > 0.2) {
+              if (Math.abs(dx) > 0.15) this.player.flipX = dx < 0;
+            } else if (this.finePointer && this.input.mouseActive && this.input.pointerClient && !this.ui.showMobilePad) {
+              const worldPt = this.cam.screenToWorld(this.input.pointerClient.x, this.input.pointerClient.y);
+              const dx = worldPt.wx - this.player.pos.x;
+              const dz = worldPt.wz - this.player.pos.z;
+              const l = Math.hypot(dx, dz) || 1;
               this.player.facing.x = dx / l;
               this.player.facing.z = dz / l;
-              this.player.flipX = dx < 0;
+              if (Math.abs(dx) > 0.15) this.player.flipX = dx < 0;
+            } else if (this.input.isTouchDevice && this.save.settings.autoAimMobile !== false) {
+              const near = this.combat.findNearestTarget(this.player.pos, 8);
+              if (near) {
+                const dx = near.pos.x - this.player.pos.x;
+                const dz = near.pos.z - this.player.pos.z;
+                const l = Math.hypot(dx, dz) || 1;
+                this.player.facing.x = dx / l;
+                this.player.facing.z = dz / l;
+                if (Math.abs(dx) > 0.15) this.player.flipX = dx < 0;
+              }
             }
-          }
-        },
+          },
         onAttack: (mode, comboStep) => {
           this.combat.performPlayerAttack(mode, comboStep, activeWeaponStats, this.player, this.level, this.save);
         }
@@ -11407,7 +12792,9 @@ html, body {
       this.vfx.update(dt);
       this.cam.update(dt, this.player.pos.x, this.player.pos.z, this.save.settings.reducedMotion);
 
+      this.player.activeWeaponId = this.save.activeWeapon;
       this.ui.updateHud(dt, this.player, this.save, this.combat.getActiveBoss(this.player.pos), nearest);
+      if (this._syncReticle) this._syncReticle();
       this.input.endFrame();
     }
 
@@ -11542,28 +12929,29 @@ html, body {
         }
       }
 
-      // Draw dark-crimson energy tether beams from intact Power Pillars to "????"
+      // Draw faint, shadowy void threads from intact Power Pillars to "????"
       const horrorBoss = this.combat.enemies.find((e) => e.alive && e.def.id === 'boss_unknown_horror' && (e.poweredPillars || 0) > 0);
       if (horrorBoss) {
         const bp = this.cam.worldToScreen(horrorBoss.pos.x, horrorBoss.pos.z);
-        const pulse = 0.55 + 0.45 * Math.sin(this.level.time * 9);
+        const pulse = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(this.level.time * 3.2));
         ctx.save();
-        ctx.globalCompositeOperation = 'lighter';
+        ctx.setLineDash([7, 11]);
+        ctx.lineDashOffset = -this.level.time * 18;
         for (const w of this.level.activeWalls) {
           if (!w.intact || !w.isPowerPillar) continue;
           const wp = this.cam.worldToScreen(w.x, w.z);
-          ctx.strokeStyle = `rgba(255, 59, 92, ${0.42 + 0.35 * pulse})`;
-          ctx.lineWidth = 4 + 2 * pulse;
-          ctx.beginPath();
-          ctx.moveTo(wp.sx, wp.sy - this.cam.zoom * 0.4);
-          ctx.lineTo(bp.sx, bp.sy - this.cam.zoom * 0.3);
-          ctx.stroke();
+          const startX = wp.sx;
+          const startY = wp.sy - this.cam.zoom * 0.35;
+          const endX = bp.sx;
+          const endY = bp.sy - this.cam.zoom * 0.25;
+          const midX = (startX + endX) * 0.5 + Math.sin(this.level.time * 2.1 + w.x) * 14;
+          const midY = (startY + endY) * 0.5 + Math.cos(this.level.time * 1.9 + w.z) * 10;
 
-          ctx.strokeStyle = 'rgba(255, 210, 140, 0.75)';
-          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = `rgba(110, 62, 168, ${(0.12 + 0.12 * pulse).toFixed(3)})`;
+          ctx.lineWidth = 1.35;
           ctx.beginPath();
-          ctx.moveTo(wp.sx, wp.sy - this.cam.zoom * 0.4);
-          ctx.lineTo(bp.sx, bp.sy - this.cam.zoom * 0.3);
+          ctx.moveTo(startX, startY);
+          ctx.quadraticCurveTo(midX, midY, endX, endY);
           ctx.stroke();
         }
         ctx.restore();
@@ -11600,12 +12988,39 @@ html, body {
     }
   }
 
+  const recoverBoot = (gameRef, err) => {
+    try { console.error('Ghostreach startup recovery:', err); } catch {}
+    try {
+      const s1 = document.getElementById('intro-splash-1');
+      const s2 = document.getElementById('intro-splash-2');
+      const sp = document.getElementById('splash-screen');
+      if (s1) s1.style.display = 'none';
+      if (s2) s2.style.display = 'none';
+      if (sp) sp.style.display = 'none';
+    } catch {}
+    try {
+      if (gameRef) {
+        if (!gameRef.save || !gameRef.save.settings) gameRef.save = gameRef.saveMgr.createDefaultState();
+        gameRef.ui.showTitleScreen(gameRef.saveMgr.hasAnySave(), gameRef.save);
+      }
+    } catch {}
+  };
+
   window.addEventListener('DOMContentLoaded', () => {
     const canvas = document.getElementById('game-canvas');
     const game = new GameManager2D(canvas);
-    game.init().catch((err) => {
-      console.error('Failed to initialize Ghostreach 2D:', err);
+    window.__GHOSTREACH_GAME__ = game;
+    window.addEventListener('error', (ev) => {
+      if (document.getElementById('splash-screen')?.style.display !== 'none') {
+        recoverBoot(game, ev.error || ev.message);
+      }
     });
+    window.addEventListener('unhandledrejection', (ev) => {
+      if (document.getElementById('splash-screen')?.style.display !== 'none') {
+        recoverBoot(game, ev.reason);
+      }
+    });
+    game.init().catch((err) => recoverBoot(game, err));
   });
 
 })();
